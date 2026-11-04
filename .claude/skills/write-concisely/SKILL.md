@@ -5,8 +5,8 @@ description: "Tighten long-form prose on the Happiness Challenge site for clarit
 
 ## Site rules (read first)
 
-This is a third-party style guide, vendored from github.com/neolabhq/context-engineering-kit (commit 23e2428, GPL-3.0 wrapper; Strunk's 1918 text is public domain). Where it conflicts with the site's own rules, the site's rules win:
-1. `HOUSE-STYLE.md` (voice) wins any conflict. Her voice is warm and personal: cut padding and repetition, never the warmth, the personal asides or the "you" that speaks to the listener.
+This is a third-party style guide, vendored from github.com/neolabhq/context-engineering-kit (commit 23e2428, GPL-3.0 wrapper; Strunk's 1918 text is public domain). Where it conflicts with the site's own rules or the brand, those win:
+1. The `my-brand` skill (`.claude/skills/my-brand/SKILL.md`) and `HOUSE-STYLE.md` (voice) win any conflict. Read both before writing. Her voice is warm and personal: cut padding and repetition, never the warmth, the personal asides or the "you" that speaks to the listener.
 2. UK spelling and UK plain English, even where examples here are American.
 3. Never change what the text says, its figures, or its claims, to make it shorter.
 4. Some 1918 usage rules are dated. Singular "they" is fine. Modern UK plain English wins where they differ.

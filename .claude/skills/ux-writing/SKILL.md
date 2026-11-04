@@ -5,8 +5,8 @@ description: "Write or edit interface copy (microcopy) on the Happiness Challeng
 
 ## Site rules (read first)
 
-This is a third-party style guide, vendored from github.com/content-designer/ux-writing-skill (commit 98cacde, MIT). Where it conflicts with the site's own rules, the site's rules win:
-1. `HOUSE-STYLE.md` (voice and brand) wins any conflict.
+This is a third-party style guide, vendored from github.com/content-designer/ux-writing-skill (commit 98cacde, MIT). Where it conflicts with the site's own rules or the brand, those win:
+1. The `my-brand` skill (`.claude/skills/my-brand/SKILL.md`) and `HOUSE-STYLE.md` (voice and brand) win any conflict. Read both before writing.
 2. UK spelling and UK plain English, even where examples here are American.
 3. Never change what the text says, its figures, or its claims, to make it shorter.
 
