@@ -13,9 +13,19 @@ the date, under the right heading.
 
 - _Colours, fonts, logo files and where they live. Add these here._
 
+## Platform
+
+- **The current site is on Squarespace. This repo's site replaces it.**
+  Before switching over, list the Squarespace URLs worth keeping and
+  redirect them. Ask before changing DNS or the domain. (4 Nov 2026)
+
 ## Podcast
 
-- _Feed host, feed URL, and where the episode list comes from. Add these here._
+- **The podcast is hosted on Captivate, which owns the RSS feed.** The
+  site never hosts or republishes the feed, so moving the site can't
+  break listeners' subscriptions. Episode details come from the Captivate
+  feed, not copied by hand. (4 Nov 2026)
+- _Feed URL: add here._
 
 ## Approved copy
 
