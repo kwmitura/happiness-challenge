@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks/
+Disallow: /speaking/one-pager/
+
+Sitemap: https://thehappinesschallenge.co.uk/sitemap-index.xml

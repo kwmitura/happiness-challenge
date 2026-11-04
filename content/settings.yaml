@@ -1,0 +1,75 @@
+# SITE SETTINGS: the one home for facts that appear on many pages.
+# Change a line here and every page that uses it updates on the next build.
+#
+# Anything in [square brackets starting "Klaudia:"] is a gap for Klaudia to
+# fill. The build lists every gap that's left (see README, "Before launch").
+
+site_name: The Happiness Challenge
+site_url: https://thehappinesschallenge.co.uk
+person_name: Klaudia Mitura
+
+# Approved copy (brand sign-off, Nov 2026). Don't reword without asking Klaudia.
+credential_line: work psychologist and certified Chief Happiness Officer
+positioning_line: A work psychologist who tests happiness science on herself, then reports back honestly.
+mission: Inspire people to create more happiness, success and impact in life with science-based hacks.
+tagline: Happiness is not the destination. Happiness is the starting point.
+
+# The day job. Naming the Science Museum Group is Klaudia's strongest edge with
+# L&D buyers, but it may need her employer's OK (conflict-of-interest policy).
+# Until she confirms, the site says "I run L&D in a large UK organisation".
+# To name it: change name_employer to true.
+day_job:
+  name_employer: false
+  role: Learning and Development Manager
+  employer: Science Museum Group
+  unnamed_description: a large UK organisation
+
+# Numbers that go out of date. Update them here, with the date you checked.
+# The episode count is NOT here: it's worked out from the podcast feed.
+numbers:
+  newsletter_readers: "2,400+"
+  newsletter_readers_as_of: October 2026
+  apple_rating: "4.8"
+  apple_rating_count: 39
+  apple_rating_as_of: October 2026
+  book_copies_sold: "500+"
+  book_copies_sold_as_of: October 2026
+  show_book_sales_on_site: false   # turn on once the number helps (e.g. 1,000)
+
+award: Runner-up, Best Health & Fitness Podcast, Discover Pods Awards 2020
+
+contact:
+  email: hello@thehappinesschallenge.co.uk
+  press_email: hello@thehappinesschallenge.co.uk
+  # Shown on the thank-you pages and in the privacy notice.
+  reply_time: within five working days
+  based: South-East London
+
+links:
+  substack: https://thehappinesschallenge.substack.com/
+  substack_embed: https://thehappinesschallenge.substack.com/embed
+  linkedin: https://www.linkedin.com/in/klaudiamitura/
+  instagram: https://www.instagram.com/thehappinesschallenge_klaudia/
+  podfollow: https://podfollow.com/the-happiness-challenge
+  # Direct podcast app links. If left blank, the button uses podfollow,
+  # which sends each listener to their own app.
+  apple_podcasts: ""      # [Klaudia: paste your Apple Podcasts show link]
+  spotify: ""             # [Klaudia: paste your Spotify show link]
+  youtube: ""             # leave blank if the podcast isn't on YouTube
+  captivate_listen: https://the-happiness-challenge.captivate.fm/listen
+  book_short_link: https://mybook.to/AlphabetofHappiness
+
+# Speaker one-pager and media kit PDFs. Leave blank to hide the buttons.
+downloads:
+  speaker_one_pager: /downloads/klaudia-mitura-speaker-one-pager.pdf
+  media_kit: ""
+
+# Cookie-free analytics (Umami Cloud, free plan). Paste the website ID from
+# Umami to switch tracking on. Blank = no analytics script at all.
+analytics:
+  umami_website_id: ""
+  umami_script: https://cloud.umami.is/script.js
+
+# Podcast episodes picked for new listeners ("Start here" on the Podcast page).
+# Use episode numbers. These are Claude's suggestions: [Klaudia: confirm or swap]
+start_here: [237, 219, 207]

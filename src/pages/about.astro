@@ -1,0 +1,83 @@
+---
+// ABOUT. Audience: both. Builds trust in Klaudia.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import { settings, page } from '../lib/content.mjs';
+import portrait from '../assets/photos/portrait-patterned-jacket.jpg';
+
+const c = await page('about');
+const strands = [
+  { title: 'The podcast', text: 'An expert interview, then I try it and report back. Since 2020.', href: '/podcast/', cta: 'Listen to the podcast' },
+  { title: 'The book', text: 'The Alphabet of Happiness: 26 principles, endorsed by Shawn Achor.', href: '/book/', cta: 'Order the book' },
+  { title: 'The talks', text: 'Keynotes and workshops for workplaces and wellbeing events.', href: '/speaking/', cta: 'See talks and formats' },
+];
+---
+<Base title={c.seo_title} description={c.seo_description} audience="both">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">{c.hero.eyebrow}</span>
+        <h1 id="hero-title">{settings.positioning_line}</h1>
+        <p class="lead">My mission: {settings.mission.charAt(0).toLowerCase() + settings.mission.slice(1)}</p>
+      </div>
+      <div class="portrait" style="aspect-ratio: 4 / 5; max-width: 400px; justify-self:center;">
+        <Image src={portrait} alt="Klaudia Mitura in a blue patterned jacket, sitting in a yellow armchair and smiling" widths={[320, 480, 800]} sizes="(max-width: 860px) 80vw, 400px" loading="eager" fetchpriority="high" style="object-position: 50% 25%;" />
+      </div>
+    </div>
+    <Wave />
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="story-title">
+    <div class="container split" style="align-items:start;">
+      <div class="card prose">
+        <h2 id="story-title" style="margin-top:0;">My story</h2>
+        {c.story.map((p: string) => <p>{p}</p>)}
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.6rem;">{c.credentials.heading}</h2>
+        <ul class="check-list">
+          {c.credentials.items.map((i: string) => <li><Icon name="check-circle" /><span>{i}</span></li>)}
+          <li><Icon name="check-circle" /><span>{settings.award}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="strands-title">
+    <div class="container">
+      <h2 id="strands-title">{c.strands_heading}</h2>
+      <div class="grid grid--3">
+        {strands.map((s) => (
+          <a class="card strand" href={s.href}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class="text-link">{s.cta} <Icon name="arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="wont-title">
+    <div class="container">
+      <div class="card">
+        <h2 id="wont-title">{c.wont_hear.heading}</h2>
+        <p>{c.wont_hear.intro}</p>
+        <ul class="check-list">
+          {c.wont_hear.items.map((i: string) => <li><Icon name="x-circle" /><span>{i}</span></li>)}
+        </ul>
+      </div>
+      <div class="btn-row mt-2">
+        <a class="btn" href="/speaking/" data-umami-event="cta-speaking" data-umami-event-place="about">Book Klaudia to speak</a>
+        <a class="btn btn--light" href="/newsletter/" data-umami-event="newsletter-click" data-umami-event-place="about">Join the newsletter</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .strand { text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; transition: transform 0.15s ease; }
+  .strand:hover { transform: translateY(-3px); }
+  .strand .text-link { margin-top: auto; color: var(--deep); }
+</style>

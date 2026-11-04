@@ -1,0 +1,8 @@
+---
+// The supplied white wordmark. Only ever on teal or yellow, never on white.
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-white.png';
+interface Props { width?: number; class?: string; loading?: 'eager' | 'lazy' }
+const { width = 176, class: cls, loading = 'eager' } = Astro.props;
+---
+<Image src={logo} alt="The Happiness Challenge" width={width} widths={[width, width * 2]} sizes={`${width}px`} class={cls} loading={loading} />

@@ -1,0 +1,94 @@
+---
+// SPEAKER ONE-PAGER: an A4 page buyers can forward internally for sign-off.
+// `npm run one-pager` turns this page into the PDF in public/downloads/.
+// Audience: speaking buyers.
+import '../../styles/global.css';
+import { Image } from 'astro:assets';
+import Logo from '../../components/Logo.astro';
+import { settings, page, talks, readYaml } from '../../lib/content.mjs';
+import stage from '../../assets/photos/stage-speak-and-shine.jpg';
+const c = await page('speaking');
+const allTalks = talks();
+const [achor] = readYaml('endorsements.yaml');
+const t = readYaml('testimonials.yaml').speaker;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>Klaudia Mitura, speaker one-pager</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    html, body { background: #fff; }
+    body { font-size: 9.4pt; line-height: 1.32; }
+    .sheet { width: 210mm; height: 297mm; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+    .top { background: var(--teal); padding: 7mm 12mm 5mm; display: grid; grid-template-columns: 1.2fr 1fr; gap: 8mm; align-items: center; }
+    .top h1 { font-size: 22pt; margin: 4mm 0 2mm; }
+    .top p { margin: 0; font-size: 10.5pt; }
+    .top .photo { border: 3mm solid #fff; border-radius: 6mm; overflow: hidden; aspect-ratio: 4/3; }
+    .top .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; }
+    .mid { background: var(--yellow); padding: 5mm 12mm; display: grid; gap: 3.5mm; align-content: start; }
+    .talks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .box { background: #fff; border-radius: 4mm; padding: 4mm; color: var(--slate); }
+    .box h2, .box h3 { color: var(--deep); }
+    .box h3 { font-size: 12pt; margin: 0 0 2mm; }
+    .box ul { margin: 0; padding-left: 4mm; }
+    .box li { margin-bottom: 1mm; }
+    .row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4mm; }
+    h2 { font-size: 13pt; margin: 0 0 2mm; }
+    blockquote { margin: 0; color: var(--deep); }
+    .foot { background: var(--deep); color: #fff; padding: 5mm 12mm; display: flex; justify-content: space-between; font-weight: 700; font-size: 11pt; }
+    .foot a { color: #fff; }
+    .pill { font-size: 7.5pt; padding: 1.2mm 2.5mm; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <section class="top">
+      <div>
+        <Logo width={150} />
+        <h1>Klaudia Mitura</h1>
+        <p><strong>{settings.credential_line.charAt(0).toUpperCase() + settings.credential_line.slice(1)}.</strong> {settings.positioning_line}</p>
+        <p style="margin-top:3mm;">{c.hero.for_whom}</p>
+      </div>
+      <div class="photo"><Image src={stage} alt="Klaudia Mitura on stage at the Speak & Shine Summit London 2026" width={700} /></div>
+    </section>
+    <section class="mid">
+      <div class="talks">
+        {allTalks.map((tk) => (
+          <div class="box">
+            <h3>{tk.title}</h3>
+            <p style="margin:0 0 2mm;">{tk.summary}</p>
+            <ul>{tk.outcomes.map((o: string) => <li>{o}</li>)}</ul>
+            <p style="margin:2mm 0 0;"><strong>{tk.formats.join(' · ')}</strong><br />{tk.length}</p>
+          </div>
+        ))}
+      </div>
+      <div class="row">
+        <div class="box">
+          <h2>Why book me</h2>
+          <ul>{c.why.points.map((p: any) => <li><strong>{p.title}.</strong> {p.text}</li>)}</ul>
+        </div>
+        <div class="box">
+          <h2>Proof</h2>
+          <ul>
+            <li>Book endorsed by Shawn Achor: “{achor.short_quote}”</li>
+            <li>Spoken at Mishcon de Reya, Speak & Shine Summit London 2026, The Big Retreat Festival, Gross Global Happiness (UPEACE)</li>
+            <li>{settings.award}</li>
+            <li>The Happiness Challenge podcast, since 2020</li>
+          </ul>
+          <blockquote style="margin-top:2mm;">“{t[0].quote}” <span class="muted">({t[0].name})</span></blockquote>
+        </div>
+      </div>
+      <div class="box">
+        <strong>Formats:</strong> keynote, workshop, in conversation, online. Talk plus a copy of <em>The Alphabet of Happiness</em> for every attendee available. {c.formats.price_signal}
+      </div>
+    </section>
+    <footer class="foot">
+      <span>Book Klaudia: {settings.contact.email}</span>
+      <span>thehappinesschallenge.co.uk/speaking</span>
+    </footer>
+  </div>
+</body>
+</html>

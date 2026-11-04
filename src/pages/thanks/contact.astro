@@ -1,0 +1,5 @@
+---
+import ThanksPage from '../../components/ThanksPage.astro';
+import { settings } from '../../lib/content.mjs';
+---
+<ThanksPage heading="Thank you, message received" text={`I'll reply ${settings.contact.reply_time}.`} next={{ href: '/newsletter/', label: 'Join the newsletter' }} />

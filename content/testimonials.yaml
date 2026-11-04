@@ -1,0 +1,41 @@
+# Testimonials and reviews. Only use quotes with the person's permission.
+# type: speaker (about a talk), book (reader review), podcast (listener review)
+# permission: true once the person has agreed to be quoted with that credit.
+# role/organisation: add once they agree; first names alone carry less weight
+# with corporate buyers.
+speaker:
+  - quote: "Inspiring, authentic, impactful. Klaudia shares accessible micro-habits that support everyday wellbeing."
+    name: Marianna
+    role: "[Klaudia: Marianna's job title or organisation, if she agrees]"
+    event: Speak & Shine Summit London 2026   # [Klaudia: confirm the event]
+    video_youtube_id: ""   # [Klaudia: upload the video to YouTube and paste its ID]
+    permission: true
+  - quote: "I really loved Klaudia's speech; she spoke so confidently and held everyone's attention. Eye-opening, humorous, and energetic."
+    name: Dina
+    role: "[Klaudia: Dina's job title or organisation, if she agrees]"
+    event: Speak & Shine Summit London 2026
+    video_youtube_id: ""
+    permission: true
+  - quote: "Amazing presence on stage. Klaudia gives very practical steps and advice about happiness being a way of living."
+    name: Delphine
+    role: "[Klaudia: Delphine's job title or organisation, if she agrees]"
+    event: Speak & Shine Summit London 2026
+    video_youtube_id: ""
+    permission: true
+
+podcast:
+  - quote: "You'll feel happier just listening! I love the solutions focused approach of the podcast. It's not just talking about how to be happy, but actually trying out different strategies that can truly make it a reality."
+    name: Liz McCreary
+    source: Apple Podcasts review
+
+book:
+  - quote: "Packed with information and practical advice, this book is an extremely valuable resource. Some chapters resonated with me so strongly, it felt like the author was writing to me directly."
+    name: "@Turnupthebooks"
+  - quote: "Klaudia weaves research, real-life stories, and reflection prompts with such warmth that it feels less like reading a self-help book and more like sitting down for a cuppa with someone who just gets it."
+    name: katie_the_reader
+  - quote: "Klaudia Mitura's book explores how to become happy in a gentle, non-judgemental way. A charming book that gets you thinking and in itself, makes you feel happier."
+    name: "@Reviewstudiouk"
+  - quote: "A bright, engaging guide to well-being that offers practical ways to bring more meaning, joy, and balance into both life and work. A refreshing, useful read I'll be recommending, especially to fellow business owners."
+    name: "@Rhianvirtualassistant"
+  - quote: "It's just a lovely, light book, which gives hope for happiness. A must for anyone seeking self-help, kindness and positivity."
+    name: "@Un_lucky_clover"

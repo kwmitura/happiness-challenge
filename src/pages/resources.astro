@@ -1,0 +1,47 @@
+---
+// FREE RESOURCES. Audience: listeners. Grows the newsletter: join, then download.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { readYaml } from '../lib/content.mjs';
+const items = readYaml('resources.yaml');
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/resources/*.jpg', { eager: true });
+---
+<Base title="Free resources: habit e-books | The Happiness Challenge" description="Free e-books from Klaudia Mitura on building wellbeing habits that last. Join the newsletter, then download." audience="listener">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">Free resources</span>
+        <h1 id="hero-title">Free guides for building habits that last</h1>
+        <p class="lead">Join the newsletter, then download either guide. No receipt or code needed.</p>
+      </div>
+      <div class="card"><NewsletterSignup heading="Step 1: join the newsletter" place="resources" /></div>
+    </div>
+    <Wave />
+  </section>
+  <section class="band band--yellow" aria-labelledby="dl-title">
+    <div class="container">
+      <h2 id="dl-title">Step 2: download</h2>
+      <div class="grid grid--2">
+        {items.map((r: any) => {
+          const img = imgs[`../assets/resources/${r.image}`]?.default;
+          return (
+            <article class="card" style="display:grid; grid-template-columns: 140px 1fr; gap:1.25rem; align-items:start;">
+              {img && <Image src={img} alt={`Cover of ${r.title}`} width={140} widths={[140, 280]} sizes="140px" loading="lazy" style="border-radius:10px; box-shadow:var(--shadow-soft);" />}
+              <div class="stack">
+                <h3>{r.title}</h3>
+                <p>{r.description}</p>
+                {r.note && <p class="muted">{r.note}</p>}
+                {r.file
+                  ? <a class="btn" href={`/downloads/${r.file}`} download data-umami-event="resource-download" data-umami-event-title={r.title}><Icon name="download-simple" /> Download (PDF)</a>
+                  : <p>[Klaudia: add the PDF file for this guide]</p>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,64 @@
+---
+// CONTACT. Audience: everyone. One form that routes each enquiry.
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import { settings, page } from '../lib/content.mjs';
+const c = await page('contact');
+---
+<Base title={c.seo_title} description={c.seo_description} audience="everyone">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
+      <span class="eyebrow">Contact</span>
+      <h1 id="hero-title">{c.heading}</h1>
+      <p class="lead">{c.intro}</p>
+    </div>
+    <Wave />
+  </section>
+  <section class="band band--yellow">
+    <div class="container split" style="align-items:start;">
+      <div class="stack">
+        <div class="card">
+          <h2 style="font-size:1.5rem;">Email</h2>
+          <p><a href={`mailto:${settings.contact.email}`}>{settings.contact.email}</a></p>
+          <p style="margin:0;">I reply {settings.contact.reply_time}.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.5rem;">Booking a talk?</h2>
+          <p>The speaking enquiry form asks the questions I need to send you a quote.</p>
+          <a class="btn" href="/speaking/#enquiry">Go to the speaking enquiry form</a>
+        </div>
+      </div>
+      <form class="card form" name="contact" method="POST" action="/thanks/contact/" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="honeypot"><label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="field">
+          <label for="c-topic">What's this about?</label>
+          <select id="c-topic" name="topic" required>
+            <option value="">Choose one</option>
+            <option value="speaking">Booking Klaudia to speak</option>
+            <option value="press">Press or media</option>
+            <option value="guest">A podcast guest idea</option>
+            <option value="listener">I'm a listener or reader</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <p class="card card--flat" id="speaking-note" hidden style="background:var(--teal-soft); color:var(--deep); margin:0;">
+          <Icon name="arrow-right" /> For talks and workshops, please use the <a href="/speaking/#enquiry">speaking enquiry form</a>. It helps me send you a quote faster.
+        </p>
+        <div class="form__row">
+          <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+        <p class="hint" style="margin:0;">I'll use your details only to reply. See the <a href="/privacy/">privacy notice</a>.</p>
+        <div><button class="btn" type="submit" data-umami-event="contact-sent">Send message</button></div>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  const sel = document.getElementById('c-topic') as HTMLSelectElement;
+  const note = document.getElementById('speaking-note')!;
+  sel?.addEventListener('change', () => { note.hidden = sel.value !== 'speaking'; });
+</script>

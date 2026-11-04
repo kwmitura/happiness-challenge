@@ -1,0 +1,5 @@
+---
+import ThanksPage from '../../components/ThanksPage.astro';
+import { settings } from '../../lib/content.mjs';
+---
+<ThanksPage heading="Thank you, your enquiry is on its way" text={`I'll reply ${settings.contact.reply_time} with my availability and a quote. While you wait, the podcast is a good way to hear how I talk about this.`} next={{ href: '/podcast/', label: 'Listen to the podcast' }} />

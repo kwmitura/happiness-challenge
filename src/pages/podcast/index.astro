@@ -1,0 +1,186 @@
+---
+// PODCAST. Audience: listeners. Its job: get a first listen.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Wave from '../../components/Wave.astro';
+import Icon from '../../components/Icon.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import ListenButtons from '../../components/ListenButtons.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { settings, page, episodesWithTopics, topicSlug, formatDate } from '../../lib/content.mjs';
+import portrait from '../../assets/photos/portrait-light-blazer.jpg';
+
+const c = await page('podcast');
+const { episodes, themes, show } = await episodesWithTopics();
+const latest = episodes[0];
+const startHere = settings.start_here.map((n: number) => episodes.find((e: any) => e.number === n && !e.bonus)).filter(Boolean);
+const counts = Object.fromEntries(themes.map((t: string) => [t, episodes.filter((e: any) => e.topics.includes(t)).length]));
+
+const series = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: 'The Happiness Challenge',
+  url: new URL('/podcast/', settings.site_url).href,
+  webFeed: 'https://feeds.captivate.fm/the-happiness-challenge/',
+  image: show.image,
+  author: { '@type': 'Person', name: 'Klaudia Mitura' },
+  description: c.hero.line,
+  inLanguage: 'en-GB',
+};
+---
+<Base title={c.seo_title} description={c.seo_description} audience="listener" jsonld={series}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">Since 2020 · {episodes.length} episodes</span>
+        <h1 id="hero-title">{c.hero.heading}</h1>
+        <p class="lead">{c.hero.line}</p>
+        <ListenButtons place="podcast-hero" />
+        <p style="margin-top:1.25rem; font-size:1.05rem;">{settings.award}. Rated {settings.numbers.apple_rating} from {settings.numbers.apple_rating_count} ratings on Apple Podcasts.</p>
+      </div>
+      <div class="portrait" style="aspect-ratio: 4 / 5; max-width: 380px; justify-self: center;">
+        <Image src={portrait} alt="Klaudia Mitura in a light blue blazer, smiling and holding a red mug" widths={[320, 480, 760]} sizes="(max-width: 860px) 80vw, 380px" loading="eager" style="object-position: 50% 15%;" />
+      </div>
+    </div>
+    <Wave />
+  </section>
+
+  {latest && (
+    <section class="band band--yellow" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="card latest">
+          <div>
+            <span class="pill">Latest · Episode #{latest.number}</span>
+            <h2 id="latest-title" style="margin-top:0.75rem;"><a href={latest.url}>{latest.title}</a></h2>
+            <p class="muted">{formatDate(latest.date)} · {latest.duration.label}</p>
+            <p>{latest.summary}</p>
+          </div>
+          <audio controls preload="none" src={latest.audioUrl} style="width:100%;" data-umami-event="play-latest">
+            <a href={latest.audioUrl}>Download the episode</a>
+          </audio>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--teal" id="find" aria-labelledby="find-title">
+    <div class="container">
+      <div class="band__head">
+        <h2 id="find-title">{c.find.heading}</h2>
+        <p>{c.find.intro}</p>
+      </div>
+      <div class="finder card" role="search">
+        <div class="field">
+          <label for="ep-search">Search episodes</label>
+          <div class="search-box">
+            <Icon name="magnifying-glass" />
+            <input id="ep-search" type="search" placeholder="Try 'habits', 'overthinking' or a guest's name" autocomplete="off" />
+          </div>
+        </div>
+        <fieldset class="topic-filter">
+          <legend>Topics</legend>
+          <div class="pills">
+            <button type="button" class="pill pill--outline is-active" data-topic="" aria-pressed="true">All</button>
+            {themes.map((t: string) => (
+              <button type="button" class="pill pill--outline" data-topic={topicSlug(t)} aria-pressed="false">{t} <span class="count">{counts[t]}</span></button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <p class="results-status" aria-live="polite" id="results-status"></p>
+      <div class="grid grid--3 episode-grid" id="episode-grid">
+        {episodes.map((e: any) => <EpisodeCard ep={e} />)}
+      </div>
+      <p class="empty card" id="no-results" hidden>No episodes match that yet. Try a shorter word, or pick another topic.</p>
+      <div class="center mt-2"><button class="btn" type="button" id="load-more" hidden>Load more episodes</button></div>
+    </div>
+  </section>
+
+  {startHere.length > 0 && (
+    <section class="band band--yellow" aria-labelledby="start-title">
+      <div class="container">
+        <h2 id="start-title">{c.start_here.heading}</h2>
+        <div class="grid grid--3">
+          {startHere.map((e: any) => <EpisodeCard ep={e} />)}
+        </div>
+        <p class="mt-2"><a class="text-link" href="/podcast/archive/">Browse the series and campaigns <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="band band--teal" aria-label="Newsletter">
+    <div class="container split">
+      <div>
+        <h2>Get the challenge in your inbox</h2>
+        <p class="lead">Join {settings.numbers.newsletter_readers} readers. One short email on Sundays with the story behind each episode and something to try.</p>
+      </div>
+      <div class="card"><NewsletterSignup place="podcast-page" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .latest { display: grid; gap: 1.5rem; grid-template-columns: 1.2fr 1fr; align-items: center; }
+  .latest h2 a { text-decoration: none; }
+  @media (max-width: 760px) { .latest { grid-template-columns: 1fr; } }
+  .finder { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .search-box { position: relative; }
+  .search-box :global(svg) { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--slate); }
+  .search-box input { padding-left: 2.6rem !important; }
+  .topic-filter { border: 0; padding: 0; margin: 0; }
+  .topic-filter legend { font-weight: 800; color: var(--deep); margin-bottom: 0.5rem; padding: 0; }
+  .topic-filter button { cursor: pointer; font-size: 0.85rem; padding: 0.6rem 0.9rem; border: 0; min-height: 40px; }
+  .topic-filter button.is-active { background: var(--deep); color: var(--white); }
+  .count { opacity: 0.75; font-weight: 700; }
+  .results-status { font-weight: 700; min-height: 1.5em; }
+  :global(.js) .episode-grid > :global(.is-hidden) { display: none; }
+</style>
+
+<script>
+  const PAGE = 12;
+  const grid = document.getElementById('episode-grid')!;
+  const cards = Array.from(grid.children) as HTMLElement[];
+  const search = document.getElementById('ep-search') as HTMLInputElement;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic-filter button'));
+  const more = document.getElementById('load-more') as HTMLButtonElement;
+  const status = document.getElementById('results-status')!;
+  const empty = document.getElementById('no-results')!;
+  let topic = '';
+  let shown = PAGE;
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) search.value = params.get('q')!;
+  if (params.get('topic')) topic = params.get('topic')!;
+
+  function matches(card: HTMLElement) {
+    const q = search.value.trim().toLowerCase();
+    const okTopic = !topic || (card.dataset.topics || '').split(' ').includes(topic);
+    const okQ = !q || q.split(/\s+/).every((w) => (card.dataset.search || '').includes(w) || card.textContent!.toLowerCase().includes(w));
+    return okTopic && okQ;
+  }
+  function render() {
+    const hits = cards.filter(matches);
+    cards.forEach((c) => c.classList.add('is-hidden'));
+    hits.slice(0, shown).forEach((c) => c.classList.remove('is-hidden'));
+    more.hidden = hits.length <= shown;
+    empty.hidden = hits.length > 0;
+    const filtered = search.value.trim() || topic;
+    status.textContent = filtered ? `${hits.length} episode${hits.length === 1 ? '' : 's'} found` : '';
+    buttons.forEach((b) => {
+      const on = b.dataset.topic === topic;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  let t: number | undefined;
+  search.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => { shown = PAGE; render(); }, 150); });
+  buttons.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.topic || ''; shown = PAGE; render(); }));
+  more.addEventListener('click', () => {
+    const before = shown;
+    shown += PAGE;
+    render();
+    const next = cards.filter(matches)[before];
+    next?.querySelector('a')?.focus();
+  });
+  render();
+</script>

@@ -1,0 +1,47 @@
+---
+// FLOURISH AT WORK interest page. Collects evidence of demand for the second
+// book before the January 2027 proposal. Audience: buyers and working listeners.
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import { page } from '../lib/content.mjs';
+const c = await page('flourish');
+---
+<Base title={c.seo_title} description={c.seo_description} audience="buyer, listener">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem); max-width: 52rem;">
+      <span class="eyebrow">A book in progress</span>
+      <h1 id="hero-title">{c.heading}</h1>
+      <p class="lead">{c.line}</p>
+      <p>{c.about}</p>
+    </div>
+    <Wave />
+  </section>
+  <section class="band band--yellow">
+    <div class="container" style="max-width: 48rem;">
+      <form class="card form" name="flourish-interest" method="POST" action="/thanks/flourish/" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="flourish-interest" />
+        <p class="honeypot"><label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="form__row">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <div class="field">
+          <label for="f-role">Which best describes you?</label>
+          <select id="f-role" name="role">
+            <option value="">Choose one</option>
+            <option>I lead or manage a team</option>
+            <option>I work in HR, L&D or wellbeing</option>
+            <option>I want to be happier in my own job</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-want">What's the one thing you'd want this book to help with? <span class="optional">(optional)</span></label>
+          <textarea id="f-want" name="wish"></textarea>
+        </div>
+        <p class="hint" style="margin:0;">I'll only email you about this book. See the <a href="/privacy/">privacy notice</a>.</p>
+        <div><button class="btn" type="submit" data-umami-event="flourish-signup">{c.button}</button></div>
+      </form>
+    </div>
+  </section>
+</Base>

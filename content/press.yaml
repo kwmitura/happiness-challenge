@@ -1,0 +1,53 @@
+# Press coverage, newest first. Audience: journalists and event organisers.
+coverage:
+  - outlet: Hoxton Radio
+    title: Girls Night On Air with Klaudia Mitura
+    date: January 2026
+    url: https://hoxtonradio.com/girls-night-on-air-klaudia-mitura-23-01-2026/
+  - outlet: Best Magazine
+    title: "[Klaudia: headline of the Best Magazine piece]"
+    date: 2025
+    url: ""
+  - outlet: PodBible
+    title: "The Happiness Challenge: test-driving the best happiness hacks"
+    date: 2024
+    url: https://podbiblemag.com/the-happiness-challenge-test-driving-the-best-happiness-hacks/
+  - outlet: Happiful
+    title: Spring clean your habits; 3 simple steps to help improve the quality of your friendships
+    date: "[Klaudia: year]"
+    url: https://happiful.com/author/klaudia
+  - outlet: Caterer.com
+    title: A series of short articles on happiness and wellbeing at work
+    date: "[Klaudia: year]"
+    url: https://www.caterer.com/advice/wellbeing?page=2
+
+guest_spots:
+  - show: Carpe Diem Connections (Yvette Francino)
+    title: Klaudia Mitura on awareness and mindfulness
+    url: https://anchor.fm/carpediemconnections/episodes/Season-3--Episode-4---Award-winning-podcaster-Klaudia-Mitura-on-Awareness-and-Mindfulness-eq249q
+  - show: Coaching Leaders (Raf Baron)
+    title: How to create a happy workplace
+    url: https://podcasts.apple.com/gb/podcast/how-to-create-a-happy-workplace-with-klaudia-mitura/id1515138929?i=1000502824927
+  - show: Caterer.com Recruiting in Hospitality
+    title: "Hospitality skills planning: let's talk about happiness"
+    url: https://podcasts.apple.com/gb/podcast/caterer-com-recruiting-in-hospitality-podcast/id1458505133
+  - show: Diverse Minds (Leyla Okhai)
+    title: Happiness and personal development
+    url: https://diverseminds.co.uk/happiness-and-personal-development/
+  - show: HR in Hospitality
+    title: "Happiness anyone? Is employee happiness crucial to your success?"
+    url: https://hrinhospitality.co.uk/blog-happiness-anyone-is-employee-happiness-crucial-to-your-success-in-2021/
+  - show: Hospitality Mavericks (Michael Tingsager)
+    title: Placing happiness first
+    url: https://podcasts.apple.com/gb/podcast/86-kitty-newman-and-klaudia-mitura-happiness-co-hosts/id1350669816?i=1000503418083
+  - show: Hospitality Meets (Phil Street)
+    title: Bonus episode with Klaudia Mitura
+    url: https://www.listennotes.com/podcasts/hospitality-meets/bonus-episode-15-hospitality-U7fyiAnBomc/
+
+# Five story angles. Drafted by Claude from the brief. [Klaudia: approve or edit]
+story_angles:
+  - "The psychologist who tests happiness advice on herself first, and reports what didn't work."
+  - "What an L&D manager knows about why workplace wellbeing programmes fail, and what to do instead."
+  - "Winter wellbeing without the toxic positivity: small, research-backed changes for dark months."
+  - "Habits that last past January: the step most new-year plans skip."
+  - "The A–Z of happiness: 26 principles from five years and 239 podcast episodes."

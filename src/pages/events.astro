@@ -1,0 +1,72 @@
+---
+// EVENTS. Audience: listeners. Webinars from content/events.yaml; past
+// events move to "Past events" on their own after the date.
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { settings, events, formatDate } from '../lib/content.mjs';
+const { upcoming, past } = events();
+const ld = upcoming.map((e: any) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.title,
+  startDate: e.start ? `${e.iso}T${e.start}:00+00:00` : e.iso,
+  ...(e.end ? { endDate: `${e.iso}T${e.end}:00+00:00` } : {}),
+  eventAttendanceMode: e.format === 'Online' ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+  location: e.format === 'Online' ? { '@type': 'VirtualLocation', url: e.url } : { '@type': 'Place', name: e.format },
+  organizer: { '@type': 'Person', name: 'Klaudia Mitura', url: settings.site_url },
+  description: e.description,
+  url: e.url,
+}));
+---
+<Base title="Live events and webinars | The Happiness Challenge" description="Online events with Klaudia Mitura on the science of happiness, every few months. See what's coming up and register." audience="listener" jsonld={ld}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
+      <span class="eyebrow">Events</span>
+      <h1 id="hero-title">Join me live</h1>
+      <p class="lead">Online sessions every few months: what the research says, and what to try straight after.</p>
+    </div>
+    <Wave />
+  </section>
+  <section class="band band--yellow" aria-labelledby="up-title">
+    <div class="container stack">
+      <h2 id="up-title">Coming up</h2>
+      {upcoming.length === 0 && (
+        <div class="card"><p>Nothing booked right now. Join the newsletter and you'll hear about the next one first.</p><NewsletterSignup place="events-empty" compact /></div>
+      )}
+      {upcoming.map((e: any) => (
+        <article class="card event">
+          <div class="event__date" aria-hidden="true">
+            <span>{formatDate(e.dateObj, { day: 'numeric' })}</span>
+            <span>{formatDate(e.dateObj, { month: 'short' })}</span>
+          </div>
+          <div class="stack">
+            <h3>{e.title}</h3>
+            <p style="margin:0;"><Icon name="calendar-blank" /> {formatDate(e.dateObj, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{e.start && `, ${e.start}–${e.end} UK time`} · <Icon name="map-pin" /> {e.format}</p>
+            <p style="margin:0;">{e.description}</p>
+            {e.price && <p style="margin:0;"><strong>Price:</strong> {e.price}</p>}
+            {e.url && <a class="btn" style="align-self:flex-start" href={e.url} data-umami-event="event-register" data-umami-event-title={e.title}>Register on Eventbrite</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  {past.length > 0 && (
+    <section class="band band--teal" aria-labelledby="past-title">
+      <div class="container">
+        <h2 id="past-title">Past events</h2>
+        <ul class="card check-list">
+          {past.map((e: any) => <li><Icon name="check" /><span><strong>{e.title}</strong>, {formatDate(e.dateObj)}. {e.description}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .event { display: grid; grid-template-columns: 6rem 1fr; gap: 1.5rem; align-items: start; }
+  .event__date { background: var(--teal); color: var(--deep); border-radius: 16px; text-align: center; padding: 0.75rem 0.5rem; font-weight: 800; display: grid; }
+  .event__date span:first-child { font-size: 2.4rem; line-height: 1; }
+  .event__date span:last-child { text-transform: uppercase; letter-spacing: 0.08em; }
+  @media (max-width: 560px) { .event { grid-template-columns: 1fr; } .event__date { width: 6rem; } }
+</style>

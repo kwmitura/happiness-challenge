@@ -1,0 +1,53 @@
+---
+// PODCAST ARCHIVE. Audience: listeners. Holds the old series and campaigns.
+import Base from '../../layouts/Base.astro';
+import Wave from '../../components/Wave.astro';
+import Icon from '../../components/Icon.astro';
+import { readYaml, episodesWithTopics, formatDate } from '../../lib/content.mjs';
+
+const a = readYaml('archive.yaml');
+const { episodes } = await episodesWithTopics();
+const inRange = (r: number[]) => episodes.filter((e: any) => e.number >= r[0] && e.number <= r[1]).sort((x: any, y: any) => x.number - y.number);
+const groups = [
+  { heading: 'Series', items: a.series },
+  { heading: 'Themed campaigns', items: a.campaigns },
+];
+---
+<Base title="Podcast archive: every series and campaign | The Happiness Challenge" description="Every series and themed campaign of The Happiness Challenge podcast since 2020, from the A to Z series to the 10-Day Wellbeing Habit Quest." audience="listener">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
+      <p><a class="text-link" href="/podcast/"><Icon name="arrow-left" /> Podcast</a></p>
+      <h1 id="hero-title">Podcast archive</h1>
+      <p class="lead">Every series and campaign since 2020. Open one to see its episodes.</p>
+    </div>
+    <Wave />
+  </section>
+  {groups.map((g, gi) => (
+    <section class:list={['band', gi === 0 ? 'band--yellow' : 'band--teal']} aria-labelledby={`g${gi}`}>
+      <div class="container">
+        <h2 id={`g${gi}`}>{g.heading}</h2>
+        <div class="grid grid--2">
+          {g.items.map((s: any) => {
+            const eps = inRange(s.episodes);
+            return (
+              <div class="card" id={s.id}>
+                <span class="pill pill--teal">{s.years}</span>
+                <h3 style="margin-top:0.75rem;">{s.name}</h3>
+                <p>{s.description}</p>
+                <details>
+                  <summary class="text-link" style="cursor:pointer;">{eps.length} episodes</summary>
+                  <ol class="archive-list">
+                    {eps.map((e: any) => <li><a href={e.url}>#{e.number} {e.title}</a> <span class="muted">{formatDate(e.date, { month: 'short', year: 'numeric' })}</span></li>)}
+                  </ol>
+                </details>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .archive-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.4rem; max-height: 24rem; overflow: auto; font-size: 1.05rem; }
+</style>

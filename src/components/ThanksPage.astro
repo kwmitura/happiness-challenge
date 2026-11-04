@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Wave from './Wave.astro';
+interface Props { heading: string; text: string; next: { href: string; label: string } }
+const { heading, text, next } = Astro.props;
+---
+<Base title={`${heading} | The Happiness Challenge`} description={text} audience="everyone" noindex>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(3rem, 6vw, 5rem); max-width: 48rem;">
+      <h1 id="hero-title">{heading}</h1>
+      <p class="lead">{text}</p>
+      <a class="btn" href={next.href}>{next.label}</a>
+    </div>
+    <Wave />
+  </section>
+  <section class="band band--yellow band--tight"><div class="container"></div></section>
+</Base>

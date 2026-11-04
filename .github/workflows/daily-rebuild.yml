@@ -1,0 +1,21 @@
+# Rebuilds the live site every morning, so new podcast episodes appear and
+# past events drop off without anyone touching the site.
+#
+# Set-up (once): in Netlify, Site configuration > Build & deploy > Build hooks,
+# create a hook called "Daily rebuild". In GitHub, Settings > Secrets and
+# variables > Actions, add a secret NETLIFY_BUILD_HOOK with that URL.
+name: Daily rebuild
+on:
+  schedule:
+    - cron: '17 5 * * *'   # 05:17 UTC every day
+  workflow_dispatch: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Netlify to rebuild
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK secret not set yet; skipping."; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

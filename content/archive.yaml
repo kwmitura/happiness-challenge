@@ -1,0 +1,55 @@
+# Series and themed campaigns for /podcast/archive. Audience: listeners.
+# Episode ranges come from the podcast feed. Descriptions drafted by Claude
+# from the episode titles. [Klaudia: edit any description]
+series:
+  - id: series-1
+    name: "Series 1: From A to Z"
+    years: 2020–21
+    episodes: [1, 26]
+    description: Twenty-six letters, twenty-six happiness topics, from Acceptance to Zest, with co-host Kitty Newman. The show's beginnings, and the seed of the book.
+  - id: series-2
+    name: "Series 2: Burst of Happiness"
+    years: 2021
+    episodes: [27, 34]
+    description: Monthly bursts on goals, relationships, rest, optimism, environment and purpose, ending with Kitty's last episode.
+  - id: series-3
+    name: "Series 3: The Quest for Happiness"
+    years: 2022–23
+    episodes: [35, 65]
+    description: Expert interviews on one theme each, from achievement and balance to grief, trust and self-compassion.
+  - id: series-4
+    name: "Series 4 and 5: The Happiness Challenge"
+    years: 2023–now
+    episodes: [66, 999]
+    description: The current format. I interview an expert, try their advice myself, then report back on what changed, messy bits included.
+campaigns:
+  - id: happiness-reset-2024
+    name: The Happiness Reset 2024
+    years: January 2024
+    episodes: [83, 107]
+    description: Twenty-five short hacks for January, from writing to your future self to a sound-healing break.
+  - id: happiness-reset-at-work-2025
+    name: The Happiness Reset at Work 2025
+    years: January–February 2025
+    episodes: [133, 149]
+    description: Five weeks on the drivers of happiness at work, autonomy, fairness, purpose, belonging and mastery, with guest experts.
+  - id: summer-break
+    name: The Summer Break
+    years: July–August 2025
+    episodes: [162, 166]
+    description: Rest, micro-adventures and how to feel happier on holiday, and after it.
+  - id: back-to-work
+    name: Back to Work
+    years: September 2025
+    episodes: [167, 171]
+    description: Getting back into a rhythm after the holidays, from finding flow to imposter syndrome.
+  - id: alphabet-boost
+    name: The Alphabet of Happiness Boost
+    years: October 2025
+    episodes: [172, 200]
+    description: One short episode for each letter of the book, A to Z, to celebrate its launch.
+  - id: habit-quest
+    name: 10-Day Wellbeing Habit Quest
+    years: January 2026
+    episodes: [207, 218]
+    description: Ten days, one tiny habit. Each day adds one step, from choosing the habit to locking it in.

@@ -1,0 +1,44 @@
+---
+// NEWSLETTER. Audience: everyone. This is the link for Instagram and LinkedIn bios.
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { settings, page, formatDate } from '../lib/content.mjs';
+import { getSubstackPosts } from '../lib/feeds.mjs';
+const c = await page('newsletter');
+const posts = await getSubstackPosts(3);
+---
+<Base title={c.seo_title} description={c.seo_description} audience="everyone">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">The newsletter</span>
+        <h1 id="hero-title">{c.heading}</h1>
+        <p class="lead">{c.intro}</p>
+        <ul class="check-list">
+          {c.what_you_get.map((i: string) => <li><Icon name="check-circle" /><span>{i}</span></li>)}
+        </ul>
+      </div>
+      <div class="card"><NewsletterSignup place="newsletter-page" /></div>
+    </div>
+    <Wave />
+  </section>
+  {posts.length > 0 && (
+    <section class="band band--yellow" aria-labelledby="latest-title">
+      <div class="container">
+        <h2 id="latest-title">{c.latest_heading}</h2>
+        <div class="grid grid--3">
+          {posts.map((p: any) => (
+            <article class="card episode-card">
+              <span class="muted">{formatDate(p.date)}</span>
+              <h3><a href={p.url}>{p.title}</a></h3>
+              <p>{p.summary}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-2"><a class="text-link" href={settings.links.substack}>Read every post on Substack <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+</Base>

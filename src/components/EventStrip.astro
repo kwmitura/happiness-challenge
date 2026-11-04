@@ -1,0 +1,20 @@
+---
+// Shows only when there's a future event in content/events.yaml.
+import Icon from './Icon.astro';
+import { events, formatDate } from '../lib/content.mjs';
+const next = events().upcoming[0];
+---
+{next && (
+  <section class="band band--teal band--tight" aria-label="Next event">
+    <div class="container">
+      <div class="card" style="display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between;">
+        <div>
+          <span class="pill">Next live event</span>
+          <h2 style="font-size:1.6rem; margin:0.6rem 0 0.25rem;">{next.title}</h2>
+          <p style="margin:0;"><Icon name="calendar-blank" /> {formatDate(next.dateObj, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{next.start && `, ${next.start}–${next.end} UK time`} · {next.format}</p>
+        </div>
+        <a class="btn" href="/events/">See event details</a>
+      </div>
+    </div>
+  </section>
+)}

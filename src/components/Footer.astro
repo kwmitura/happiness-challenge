@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { settings } from '../lib/content.mjs';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <Logo width={180} class="logo" loading="lazy" />
+        <p>Klaudia Mitura, {settings.credential_line}.</p>
+        <div class="social" aria-label="Klaudia on social media">
+          <a href={settings.links.linkedin} aria-label="LinkedIn"><Icon name="linkedin-logo" /></a>
+          <a href={settings.links.instagram} aria-label="Instagram"><Icon name="instagram-logo" /></a>
+          <a href={settings.links.substack} aria-label="Substack newsletter"><Icon name="envelope-simple" /></a>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/speaking/">Speaking</a></li>
+          <li><a href="/book/">The book</a></li>
+          <li><a href="/podcast/">Podcast</a></li>
+          <li><a href="/podcast/archive/">Podcast archive</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/press/">Press</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/resources/">Free resources</a></li>
+          <li><a href="/flourish-at-work/">Flourish at Work</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <span>© {year} The Happiness Challenge</span>
+      <a href={`mailto:${settings.contact.email}`}>{settings.contact.email}</a>
+    </div>
+  </div>
+</footer>
