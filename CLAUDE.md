@@ -13,8 +13,10 @@ This repo holds the rebuild of the Happiness Challenge podcast website.
 - **Audit before redesigning.** List what the current site has: pages,
   episode pages, newsletter sign-up, links, and anything search engines
   index. Keep the URLs that matter, or redirect them.
-- **Use the `design-taste-frontend` skill** (`.claude/skills/`) for any
-  page layout or visual design work.
+- **Skills in `.claude/skills/`:** `design-taste-frontend` for page layout
+  and visual design, `ux-writing` for buttons, forms and other interface
+  text, `write-concisely` when asked to tighten page copy. Each one gives
+  way to `HOUSE-STYLE.md`.
 - **Explain changes in plain English.** The site owner isn't a developer.
   Say what changed and how to see it, and skip the jargon.
 - **Ask before** buying anything, changing DNS, or publishing to the live
