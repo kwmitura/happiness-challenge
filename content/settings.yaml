@@ -67,7 +67,7 @@ downloads:
 # Cookie-free analytics (Umami Cloud, free plan). Paste the website ID from
 # Umami to switch tracking on. Blank = no analytics script at all.
 analytics:
-  umami_website_id: ""
+  umami_website_id: "d84ac591-697d-4488-94c1-f2544108aa9e"
   umami_script: https://cloud.umami.is/script.js
 
 # Podcast episodes picked for new listeners ("Start here" on the Podcast page).
