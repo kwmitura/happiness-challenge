@@ -118,7 +118,9 @@ mean for the website. Where this file says less, the skill applies.
   site never hosts or republishes the feed, so moving the site can't
   break listeners' subscriptions. Episode details come from the Captivate
   feed, not copied by hand. (4 Nov 2026)
-- _Feed URL: add here._
+- **Feed URL: `https://feeds.captivate.fm/the-happiness-challenge/`**
+  Read it; never copy, host or redirect it. Given by Klaudia; not yet
+  tested from a Claude session (the network blocked it). (4 Nov 2026)
 
 ## Approved copy
 
@@ -144,9 +146,8 @@ Not covered by the brand documents. Don't guess these; ask Klaudia.
    not the destination. Happiness is the starting point."), the calls to
    action and the podcast description appear in the brand documents but
    aren't marked final.
-5. **Captivate feed URL.**
-6. **Marketing Working Brief, gold-standard newsletter, mistakes list.**
+5. **Marketing Working Brief, gold-standard newsletter, mistakes list.**
    `my-brand` says these are still to come. Until then, the proof list in
    `my-brand` is the only approved proof.
-7. **Proof figures will date.** "236+ episodes" and "2,400+ readers" are
+6. **Proof figures will date.** "236+ episodes" and "2,400+ readers" are
    fixed numbers; the site needs a rule for who updates them and when.
