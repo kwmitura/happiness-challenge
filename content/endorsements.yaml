@@ -1,0 +1,20 @@
+# Book endorsements (named authors). Audience: readers and speaking buyers.
+# Wording copied exactly from the current website. Don't paraphrase.
+# photo: add a file to src/assets/endorsers/ and put its name here.
+- name: Shawn Achor
+  credential: New York Times bestselling author of The Happiness Advantage and Big Potential
+  quote: "Whether you are looking for scientific insights into how happiness works or practical ways to boost joy in your daily life, this book offers a clear path forward. The Alphabet of Happiness is a wonderful resource for those intent on making positive change in their lives."
+  short_quote: "A wonderful resource for those intent on making positive change in their lives."
+  photo: ""   # [Klaudia: a photo of Shawn Achor you have permission to use]
+- name: Dr Raj Raghunathan
+  credential: Bestselling author of If You're So Smart, Why Aren't You Happy?
+  quote: "I highly recommend this delightful book. Klaudia will convince you that learning to be happy is as easy as A, B, C!"
+  photo: ""   # [Klaudia: photo of Raj Raghunathan, with permission]
+- name: Tanith Carey
+  credential: Psychology author of Feeling 'Blah'? Why Anhedonia Has Left You Joyless and How to Recapture Life's Highs
+  quote: "There's so much written about happiness these days, but Klaudia has done a beautiful job of organising the most essential findings into this wonderful A–Z guide, while talking movingly about how she has taken her personal happiness into her own hands, as we all need to in the modern world."
+  photo: ""
+- name: Sarah Rozenthuler
+  credential: "[Klaudia: Sarah Rozenthuler's credential line, e.g. her book title]"
+  quote: "An excellent, science-backed window into happiness. There are top tips, of course, but also heart-warming stories and some great humour from the author. It's a book I'll dip into time and time again."
+  photo: ""

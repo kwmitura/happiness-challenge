@@ -1,0 +1,14 @@
+# Optional extra details for individual episode pages. Audience: listeners.
+# Everything else on an episode page comes from Captivate automatically.
+#
+# Add an entry only when you have something to say. Key = episode number.
+#   research:  the named studies, researchers or models mentioned
+#   challenge: "This week's challenge" for that episode (one concrete action)
+#   guest_photo: a file in src/assets/guests/ (the photo the guest sent)
+#
+# Example (remove the # signs to use it):
+# "239":
+#   research:
+#     - "[Klaudia: the Tromsø winter mindset study, with researcher and year]"
+#   challenge: "[Klaudia: the challenge from episode 239]"
+{}

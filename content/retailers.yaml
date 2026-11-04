@@ -1,0 +1,14 @@
+# Where to buy The Alphabet of Happiness. Links copied from the current Book page.
+# ISBN 9781803417561 (paperback). The Bookshop.org link is Klaudia's affiliate link.
+main:
+  - { name: Bookshop.org, url: "https://uk.bookshop.org/a/16475/9781803417561" }
+  - { name: Waterstones, url: "https://www.waterstones.com/book/alphabet-of-happiness-the/klaudia-mitura/9781803417561" }
+  - { name: Amazon UK, url: "https://www.amazon.co.uk/dp/1803417560?tag=johnhuntpubli-21&linkCode=osi&th=1&psc=1" }
+  - { name: Foyles, url: "https://www.foyles.co.uk/book/alphabet-of-happiness-the/klaudia-mitura/9781803417561" }
+  - { name: "Blackwell's", url: "https://blackwells.co.uk/bookshop/product/The-Alphabet-of-Happiness-by-Klaudia-Mitura/9781803417561" }
+more:
+  - { name: Hive, url: "https://www.hive.co.uk/Product/Klaudia-Mitura/Alphabet-of-Happiness-The--Create-More-Happiness-at-Work-/31554291" }
+  - { name: Guardian Bookshop, url: "https://guardianbookshop.com/alphabet-of-happiness-the-9781803417561/" }
+  - { name: Kindle, url: "https://mybook.to/AlphabetofHappiness" }   # [Klaudia: confirm this short link opens the Kindle edition]
+  - { name: Amazon US, url: "https://www.amazon.com/dp/1803417560" }
+  - { name: Barnes & Noble (US), url: "https://www.barnesandnoble.com/w/the-alphabet-of-happiness-klaudia-mitura/1147176809?ean=9781803417561" }

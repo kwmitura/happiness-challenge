@@ -1,0 +1,33 @@
+---
+// Shows a poster image; the YouTube player only loads when someone clicks.
+// Uses youtube-nocookie.com so no tracking cookies are set before playing.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+interface Props { youtubeId?: string; poster: ImageMetadata; title: string; posterAlt: string }
+const { youtubeId, poster, title, posterAlt } = Astro.props;
+---
+<div class="video" data-video={youtubeId || undefined}>
+  <Image src={poster} alt={posterAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 640px" loading="lazy" />
+  {youtubeId ? (
+    <button class="video__play" type="button" data-title={title} aria-label={`Play video: ${title}`}>
+      <span><Icon name="play" weight="fill" /> Play video</span>
+    </button>
+  ) : (
+    <p class="video__pending">[Klaudia: upload this video to YouTube and add its ID]</p>
+  )}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.video[data-video]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0&cc_load_policy=1`;
+      f.title = btn.dataset.title || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      btn.remove();
+      (window as any).umami?.track('video-play', { title: f.title });
+    });
+  });
+</script>

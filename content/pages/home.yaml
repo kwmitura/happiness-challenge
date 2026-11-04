@@ -1,0 +1,18 @@
+# HOME PAGE. Audience: both (speaking buyers first, then listeners).
+seo_title: Klaudia Mitura, work psychologist and speaker | The Happiness Challenge
+seo_description: Klaudia Mitura is a work psychologist and certified Chief Happiness Officer who tests happiness science on herself and reports back honestly. Talks, podcast and book.
+hero:
+  # headline = positioning_line from settings; line under it = credential line
+  primary_button: Book Klaudia to speak
+  secondary_button: Listen to the podcast
+for_organisations:
+  heading: For organisations
+  intro: Talks and workshops for HR, L&D, wellbeing and people teams, and for event organisers. I run L&D myself, so I know what a session has to deliver.
+  button: See talks and formats
+cards:
+  book_heading: The Alphabet of Happiness
+  book_button: Order the book
+  newsletter_heading: The weekly newsletter
+  newsletter_intro: One short email on Sundays. A story, the research behind it, and something to try this week.
+  episode_heading: Latest episode
+kind_words_heading: Kind words

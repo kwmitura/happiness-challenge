@@ -1,0 +1,17 @@
+# One file per talk. Audience: speaking buyers.
+# "proven" and "latest scientific findings" were removed from the old copy (spec rule).
+order: 1
+title: Create More Satisfaction at Work
+summary: The five drivers of workplace happiness, with coaching tools staff and managers can use the next morning.
+for_whom: Employees and managers; HR, L&D and wellbeing programmes; staff away days and conferences.
+outcomes:
+  - A shared language for the five drivers of satisfaction at work, so teams can say what's missing.
+  - Coaching questions managers can use in one-to-ones to raise engagement and sense of purpose.
+  - One small change each person commits to trying in the week after the session.
+# Named research this talk draws on. Claude's suggestions are marked [confirm].
+research:
+  - "[Klaudia: the model behind your five drivers of workplace happiness, with author and year]"
+  - "[Klaudia: confirm] Hackman and Oldham's Job Characteristics Model (1976)"
+  - "[Klaudia: confirm] Deci and Ryan's self-determination theory: autonomy, competence and relatedness"
+formats: [Keynote, Workshop, Online session]
+length: 45 minutes to half a day

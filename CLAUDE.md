@@ -2,7 +2,28 @@
 
 # Happiness Challenge website
 
-This repo holds the rebuild of the Happiness Challenge podcast website.
+This repo holds the rebuild of the Happiness Challenge podcast website: an
+Astro static site, hosted on Netlify. Decisions and open gaps for launch are in
+`docs/launch-decisions.md`.
+
+## Where things live
+
+- **`content/`**: everything Klaudia might change, as YAML/Markdown files
+  (settings, one file per page's copy, talks, testimonials, venues, events,
+  press, retailers, episode topics). Content updates go here, never in page code.
+  Each page file records its audience at the top.
+- **`src/pages/`**: page templates. `src/pages/podcast/[slug].astro` makes one
+  page per episode from the Captivate feed.
+- **`src/lib/feeds.mjs`**: reads the Captivate and Substack feeds at build
+  time (falls back to `content/cache/` snapshots offline). **`src/lib/content.mjs`**
+  loads the content files and fills `{readers}`, `{episodes}`, `{day_job}`,
+  `{reply_time}`.
+- **`scripts/postbuild.mjs`**: writes `dist/_redirects` from
+  `content/legacy-urls.txt` and highlights/lists `[Klaudia: …]` gaps.
+- **Gaps:** when a fact is missing, write `[Klaudia: what's needed]`. Never
+  fill it with a guess.
+- In this cloud container, Node's `fetch` needs `NODE_USE_ENV_PROXY=1` to reach
+  the feeds, and Playwright is loaded with `NODE_PATH=$(npm root -g)`.
 
 ## How to work in this repo
 

@@ -1,0 +1,21 @@
+---
+import { formatDate, topicSlug } from '../lib/content.mjs';
+interface Props { ep: any; headingLevel?: 'h2' | 'h3'; hideTopics?: boolean }
+const { ep, headingLevel = 'h3', hideTopics = false } = Astro.props;
+const H = headingLevel;
+---
+<article class="card episode-card" data-topics={ep.topics.map(topicSlug).join(' ')} data-search={ep.searchText}>
+  <span class="pill" style="align-self:flex-start">{ep.bonus ? 'Bonus ' : ''}Episode #{ep.number}</span>
+  <H><a href={ep.url}>{ep.title}</a></H>
+  <div class="meta">
+    <span>{formatDate(ep.date)}</span>
+    {ep.duration.label && <span>{ep.duration.label}</span>}
+    {ep.guest && <span>With {ep.guest}</span>}
+  </div>
+  <p>{ep.summary}</p>
+  {!hideTopics && ep.topics.length > 0 && (
+    <ul class="pills" aria-label="Topics">
+      {ep.topics.map((t: string) => <li class="pill pill--teal">{t}</li>)}
+    </ul>
+  )}
+</article>

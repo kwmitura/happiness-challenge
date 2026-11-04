@@ -1,0 +1,19 @@
+# Webinars and public events. Audience: listeners.
+# Upcoming events show on the Events page and on the homepage strip. Once the
+# date has passed they move to "Past events" by themselves (the site rebuilds
+# every morning). Times are UK time. Date format: YYYY-MM-DD.
+- title: "The Science of Happiness: How to live a happier life?"
+  date: 2027-01-18
+  start: "18:00"
+  end: "19:00"
+  format: Online
+  description: A summary of what happiness research says helps, practical actions to try, and live exercises to get you started.
+  url: https://www.eventbrite.co.uk/e/the-science-of-happiness-how-to-live-a-happier-life-tickets-2003931983507
+  price: "[Klaudia: free or paid?]"
+- title: "One year of The Alphabet of Happiness: anniversary webinar"
+  date: 2026-10-26
+  start: ""
+  end: ""
+  format: Online
+  description: The book's first birthday, with 185 people live.
+  url: ""

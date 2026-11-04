@@ -1,0 +1,8 @@
+---
+interface Props { quote: string; name: string; credit?: string; card?: boolean }
+const { quote, name, credit, card = true } = Astro.props;
+---
+<figure class:list={['quote', { card }]}>
+  <blockquote><p>{quote}</p></blockquote>
+  <figcaption><strong>{name}</strong>{credit && <span>{credit}</span>}</figcaption>
+</figure>

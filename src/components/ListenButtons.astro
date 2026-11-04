@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { settings, listenUrl } from '../lib/content.mjs';
+interface Props { place: string }
+const { place } = Astro.props;
+const items = [
+  { label: 'Apple Podcasts', url: listenUrl('apple_podcasts'), icon: 'apple-podcasts-logo' },
+  { label: 'Spotify', url: listenUrl('spotify'), icon: 'spotify-logo' },
+  ...(settings.links.youtube ? [{ label: 'YouTube', url: settings.links.youtube, icon: 'youtube-logo' }] : []),
+  { label: 'Other apps', url: settings.links.podfollow, icon: 'headphones' },
+];
+---
+<div class="btn-row">
+  {items.map((i, n) => (
+    <a class:list={['btn', { 'btn--light': n > 0 }]} href={i.url} data-umami-event="listen-click" data-umami-event-app={i.label} data-umami-event-place={place}>
+      <Icon name={i.icon} /> {i.label}
+    </a>
+  ))}
+</div>

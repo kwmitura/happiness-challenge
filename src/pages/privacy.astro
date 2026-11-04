@@ -1,0 +1,20 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+const html = marked.parse(fs.readFileSync(path.join(process.cwd(), 'content/pages/privacy.md'), 'utf8'));
+---
+<Base title="Privacy notice | The Happiness Challenge" description="What this website collects through its forms and analytics, where it goes, how long it's kept, and how to ask for your data." audience="everyone">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
+      <h1 id="hero-title">Privacy notice</h1>
+      <p class="lead">Short version: forms are used only to reply to you, and the analytics don't use cookies.</p>
+    </div>
+    <Wave />
+  </section>
+  <section class="band band--yellow">
+    <div class="container"><article class="card prose" set:html={html} /></div>
+  </section>
+</Base>

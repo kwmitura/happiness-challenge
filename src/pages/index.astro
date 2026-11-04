@@ -1,0 +1,121 @@
+---
+// HOME. Audience: both. Speaking buyers first (they arrive to check Klaudia
+// out), listeners second.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import Quote from '../components/Quote.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import EventStrip from '../components/EventStrip.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel } from '../lib/content.mjs';
+import stage from '../assets/photos/stage-speak-and-shine.jpg';
+import stagePoster from '../assets/photos/stage-speak-and-shine-audience.jpg';
+import cover from '../assets/book/cover.jpg';
+
+const c = await page('home');
+const sp = await page('speaking');
+const allTalks = talks();
+const { episodes } = await episodesWithTopics();
+const latest = episodes[0];
+const count = await episodeCountLabel();
+const endorsements = readYaml('endorsements.yaml');
+const achor = endorsements[0];
+const t = readYaml('testimonials.yaml');
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Klaudia Mitura',
+  jobTitle: 'Work psychologist and certified Chief Happiness Officer',
+  url: settings.site_url,
+  image: new URL('/og-default.jpg', settings.site_url).href,
+  sameAs: [settings.links.linkedin, settings.links.instagram, settings.links.substack],
+  award: settings.award,
+};
+---
+<Base title={c.seo_title} description={c.seo_description} audience="both" jsonld={person}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <h1 id="hero-title">{settings.positioning_line}</h1>
+        <p class="lead">Klaudia Mitura, {settings.credential_line}.</p>
+        <div class="btn-row">
+          <a class="btn" href="/speaking/" data-umami-event="cta-speaking" data-umami-event-place="home-hero">{c.hero.primary_button}</a>
+          <a class="btn btn--light" href="/podcast/" data-umami-event="cta-podcast" data-umami-event-place="home-hero">{c.hero.secondary_button}</a>
+        </div>
+      </div>
+      <div class="portrait" style="aspect-ratio: 4 / 3;">
+        <Image src={stage} alt="Klaudia Mitura on stage at the Speak & Shine Summit London 2026, speaking in front of a slide reading 'The science of happiness: how to live a happier life'" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="eager" fetchpriority="high" style="object-position: 45% 40%;" />
+      </div>
+    </div>
+    <Wave />
+  </section>
+
+  <section class="proof-strip" aria-label="Proof">
+    <ul class="container">
+      <li>Endorsed by Shawn Achor</li>
+      <li>Spoken at Mishcon de Reya</li>
+      <li>Speak & Shine Summit London 2026</li>
+      <li>{count} podcast episodes since 2020</li>
+    </ul>
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="orgs-title">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">For HR, L&D and wellbeing leads</span>
+        <h2 id="orgs-title">{c.for_organisations.heading}</h2>
+        <p class="lead">{c.for_organisations.intro}</p>
+        <ul class="check-list" style="margin: 1.5rem 0 2rem;">
+          {allTalks.map((tk) => (
+            <li><Icon name="check-circle" /><span><strong>{tk.title}.</strong> {tk.summary}</span></li>
+          ))}
+        </ul>
+        <a class="btn" href="/speaking/" data-umami-event="cta-speaking" data-umami-event-place="home-orgs">{c.for_organisations.button}</a>
+      </div>
+      <VideoFacade youtubeId={sp.showreel.youtube_id} poster={stagePoster} posterAlt="Klaudia Mitura speaking to a seated audience at the Speak & Shine Summit London 2026" title={sp.showreel.caption} />
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-label="Podcast, book and newsletter">
+    <div class="container grid grid--3" style="align-items:start;">
+      {latest && (
+        <div class="stack">
+          <h2 style="font-size:1.6rem;">{c.cards.episode_heading}</h2>
+          <EpisodeCard ep={latest} />
+        </div>
+      )}
+      <div class="stack">
+        <h2 style="font-size:1.6rem;">{c.cards.book_heading}</h2>
+        <div class="card" style="display:grid; gap:1rem;">
+          <Image src={cover} alt="Cover of The Alphabet of Happiness by Klaudia Mitura" width={180} widths={[180, 360]} sizes="180px" style="border-radius:8px; box-shadow: var(--shadow-soft);" loading="lazy" />
+          <Quote card={false} quote={achor.short_quote} name={achor.name} credit={achor.credential} />
+          <a class="btn" href="/book/" data-umami-event="cta-book" data-umami-event-place="home-card">{c.cards.book_button}</a>
+        </div>
+      </div>
+      <div class="stack">
+        <h2 style="font-size:1.6rem;">{c.cards.newsletter_heading}</h2>
+        <div class="card">
+          <p>{c.cards.newsletter_intro}</p>
+          <NewsletterSignup place="home-card" compact />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EventStrip />
+
+  <section class="band band--yellow" aria-labelledby="kind-title">
+    <div class="container">
+      <h2 id="kind-title">{c.kind_words_heading}</h2>
+      <div class="grid grid--3">
+        <Quote quote={achor.quote} name={achor.name} credit={achor.credential} />
+        <Quote quote={t.speaker[0].quote} name={t.speaker[0].name} credit={t.speaker[0].role} />
+        <Quote quote={t.podcast[0].quote} name={t.podcast[0].name} credit={t.podcast[0].source} />
+      </div>
+    </div>
+  </section>
+</Base>

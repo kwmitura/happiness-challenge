@@ -1,0 +1,27 @@
+# Netlify hosting settings. Netlify builds the site whenever the GitHub repo
+# changes, gives every proposed change its own preview link, and handles the
+# forms (speaking enquiry, contact, Flourish at Work).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# On the live site, stop the build if the podcast feed can't be read, so old
+# episode data is never published. The last good version stays live.
+[context.production.environment]
+  REQUIRE_LIVE_FEED = "1"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

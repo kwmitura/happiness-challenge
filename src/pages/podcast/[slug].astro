@@ -1,0 +1,118 @@
+---
+// ONE PAGE PER EPISODE, built automatically from the Captivate feed.
+// Audience: listeners. Each page can be found by Google on its own topic.
+import Base from '../../layouts/Base.astro';
+import Wave from '../../components/Wave.astro';
+import Icon from '../../components/Icon.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import ListenButtons from '../../components/ListenButtons.astro';
+import { settings, episodesWithTopics, readYaml, topicSlug, formatDate } from '../../lib/content.mjs';
+
+export async function getStaticPaths() {
+  const { episodes } = await episodesWithTopics();
+  const extras = readYaml('episode-extras.yaml') || {};
+  return episodes.map((ep: any, i: number) => {
+    const related = episodes
+      .filter((o: any) => o.slug !== ep.slug && o.topics.some((t: string) => ep.topics.includes(t)))
+      .sort((a: any, b: any) => Math.abs(a.number - ep.number) - Math.abs(b.number - ep.number))
+      .slice(0, 3);
+    return { params: { slug: ep.slug }, props: { ep, related, extra: extras[String(ep.number)] || {}, newer: episodes[i - 1], older: episodes[i + 1] } };
+  });
+}
+
+const { ep, related, extra, newer, older } = Astro.props as any;
+const initials = ep.guest ? ep.guest.replace(/^Dr\.?\s+/, '').split(' ').map((w: string) => w[0]).join('').slice(0, 2) : '';
+const description = (ep.summary || ep.title).slice(0, 158);
+const challenge = extra.challenge || 'Pick one idea from this episode and try it before Sunday. Small is fine. Then notice what changed, and what didn\'t.';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: ep.title,
+  episodeNumber: ep.number,
+  datePublished: ep.date.slice(0, 10),
+  description: ep.summary,
+  url: new URL(ep.url, settings.site_url).href,
+  timeRequired: ep.duration.iso,
+  associatedMedia: { '@type': 'MediaObject', contentUrl: ep.audioUrl },
+  partOfSeries: { '@type': 'PodcastSeries', name: 'The Happiness Challenge', url: new URL('/podcast/', settings.site_url).href },
+  ...(ep.guest ? { actor: { '@type': 'Person', name: ep.guest } } : {}),
+};
+---
+<Base title={`#${ep.number} ${ep.title} | The Happiness Challenge podcast`} description={description} audience="listener" jsonld={ld} type="article">
+  <section class="hero" aria-labelledby="ep-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem); max-width: 60rem;">
+      <p><a class="text-link" href="/podcast/#find"><Icon name="arrow-left" /> All episodes</a></p>
+      <div class="pills" style="margin-bottom:1rem;">
+        <span class="pill">Listen now</span>
+        <span class="pill pill--yellow">{ep.bonus ? 'Bonus ' : ''}Episode #{ep.number}</span>
+      </div>
+      <h1 id="ep-title" style="font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);">{ep.title}</h1>
+      <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+        {ep.guest && (
+          <div style="display:flex; gap:0.75rem; align-items:center;">
+            <div class="guest-circle" style="width:64px; height:64px; font-size:1.2rem;" aria-hidden="true">{initials}</div>
+            <span><span class="muted" style="color:var(--deep)">With</span> <strong>{ep.guest}</strong></span>
+          </div>
+        )}
+        <span>{formatDate(ep.date)} · {ep.duration.label}</span>
+      </div>
+      <div class="card" style="margin-top:1.5rem;">
+        <audio controls preload="none" src={ep.audioUrl} style="width:100%;" data-umami-event="play-episode" data-umami-event-episode={ep.number}>
+          <a href={ep.audioUrl}>Download the episode (MP3)</a>
+        </audio>
+      </div>
+      <div style="margin-top:1.25rem;"><ListenButtons place="episode" /></div>
+    </div>
+    <Wave />
+  </section>
+
+  <section class="band band--yellow">
+    <div class="container ep-body">
+      <article class="card prose">
+        <h2 style="margin-top:0;">Show notes</h2>
+        <Fragment set:html={ep.notesHtml} />
+        {extra.research?.length > 0 && (
+          <>
+            <h2>The research mentioned</h2>
+            <ul>{extra.research.map((r: string) => <li>{r}</li>)}</ul>
+          </>
+        )}
+      </article>
+      <aside class="stack">
+        <div class="card">
+          <span class="pill">This week's challenge</span>
+          <p style="margin-top:0.9rem; color:var(--deep); font-size:1.2rem;">{challenge}</p>
+          <p style="margin:0;">What will you try this week? <a href="/newsletter/" data-umami-event="newsletter-click" data-umami-event-place="episode">Join the newsletter</a> to get a new challenge every Sunday.</p>
+        </div>
+        {ep.topics.length > 0 && (
+          <div class="card">
+            <h2 style="font-size:1.2rem;">Topics</h2>
+            <ul class="pills">
+              {ep.topics.map((t: string) => <li><a class="pill pill--teal" href={`/podcast/?topic=${topicSlug(t)}#find`}>{t}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="band band--teal" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">More on {ep.topics[0]}</h2>
+        <div class="grid grid--3">{related.map((r: any) => <EpisodeCard ep={r} />)}</div>
+        <nav class="btn-row mt-2" aria-label="Next and previous episodes">
+          {older && <a class="btn btn--light btn--small" href={older.url}><Icon name="arrow-left" /> Previous episode</a>}
+          {newer && <a class="btn btn--light btn--small" href={newer.url}>Next episode <Icon name="arrow-right" /></a>}
+        </nav>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .ep-body { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 900px) { .ep-body { grid-template-columns: 1fr; } }
+  .prose :global(a) { color: var(--deep); word-break: break-word; }
+</style>

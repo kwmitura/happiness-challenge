@@ -109,8 +109,24 @@ mean for the website. Where this file says less, the skill applies.
   - Image descriptions (alt text) on the homepage book banner spell the
     surname "Miutura". Correct to "Mitura".
   - Headings should use Advent Pro so the site matches the graphics.
-- _Website review decisions (which pages to keep, merge or drop): not
-  recorded yet. See gaps._
+- **Website review done (4 Nov 2026).** Pages, redirects and the reasons are
+  in `docs/launch-decisions.md`. New site map: Home, Speaking, Book, Podcast
+  (+ one page per episode), Podcast archive, About, Newsletter, Events, Press,
+  Contact, Free resources, Flourish at Work, Privacy, 404. Every old episode
+  page redirects to its new episode page; old series and campaign pages go to
+  the archive; the store goes to Free resources. (4 Nov 2026, Claude's
+  decision, awaiting Klaudia's sign-off)
+- **Hosting: Netlify** (forms, preview links, redirects). Analytics: Umami,
+  cookie-free. Main domain without "www". (4 Nov 2026, Claude's decision,
+  awaiting sign-off)
+- **One home for numbers that date:** `content/settings.yaml`, each with an
+  "as of" date. The episode count is worked out from the feed, never typed.
+  (4 Nov 2026; closes gap 6)
+- **Named research only, and never "proven" or "the latest scientific
+  findings"** in talk copy. **State the award exactly:** "Runner-up, Best
+  Health & Fitness Podcast, Discover Pods Awards 2020", never
+  "award-winning". **No carousels or sliders.** **No star ratings beside
+  endorsements.** (4 Nov 2026, from the rebuild spec)
 
 ## Podcast
 
@@ -119,8 +135,14 @@ mean for the website. Where this file says less, the skill applies.
   break listeners' subscriptions. Episode details come from the Captivate
   feed, not copied by hand. (4 Nov 2026)
 - **Feed URL: `https://feeds.captivate.fm/the-happiness-challenge/`**
-  Read it; never copy, host or redirect it. Given by Klaudia; not yet
-  tested from a Claude session (the network blocked it). (4 Nov 2026)
+  Read it; never copy, host or redirect it. Tested from a Claude session on
+  4 Nov 2026: 239 episodes. (4 Nov 2026)
+- **Episode numbers come from the "#239" in the title**, not Captivate's
+  episode-number field, which resets between seasons and is off by one in
+  places. (4 Nov 2026)
+- **"& Happiness" is stripped from episode titles on the site**, and the
+  "Get involved" block is cut from show notes, so each episode page has one
+  next step. (4 Nov 2026)
 
 ## Approved copy
 
@@ -135,11 +157,12 @@ Text the owner has signed off, which Claude must not reword without asking.
 
 Not covered by the brand documents. Don't guess these; ask Klaudia.
 
-1. **The website review is missing.** There is no `docs/` folder in this
-   repo, so there are no decisions yet on which pages to keep, merge or
-   drop, or which Squarespace URLs to redirect.
-2. **Where the logo files live.** The file names are known, but not their
-   location (repo, Dropbox, Canva). They need adding to the repo.
+1. ~~The website review is missing.~~ Done 4 Nov 2026: see
+   `docs/launch-decisions.md`.
+2. **The logo files.** The repo has the transparent white logo taken from
+   the current site (`src/assets/brand/logo-white.png`, 2500 × 833). The
+   original 3000 × 1000 PNG, the rounded avatar version and any SVG are
+   still needed.
 3. **Audrielle No 2 licence for web use.** Not stated whether it can be
    embedded on a website.
 4. **Approved copy beyond the credential line.** The tagline ("Happiness is
@@ -149,5 +172,8 @@ Not covered by the brand documents. Don't guess these; ask Klaudia.
 5. **Marketing Working Brief, gold-standard newsletter, mistakes list.**
    `my-brand` says these are still to come. Until then, the proof list in
    `my-brand` is the only approved proof.
-6. **Proof figures will date.** "236+ episodes" and "2,400+ readers" are
-   fixed numbers; the site needs a rule for who updates them and when.
+6. ~~Proof figures will date.~~ Settled 4 Nov 2026: numbers live in
+   `content/settings.yaml` with an "as of" date; episodes count from the feed.
+7. **UPEACE date conflict.** `my-brand` says "Global Happiness Summit 2025";
+   the current site links to Gross Global Happiness, March 2026. Ask Klaudia,
+   then update the `my-brand` master first.

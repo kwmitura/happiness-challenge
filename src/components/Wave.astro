@@ -1,0 +1,9 @@
+---
+// The wave: one per page, at the bottom of the hero, teal into yellow.
+// A soft hand-drawn curve, as in the brand guidelines.
+interface Props { from?: string; to?: string }
+const { to = 'var(--yellow)' } = Astro.props;
+---
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0 58 C 160 40, 300 30, 470 44 S 760 86, 960 64 S 1260 18, 1440 40 L1440 90 L0 90 Z" fill={to} />
+</svg>

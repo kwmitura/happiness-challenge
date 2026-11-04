@@ -1,0 +1,65 @@
+# Where Klaudia has spoken. Newest first. Audience: speaking buyers.
+# logo: a file in src/assets/venues/. upcoming: true shows it as "Coming up".
+# Dates marked [confirm] are Claude's best reading of the logos and file names.
+- organisation: Learning & Development Forum
+  event: The science of happiness at work
+  date: "2026-11"
+  date_label: November 2026
+  upcoming: true
+  logo: ""
+- organisation: Speak & Shine Summit
+  event: "How to live a happier life (8-minute talk)"
+  date: "2026-02"
+  date_label: "February 2026 [Klaudia: confirm]"
+  logo: ""
+- organisation: Mishcon de Reya
+  event: "In conversation with Klaudia Mitura: The Alphabet of Happiness"
+  date: ""
+  date_label: "[Klaudia: date]"
+  logo: mdr.jpg
+  url: https://www.mishcon.com/news/events/current/in-conversation-with-klaudia-mitura-the-alphabet-of-happiness?academy=1
+  featured: true
+- organisation: The Big Retreat Festival
+  event: Pembrokeshire, 22–25 May 2026
+  date: "2026-05"
+  date_label: May 2026
+  logo: br.jpg
+  url: https://www.thebigretreatfestival.com/
+- organisation: Gross Global Happiness, University for Peace (UPEACE)
+  event: A global executive summit, Costa Rica
+  date: "2026-03"
+  date_label: "March 2026 [Klaudia: confirm. The brand guidelines say 'Global Happiness Summit 2025']"
+  logo: ggh.jpg
+  url: https://upeacecentre.lpages.co/ggh2026/
+- organisation: Hoxton Radio
+  event: Girls Night On Air
+  date: "2026-01"
+  date_label: January 2026
+  logo: hr.jpg
+  url: https://hoxtonradio.com/girls-night-on-air-klaudia-mitura-23-01-2026/
+- organisation: Big Retreat Cambridgeshire
+  event: ""
+  date: ""
+  date_label: "[Klaudia: date]"
+  logo: brc.jpg
+  url: https://www.bigretreatcambridgeshire.com/
+- organisation: University of East London
+  event: ""
+  date: ""
+  date_label: "[Klaudia: date]"
+  logo: uel.jpg
+- organisation: Springboard
+  event: ""
+  date: ""
+  date_label: "[Klaudia: date]"
+  logo: springboard.jpg
+- organisation: The Heat
+  event: "[Klaudia: what was The Heat?]"
+  date: ""
+  date_label: "[Klaudia: date]"
+  logo: heat.jpg
+- organisation: The Fix
+  event: "[Klaudia: what was The Fix?]"
+  date: ""
+  date_label: "[Klaudia: date]"
+  logo: fix.jpg

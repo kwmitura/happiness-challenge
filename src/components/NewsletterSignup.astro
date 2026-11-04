@@ -1,0 +1,23 @@
+---
+// Substack's own sign-up box, embedded. It loads lazily, so it doesn't slow
+// the page down. If it can't load, the link underneath still works.
+import { settings } from '../lib/content.mjs';
+interface Props { heading?: string; intro?: string; place: string; compact?: boolean }
+const { heading, intro, place, compact = false } = Astro.props;
+---
+<div class="newsletter-signup">
+  {heading && <h2 style="font-size:1.4rem;">{heading}</h2>}
+  {intro && <p>{intro}</p>}
+  <iframe
+    src={settings.links.substack_embed}
+    title="Subscribe to The Happiness Challenge newsletter on Substack"
+    width="100%"
+    height={compact ? 150 : 220}
+    loading="lazy"
+    style="border:0; background:#fff; border-radius:12px; width:100%;"
+    data-umami-event="newsletter-embed-view"
+  ></iframe>
+  <p class="muted" style="font-size:0.95rem; margin-top:0.5rem;">
+    Or <a href={settings.links.substack} data-umami-event="newsletter-click" data-umami-event-place={place}>subscribe on Substack</a>. Free, and you can leave any time.
+  </p>
+</div>

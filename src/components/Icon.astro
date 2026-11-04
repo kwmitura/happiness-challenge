@@ -1,0 +1,13 @@
+---
+// Icons come from the Phosphor icon set (@phosphor-icons/core). Decorative
+// by default (hidden from screen readers); pass a label if it carries meaning.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+interface Props { name: string; weight?: 'regular' | 'bold' | 'fill'; label?: string; class?: string }
+const { name, weight = 'bold', label, class: cls } = Astro.props;
+const require = createRequire(import.meta.url);
+const file = require.resolve(`@phosphor-icons/core/assets/${weight}/${name}${weight === 'regular' ? '' : '-' + weight}.svg`);
+let svg = fs.readFileSync(file, 'utf8');
+svg = svg.replace('<svg ', `<svg ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'} class="icon${cls ? ' ' + cls : ''}" `);
+---
+<Fragment set:html={svg} />

@@ -1,0 +1,158 @@
+---
+// BOOK. Audience: readers first, speaking buyers second.
+// Layout borrowed from a classic book page (big title, cover, endorsements
+// beside it, then numbered steps). Wording kept modest: no "transformative".
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import Quote from '../components/Quote.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { settings, page, readYaml } from '../lib/content.mjs';
+import { getPodcast } from '../lib/feeds.mjs';
+import cover from '../assets/book/cover.jpg';
+import portrait from '../assets/photos/portrait-book-mug.jpg';
+
+const c = await page('book');
+const endorsements = readYaml('endorsements.yaml');
+const [achor, raj] = endorsements;
+const retailers = readYaml('retailers.yaml');
+const alphabet = readYaml('alphabet.yaml');
+const reviews = readYaml('testimonials.yaml').book;
+const { episodes } = await getPodcast();
+const epUrl = (n: number) => episodes.find((e: any) => e.number === n && !e.bonus)?.url;
+const initials = (n: string) => n.replace(/^Dr\s+/, '').split(' ').map((w) => w[0]).join('').slice(0, 2);
+
+const bookLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: c.title,
+  alternativeHeadline: c.subtitle,
+  author: { '@type': 'Person', name: 'Klaudia Mitura' },
+  publisher: { '@type': 'Organization', name: 'Collective Ink' },
+  datePublished: '2025-09',
+  isbn: c.isbn,
+  inLanguage: 'en-GB',
+  bookFormat: ['https://schema.org/Paperback', 'https://schema.org/EBook'],
+  image: new URL(cover.src, settings.site_url).href,
+};
+---
+<Base title={c.seo_title} description={c.seo_description} audience="listener, buyer" jsonld={bookLd}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="text-align:center; padding-bottom: clamp(2rem, 4vw, 3rem);">
+      <span class="eyebrow">The book</span>
+      <h1 id="hero-title" style="margin-bottom:0.2em;"><em style="font-style:normal">{c.title}</em></h1>
+      <p class="lead" style="margin-inline:auto;">{c.subtitle}</p>
+      <p style="margin-inline:auto;">{c.one_line}</p>
+    </div>
+    <div class="container book-hero">
+      <div class="card"><Quote card={false} quote={achor.quote} name={achor.name} credit={achor.credential} /></div>
+      <div class="portrait book-hero__cover">
+        <Image src={cover} alt="Cover of The Alphabet of Happiness: Create More Happiness at Work, in Relationships, and in Your Own Skin, by Klaudia Mitura" widths={[300, 450, 600]} sizes="(max-width: 860px) 70vw, 300px" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="card"><Quote card={false} quote={raj.quote} name={raj.name} credit={raj.credential} /></div>
+    </div>
+    <p class="container center" style="padding-block: 1.5rem 2rem;">{c.publisher_line}</p>
+    <Wave />
+  </section>
+
+  <section class="band band--yellow" id="buy" aria-labelledby="step1">
+    <div class="container stack">
+      <span class="pill">Step 1</span>
+      <h2 id="step1">{c.step1_heading}</h2>
+      <ul class="btn-row" style="list-style:none; padding:0; margin:0;">
+        {retailers.main.map((r: any, i: number) => (
+          <li><a class:list={['btn', { 'btn--light': i > 0 }]} href={r.url} rel="sponsored noopener" data-umami-event="retailer-click" data-umami-event-retailer={r.name}>{r.name}</a></li>
+        ))}
+      </ul>
+      <details class="more-retailers">
+        <summary class="text-link">More options, including Kindle and US shops</summary>
+        <ul class="btn-row" style="list-style:none; padding:0; margin:1rem 0 0;">
+          {retailers.more.map((r: any) => (
+            <li><a class="btn btn--light btn--small" href={r.url} rel="sponsored noopener" data-umami-event="retailer-click" data-umami-event-retailer={r.name}>{r.name}</a></li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="step2">
+    <div class="container split" style="align-items:start;">
+      <div class="stack">
+        <span class="pill">Step 2</span>
+        <h2 id="step2">{c.step2.heading}</h2>
+        <p class="lead">{c.step2.text}</p>
+        <p class="muted" style="color:var(--deep)">{c.step2.how}</p>
+      </div>
+      <div class="card"><NewsletterSignup place="book-bonus" /></div>
+    </div>
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="step3">
+    <div class="container">
+      <span class="pill">Step 3</span>
+      <h2 id="step3" style="margin-top:1rem;">{c.step3_heading}</h2>
+      <p>Each letter also has a short podcast episode from the book's launch month, so you can listen before you read.</p>
+      <ol class="alphabet card">
+        {alphabet.map((a: any) => (
+          <li>
+            <span class="alphabet__letter" aria-hidden="true">{a.letter}</span>
+            <span><strong>{a.word}.</strong> {a.line} {epUrl(a.episode) && <a class="text-link" href={epUrl(a.episode)} aria-label={`Listen: ${a.letter} for ${a.word}`}>Listen</a>}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="praise-title">
+    <div class="container stack">
+      <h2 id="praise-title">{c.praise_heading}</h2>
+      <div class="grid grid--2">
+        {endorsements.map((e: any) => (
+          <div class="card" style="display:flex; gap:1.25rem; align-items:flex-start;">
+            <div class="guest-circle" aria-hidden="true">{initials(e.name)}</div>
+            <Quote card={false} quote={e.quote} name={e.name} credit={e.credential} />
+          </div>
+        ))}
+      </div>
+      <h2 class="mt-2">{c.readers_heading}</h2>
+      <div class="grid grid--3">
+        {reviews.map((r: any) => <Quote quote={r.quote} name={r.name} credit="Reader review" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="orgs-title">
+    <div class="container split">
+      <div class="card stack">
+        <h2 id="orgs-title">{c.for_organisations.heading}</h2>
+        <p>{c.for_organisations.text}</p>
+        <a class="btn" href="/speaking/#enquiry" style="align-self:flex-start">{c.for_organisations.button}</a>
+      </div>
+      <div class="card" style="display:grid; grid-template-columns: 140px 1fr; gap:1.25rem; align-items:center;">
+        <div class="portrait" style="border-width:8px; aspect-ratio:3/4;">
+          <Image src={portrait} alt="Klaudia Mitura holding an open book and a red mug, smiling" widths={[160, 320]} sizes="140px" loading="lazy" style="object-position: 50% 20%;" />
+        </div>
+        <div>
+          <h3>{c.author.heading}</h3>
+          <p>{c.author.text}</p>
+          <a class="text-link" href="/about/">More about me <Icon name="arrow-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .book-hero { display: grid; grid-template-columns: 1fr minmax(220px, 300px) 1fr; gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
+  .book-hero__cover { transform: rotate(-2deg); }
+  @media (max-width: 860px) {
+    .book-hero { grid-template-columns: 1fr; justify-items: center; }
+    .book-hero__cover { order: -1; max-width: 260px; }
+  }
+  .alphabet { columns: 2 22rem; column-gap: 2.5rem; list-style: none; margin: 1.5rem 0 0; }
+  .alphabet li { break-inside: avoid; display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.75rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid #e2eaec; }
+  .alphabet__letter { font-weight: 800; font-size: 1.8rem; color: var(--deep); line-height: 1; }
+  .more-retailers summary { cursor: pointer; list-style: none; }
+  .more-retailers summary::-webkit-details-marker { display: none; }
+</style>

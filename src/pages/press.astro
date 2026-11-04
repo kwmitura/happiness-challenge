@@ -1,0 +1,92 @@
+---
+// PRESS. Audience: journalists and event organisers. Makes coverage easy.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { settings, page, readYaml } from '../lib/content.mjs';
+import p1 from '../assets/photos/stage-speak-and-shine.jpg';
+import p2 from '../assets/photos/stage-speak-and-shine-audience.jpg';
+import p3 from '../assets/photos/portrait-patterned-jacket.jpg';
+import p4 from '../assets/photos/portrait-light-blazer.jpg';
+
+const c = await page('press');
+const press = readYaml('press.yaml');
+const photos = [
+  { img: p4, file: 'klaudia-mitura-portrait-light-blazer.jpg', alt: 'Klaudia Mitura in a light blue blazer, smiling', label: 'Portrait, light blazer' },
+  { img: p3, file: 'klaudia-mitura-portrait-patterned-jacket.jpg', alt: 'Klaudia Mitura in a blue patterned jacket in a yellow armchair', label: 'Portrait, patterned jacket' },
+  { img: p1, file: 'klaudia-mitura-on-stage-speak-and-shine-2026.jpg', alt: 'Klaudia Mitura on stage at the Speak & Shine Summit London 2026', label: 'On stage, Speak & Shine 2026' },
+  { img: p2, file: 'klaudia-mitura-speaking-audience-2026.jpg', alt: 'Klaudia Mitura speaking to an audience at the Speak & Shine Summit London 2026', label: 'Speaking, with audience' },
+];
+---
+<Base title={c.seo_title} description={c.seo_description} audience="press">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
+      <span class="eyebrow">Press and media</span>
+      <h1 id="hero-title">Everything you need to write about Klaudia</h1>
+      <p class="lead">Bios, photos, logo files and story angles. For interviews, email <a href={`mailto:${settings.contact.press_email}?subject=Press%20enquiry`}>{settings.contact.press_email}</a>.</p>
+      {settings.downloads.media_kit && <a class="btn" href={settings.downloads.media_kit} download data-umami-event="media-kit-download"><Icon name="download-simple" /> Download media kit</a>}
+    </div>
+    <Wave />
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="bios-title">
+    <div class="container grid grid--2" style="align-items:start;">
+      <div class="card">
+        <h2 id="bios-title" style="font-size:1.6rem;">Short bio <span class="muted" style="font-size:1rem;">(about 50 words)</span></h2>
+        <p>{c.bio_short}</p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.6rem;">Long bio <span class="muted" style="font-size:1rem;">(about 150 words)</span></h2>
+        <p>{c.bio_long}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--teal" aria-labelledby="photos-title">
+    <div class="container">
+      <h2 id="photos-title">Photos and logo</h2>
+      <p>High-resolution files. Please credit: {c.photo_credit}</p>
+      <ul class="grid grid--3" style="list-style:none; padding:0;">
+        {photos.map((p) => (
+          <li class="card" style="padding:0.75rem;">
+            <Image src={p.img} alt={p.alt} widths={[360, 640]} sizes="(max-width: 700px) 100vw, 360px" loading="lazy" style="border-radius:14px; aspect-ratio:4/3; object-fit:cover; object-position:50% 25%;" />
+            <a class="text-link" style="margin:0.75rem 0.25rem 0.25rem;" href={`/press/${p.file}`} download data-umami-event="press-photo-download"><Icon name="download-simple" /> {p.label}</a>
+          </li>
+        ))}
+        <li class="card" style="padding:0.75rem; display:grid; gap:0.75rem;">
+          <div style="background:var(--teal); border-radius:14px; display:grid; place-items:center; aspect-ratio:4/3;"><Logo width={220} loading="lazy" /></div>
+          <a class="text-link" style="margin:0 0.25rem 0.25rem;" href="/press/the-happiness-challenge-logo-white-transparent.png" download><Icon name="download-simple" /> Logo (white, transparent PNG)</a>
+          <p style="margin:0 0.25rem; font-size:0.95rem;">Use it on teal or yellow only, never on white.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--yellow" aria-labelledby="cov-title">
+    <div class="container grid grid--2" style="align-items:start;">
+      <div class="card">
+        <h2 id="cov-title" style="font-size:1.6rem;">Coverage</h2>
+        <ul class="check-list">
+          {press.coverage.map((p: any) => (
+            <li><Icon name="newspaper" /><span><strong>{p.url ? <a href={p.url}>{p.outlet}</a> : p.outlet}</strong>, {p.date}: {p.title}</span></li>
+          ))}
+        </ul>
+        <h3 class="mt-2" style="font-size:1.25rem;">Award</h3>
+        <p>{settings.award}.</p>
+        <h3 style="font-size:1.25rem;">Guest on other podcasts</h3>
+        <ul class="check-list">
+          {press.guest_spots.map((g: any) => <li><Icon name="microphone" /><span><a href={g.url}>{g.show}</a>: {g.title}</span></li>)}
+        </ul>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.6rem;">Story angles</h2>
+        <p>Topics I can talk about with evidence and personal experience:</p>
+        <ol class="angles">{press.story_angles.map((s: string) => <li>{s}</li>)}</ol>
+        <a class="btn" href={`mailto:${settings.contact.press_email}?subject=Press%20enquiry`}>Email for interviews</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>.angles { padding-left: 1.25rem; display: grid; gap: 0.6rem; margin-bottom: 1.5rem; }</style>
