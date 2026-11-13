@@ -89,7 +89,7 @@ Ben's jobs unless they say Klaudia. In this order:
 
 1. **Klaudia:** create a Netlify account in your name, then connect it to this GitHub repository. Build command and folder are already set in `netlify.toml`.
 2. In Netlify, turn on **form notifications** to hello@thehappinesschallenge.co.uk for all three forms.
-3. Create a **build hook** in Netlify and save it in GitHub as the secret `NETLIFY_BUILD_HOOK`. The site then rebuilds every morning (new episodes, past events).
+3. Create a **build hook** in Netlify and save it in GitHub as the secret `NETLIFY_BUILD_HOOK`. The site then rebuilds every Thursday morning (new episodes, past events). Weekly, not daily: each rebuild costs 15 of the free plan's 300 monthly credits. (Changed 13 Nov 2026.)
 4. **Klaudia:** create the free **Umami** account and paste the website ID into `settings.yaml` (D4).
 5. Test every form end to end on the Netlify preview link. Test on an iPhone, an Android phone and a laptop.
 6. Before touching the domain, **write down every current DNS record**, above all the email (MX) records. Then point the domain at Netlify, keeping the email records exactly as they are. Check the padlock shows.

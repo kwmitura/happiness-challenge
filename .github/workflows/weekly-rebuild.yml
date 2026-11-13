@@ -1,0 +1,24 @@
+# Rebuilds the live site once a week, on Thursday mornings after new episodes
+# usually come out, so new episodes appear and past events drop off without
+# anyone touching the site. Weekly, not daily: each rebuild costs 15 of the
+# 300 monthly credits on Netlify's free plan, so daily would pause the site
+# before the month ends. (Changed 13 Nov 2026.)
+#
+# Set-up (once): in Netlify, Site configuration > Build & deploy > Build hooks,
+# create a hook (the project already has one, "Daily rebuild"). In GitHub, Settings > Secrets and
+# variables > Actions, add a secret NETLIFY_BUILD_HOOK with that URL.
+name: Weekly rebuild
+on:
+  schedule:
+    - cron: '17 10 * * 4'  # 10:17 UTC every Thursday (10:17 UK winter, 11:17 summer)
+  workflow_dispatch: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Netlify to rebuild
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK secret not set yet; skipping."; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

@@ -30,7 +30,7 @@ Or ask Claude: "Add this testimonial from the L&D Forum", and it will update the
 ## What happens automatically
 
 - **Podcast episodes** come from the Captivate feed each time the site builds. Each episode gets its own page. The site only reads the feed; Captivate still owns it, so listeners' subscriptions are never affected.
-- **The site rebuilds every morning** (once the build hook is set up), so new episodes appear and past events move to "Past".
+- **The site rebuilds every Thursday morning**, so new episodes appear and past events move to "Past". It's weekly because each rebuild uses 15 of the 300 free Netlify credits a month. To publish a new episode sooner, press "Trigger deploy" in Netlify.
 - **Old Squarespace addresses** redirect to their new pages, including every old episode page.
 - **Newsletter posts** on the Newsletter page come from Substack.
 
