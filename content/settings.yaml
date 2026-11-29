@@ -14,12 +14,10 @@ positioning_line: A work psychologist who tests happiness science on herself, th
 mission: Inspire people to create more happiness, success and impact in life with science-based hacks.
 tagline: Happiness is not the destination. Happiness is the starting point.
 
-# The day job. Naming the Science Museum Group is Klaudia's strongest edge with
-# L&D buyers, but it may need her employer's OK (conflict-of-interest policy).
-# Until she confirms, the site says "I run L&D in a large UK organisation".
-# To name it: change name_employer to true.
+# The day job. Klaudia confirmed 29 Nov 2026: naming the Science Museum Group
+# is signed off by her employer, no conflict-of-interest declaration needed.
 day_job:
-  name_employer: false
+  name_employer: true
   role: Learning and Development Manager
   employer: Science Museum Group
   unnamed_description: a large UK organisation

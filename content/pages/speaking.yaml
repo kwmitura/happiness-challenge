@@ -22,7 +22,7 @@ why:
 talks_heading: Talks
 formats:
   heading: Formats and practicalities
-  intro: "Every talk can be tailored to your audience and theme. [Klaudia: confirm the formats, lengths and group sizes below]"
+  intro: "Every talk can be tailored to your audience and theme."
   rows:
     - format: Keynote
       length: 30–60 minutes, including questions
@@ -30,7 +30,7 @@ formats:
       where: In person or online
     - format: Workshop
       length: 90 minutes to half a day
-      group: "Up to [Klaudia: max] people"
+      group: "Up to 30 people"
       where: In person or online
     - format: In conversation
       length: 45–60 minutes
@@ -40,8 +40,8 @@ formats:
       length: 45–60 minutes
       group: Any size
       where: Teams, Zoom or Google Meet
-  book_bundle: "Talk plus a book for every attendee: add a copy of The Alphabet of Happiness for each person, signed on request. [Klaudia: confirm you can supply bulk copies and the price per copy]"
-  price_signal: "Fees start from £[Klaudia: your starting fee] for an online session. I'll send a quote {reply_time}."
+  book_bundle: "Talk plus a book for every attendee: add a copy of The Alphabet of Happiness for each person at £18.99 (RRP) per copy, signed on request."
+  price_signal: "Fees start from £500 for an online session. I'll send a quote {reply_time}."
 proof:
   testimonials_heading: What audiences say
   logos_heading: Where I've spoken
@@ -53,14 +53,14 @@ faq:
   heading: Questions buyers ask
   items:
     - q: Can you tailor a talk to our theme?
-      a: "Yes. [Klaudia: how you tailor, e.g. a short call beforehand, and whether there's a fee]"
+      a: "Yes. I'll hop on a short call beforehand to get your audience and theme right, at no extra fee. [Klaudia: confirm or edit]"
     - q: Do you travel?
-      a: "[Klaudia: where you'll travel to, and how travel costs are handled]"
+      a: "I'm based in South-East London and happy to travel across the UK. For anything further afield, we'll agree travel costs when you enquire. [Klaudia: confirm or edit]"
     - q: What do you need on the day?
-      a: "[Klaudia: projector, clicker, microphone, etc.]"
+      a: "A projector or screen and a microphone for the room. I bring my own clicker. [Klaudia: confirm or edit]"
     - q: Can we record the session?
-      a: "[Klaudia: your policy on recording and sharing internally]"
+      a: "Yes, for your own internal use. If you'd like to share it more widely, just check with me first. [Klaudia: confirm or edit]"
     - q: Can attendees get a copy of the book?
       a: Yes. Ask about the talk-plus-book option when you send your enquiry.
     - q: How far ahead should we book?
-      a: "[Klaudia: your usual lead time]"
+      a: "Six to eight weeks is ideal, though I can sometimes fit in sooner, so it's worth asking. [Klaudia: confirm or edit]"
