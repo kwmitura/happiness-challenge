@@ -5,7 +5,7 @@
 import '../../styles/global.css';
 import { Image } from 'astro:assets';
 import Logo from '../../components/Logo.astro';
-import { settings, page, talks, readYaml } from '../../lib/content.mjs';
+import { settings, page, talks, readYaml, plainQuote } from '../../lib/content.mjs';
 import stage from '../../assets/photos/stage-speak-and-shine.jpg';
 const c = await page('speaking');
 const allTalks = talks();
@@ -73,12 +73,12 @@ const t = readYaml('testimonials.yaml').speaker;
         <div class="box">
           <h2>Proof</h2>
           <ul>
-            <li>Book endorsed by Shawn Achor: “{achor.short_quote}”</li>
+            <li>Book endorsed by Shawn Achor: “{plainQuote(achor.short_quote)}”</li>
             <li>Spoken at Mishcon de Reya, Speak & Shine Summit London 2026, The Big Retreat Festival, Gross Global Happiness (UPEACE)</li>
             <li>{settings.award}</li>
             <li>The Happiness Challenge podcast, since 2020</li>
           </ul>
-          <blockquote style="margin-top:2mm;">“{t[0].quote}” <span class="muted">({t[0].name})</span></blockquote>
+          <blockquote style="margin-top:2mm;">“{plainQuote(t[0].quote)}” <span class="muted">({t[0].name})</span></blockquote>
         </div>
       </div>
       <div class="box">

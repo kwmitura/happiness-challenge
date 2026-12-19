@@ -15,9 +15,10 @@ const { episodes, themes, show } = await episodesWithTopics();
 const latest = episodes[0];
 const over = await episodesOverLabel();
 // Themed campaigns, shared with the archive page (content/archive.yaml).
+// Each opens to list its episodes (they used to live on the archive page).
 const campaigns = readYaml('archive.yaml').campaigns.map((s: any) => ({
   ...s,
-  count: episodes.filter((e: any) => !e.bonus && e.number >= s.episodes[0] && e.number <= s.episodes[1]).length,
+  eps: episodes.filter((e: any) => !e.bonus && e.number >= s.episodes[0] && e.number <= s.episodes[1]).sort((x: any, y: any) => x.number - y.number),
 }));
 const counts = Object.fromEntries(themes.map((t: string) => [t, episodes.filter((e: any) => e.topics.includes(t)).length]));
 
@@ -41,7 +42,7 @@ const series = {
         <h1 id="hero-title">{c.hero.heading}</h1>
         <p class="lead">{c.hero.line}</p>
         <ListenButtons place="podcast-hero" />
-        <p style="margin-top:1.25rem; font-size:1.05rem;">{settings.award}. Rated {settings.numbers.spotify_rating}★ on Spotify.</p>
+        <p style="margin-top:1.25rem; font-size:1.05rem;">{settings.award}. Rated {settings.numbers.podcast_rating}★ on {settings.numbers.podcast_rating_platforms}.</p>
       </div>
       <div class="portrait" style="aspect-ratio: 4 / 5; max-width: 380px; justify-self: center;">
         <Image src={portrait} alt="Klaudia Mitura in a light blue blazer, smiling and holding a red mug" widths={[320, 480, 760]} sizes="(max-width: 860px) 80vw, 380px" loading="eager" style="object-position: 50% 15%;" />
@@ -101,18 +102,23 @@ const series = {
     </div>
   </section>
 
-  <section class="band band--yellow" aria-labelledby="campaigns-title">
+  <section class="band band--yellow" id="campaigns" aria-labelledby="campaigns-title">
     <div class="container">
       <h2 id="campaigns-title">{c.campaigns.heading}</h2>
       <p>{c.campaigns.intro}</p>
-      <div class="grid grid--2">
+      <div class="grid grid--2" style="align-items:start;">
         {campaigns.map((s: any) => (
-          <a class="card campaign" href={`/podcast/archive/#${s.id}`}>
-            <span class="pill pill--teal" style="align-self:flex-start;">{s.years}</span>
-            <h3 style="margin:0.25rem 0 0;">{s.name}</h3>
-            <p style="margin:0;">{s.description}</p>
-            <span class="text-link">{s.count} episodes <Icon name="arrow-right" /></span>
-          </a>
+          <div class="card" id={s.id}>
+            <span class="pill pill--teal">{s.years}</span>
+            <h3 style="margin-top:0.75rem;">{s.name}</h3>
+            <p>{s.description}</p>
+            <details>
+              <summary class="text-link" style="cursor:pointer;">{s.eps.length} episodes</summary>
+              <ol class="archive-list">
+                {s.eps.map((e: any) => <li><a href={e.url}>#{e.number} {e.title}</a> <span class="muted">{formatDate(e.date, { month: 'short', year: 'numeric' })}</span></li>)}
+              </ol>
+            </details>
+          </div>
         ))}
       </div>
       <p class="mt-2"><a class="text-link" href="/podcast/archive/">{c.campaigns.link} <Icon name="arrow-right" /></a></p>
@@ -133,9 +139,7 @@ const series = {
 <style>
   .latest { display: grid; gap: 1.5rem; grid-template-columns: 1.2fr 1fr; align-items: center; }
   .latest h2 a { text-decoration: none; }
-  .campaign { text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; transition: transform 0.15s ease; }
-  .campaign:hover { transform: translateY(-3px); }
-  .campaign .text-link { margin-top: auto; }
+  .archive-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.4rem; max-height: 24rem; overflow: auto; font-size: 1.05rem; }
   @media (max-width: 760px) { .latest { grid-template-columns: 1fr; } }
   .finder { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
   .search-box { position: relative; }

@@ -65,6 +65,13 @@ export async function page(name) {
   return fillDeep(readYaml(`pages/${name}.yaml`));
 }
 
+// Quotes can mark key phrases with ==double equals== (see endorsements.yaml
+// and testimonials.yaml). highlight() turns them into a yellow highlighter
+// mark; plainQuote() strips the marks for places that show plain text.
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const highlight = (s) => escapeHtml(s ?? '').replace(/==(.+?)==/g, '<mark class="praise">$1</mark>');
+export const plainQuote = (s) => String(s ?? '').replace(/==(.+?)==/g, '$1');
+
 // Inline markdown (*italic*, **bold**, [link](url)) for short strings.
 export const md = (s) => (s ? marked.parseInline(String(s)) : '');
 
