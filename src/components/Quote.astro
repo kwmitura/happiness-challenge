@@ -1,8 +1,9 @@
 ---
+import { highlight } from '../lib/content.mjs';
 interface Props { quote: string; name: string; credit?: string; card?: boolean }
 const { quote, name, credit, card = true } = Astro.props;
 ---
 <figure class:list={['quote', { card }]}>
-  <blockquote><p>{quote}</p></blockquote>
+  <blockquote><p set:html={highlight(quote)} /></blockquote>
   <figcaption><strong>{name}</strong>{credit && <span>{credit}</span>}</figcaption>
 </figure>

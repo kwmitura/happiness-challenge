@@ -8,17 +8,17 @@ import { readYaml, episodesWithTopics, formatDate } from '../../lib/content.mjs'
 const a = readYaml('archive.yaml');
 const { episodes } = await episodesWithTopics();
 const inRange = (r: number[]) => episodes.filter((e: any) => e.number >= r[0] && e.number <= r[1]).sort((x: any, y: any) => x.number - y.number);
+// Themed campaigns are shown on the Podcast page, not here.
 const groups = [
   { heading: 'Series', items: a.series },
-  { heading: 'Themed campaigns', items: a.campaigns },
 ];
 ---
-<Base title="Podcast archive: every series and campaign | The Happiness Challenge" description="Every series and themed campaign of The Happiness Challenge podcast since 2020, from the A to Z series to the 10-Day Wellbeing Habit Quest." audience="listener">
+<Base title="Podcast archive: every series | The Happiness Challenge" description="Every series of The Happiness Challenge podcast since 2020, from the original A to Z series to the current format." audience="listener">
   <section class="hero" aria-labelledby="hero-title">
     <div class="container" style="padding-bottom: clamp(2rem, 4vw, 3rem);">
       <p><a class="text-link" href="/podcast/"><Icon name="arrow-left" /> Podcast</a></p>
       <h1 id="hero-title">Podcast archive</h1>
-      <p class="lead">Every series and campaign since 2020. Open one to see its episodes.</p>
+      <p class="lead">Every series since 2020. Open one to see its episodes. Themed campaigns are on the <a href="/podcast/#campaigns">Podcast page</a>.</p>
     </div>
     <Wave />
   </section>

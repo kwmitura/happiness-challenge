@@ -2,43 +2,47 @@
 # speaking buyers. Wording copied exactly from the source; don't paraphrase.
 # Achor and Raghunathan: from the old website. The rest: from Klaudia's
 # website review (Dec 2026).
-# The first two appear beside the cover at the top of the Book page; the first
-# also appears on the Home page and speaker one-pager. Keep Achor first.
+# The first two appear beside the cover at the top of the Book page (and are
+# left out of the praise section below it); the first also appears on the
+# Home page and speaker one-pager. Keep Achor first.
+# ==Double equals== around a phrase highlights it in yellow on the site.
 # photo: add a file to src/assets/endorsers/ and put its name here.
 - name: Shawn Achor
   credential: New York Times bestselling author of The Happiness Advantage and Big Potential
-  quote: "Whether you are looking for scientific insights into how happiness works or practical ways to boost joy in your daily life, this book offers a clear path forward. The Alphabet of Happiness is a wonderful resource for those intent on making positive change in their lives."
+  quote: "Whether you are looking for scientific insights into how happiness works or practical ways to boost joy in your daily life, this book ==offers a clear path forward==. The Alphabet of Happiness is ==a wonderful resource== for those intent on making positive change in their lives."
   short_quote: "A wonderful resource for those intent on making positive change in their lives."
   photo: ""   # [Klaudia: a photo of Shawn Achor you have permission to use]
 - name: Dr Raj Raghunathan
   credential: Bestselling author of If You're So Smart, Why Aren't You Happy?
-  quote: "I highly recommend this delightful book. Klaudia will convince you that learning to be happy is as easy as A, B, C!"
+  quote: "==I highly recommend this delightful book==. Klaudia will convince you that learning to be happy is as easy as A, B, C!"
   photo: ""   # [Klaudia: photo of Raj Raghunathan, with permission]
 - name: Robin Dunbar
   credential: "Author of Friends: Understanding the Power of Our Most Important Relationships"
-  quote: "An engaging exploration of the most important things we can ever have – friendships and happiness."
+  quote: "==An engaging exploration== of the most important things we can ever have – friendships and happiness."
   photo: ""
 - name: Tanith Carey
   credential: Psychology author of Feeling 'Blah'? Why Anhedonia Has Left You Joyless and How to Recapture Life's Highs
-  quote: "There's so much written about happiness these days – but Klaudia has done a beautiful job of organising the most essential findings into this wonderful A–Z guide, while talking movingly about how she has taken her personal happiness into her own hands, as we all need to in the modern world."
+  quote: "There's so much written about happiness these days – but Klaudia has done ==a beautiful job== of organising the most essential findings into this ==wonderful A–Z guide==, while talking movingly about how she has taken her personal happiness into her own hands, as we all need to in the modern world."
   photo: ""
 - name: Dr Vikki Barnes
   credential: "Clinical and organisational psychologist, author of Free Happiness: The Art and Science of Positivity"
-  quote: "Happiness is an understated field and I enjoyed reading Klaudia's thoughts and ideas via this accessible A–Z, which she has put her heart into and included her own personal stories that people can identify with. We can all take simple steps to make our world happier."
+  quote: "Happiness is an understated field and I enjoyed reading Klaudia's thoughts and ideas via this ==accessible A–Z==, which she has ==put her heart into== and included her own personal stories that people can identify with. We can all take simple steps to make our world happier."
   photo: ""
 - name: Caroline Pankhurst
   credential: Founder of Be Braver, a business coaching consultant and researcher in the psychology of courage
-  quote: "Imagine being gifted happiness? Nothing makes me happier than applied psychology that's practical, bite size and proven. I think if we are honest, we've all got room for more happiness in our lives? Packed with questions, suggestions and ideas – a gift of a book."
+  quote: "Imagine being gifted happiness? Nothing makes me happier than applied psychology that's ==practical, bite size== and proven. I think if we are honest, we've all got room for more happiness in our lives? Packed with questions, suggestions and ideas – ==a gift of a book==."
   photo: ""
 - name: Sarita Godber
   credential: Director of People and Culture at the Science Museum Group
-  quote: "In The Alphabet of Happiness, Klaudia skilfully blends theory and practical wisdom, sharing her own personal stories with endearing openness and optimism. A much-needed reminder not to be a bystander in our own state of happiness."
+  quote: "In The Alphabet of Happiness, Klaudia ==skilfully blends theory and practical wisdom==, sharing her own personal stories with ==endearing openness and optimism==. A much-needed reminder not to be a bystander in our own state of happiness."
   photo: ""
 - name: Gemma Islip
   credential: Head of Talent & Culture at the Science Museum Group
-  quote: "This book will change how you approach your day-to-day life and is filled with practical ideas and tips. Klaudia brings her energy, passion and personal experience and couples it with well-researched behavioural science. A powerful combination!"
+  quote: "This book will change how you approach your day-to-day life and is ==filled with practical ideas and tips==. Klaudia brings her energy, passion and personal experience and couples it with ==well-researched behavioural science==. A powerful combination!"
   photo: ""
 - name: Sarah Rozenthuler
-  credential: "[Klaudia: Sarah Rozenthuler's credential line, e.g. her book title]"
-  quote: "An excellent, science-backed window into happiness. There are top tips, of course, but also heart-warming stories and some great humour from the author. It's a book I'll dip into time and time again."
+  # Klaudia (Dec 2026): chartered psychologist and author. Her two books are
+  # Now We're Talking (Pearson, 2024) and Powered by Purpose (FT Publishing).
+  credential: Chartered psychologist, author of Now We're Talking and Powered by Purpose
+  quote: "==An excellent, science-backed window into happiness==. There are top tips, of course, but also heart-warming stories and some great humour from the author. It's a book I'll dip into ==time and time again==."
   photo: ""

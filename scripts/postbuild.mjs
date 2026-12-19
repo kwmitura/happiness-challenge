@@ -18,12 +18,13 @@ const SECTION_HOME = {
   'series-2': '/podcast/archive/',
   'series-3': '/podcast/archive/',
   'series-4-the-happiness-challenge': '/podcast/archive/',
-  'the-happiness-reset-campaign-2024': '/podcast/archive/',
-  'the-happiness-reset-at-work-2025': '/podcast/archive/',
-  'the-summer-break': '/podcast/archive/',
-  'back-to-work-series': '/podcast/archive/',
-  'the-alphabet-of-happiness-boost': '/podcast/archive/',
-  '10day-wellbeing-habit-quest': '/podcast/archive/',
+  // Themed campaigns now live on the Podcast page.
+  'the-happiness-reset-campaign-2024': '/podcast/',
+  'the-happiness-reset-at-work-2025': '/podcast/',
+  'the-summer-break': '/podcast/',
+  'back-to-work-series': '/podcast/',
+  'the-alphabet-of-happiness-boost': '/podcast/',
+  '10day-wellbeing-habit-quest': '/podcast/',
 };
 
 const fixed = [
@@ -78,7 +79,7 @@ const lines = [
 ];
 fs.writeFileSync(path.join(DIST, '_redirects'), lines.join('\n') + '\n');
 console.log(`[postbuild] Wrote ${lines.length - 2} redirects (${episodeRules.length - unmatched.length} old episode pages matched to new ones).`);
-if (unmatched.length) console.log(`[postbuild] Old pages sent to the archive instead: ${unmatched.join(', ')}`);
+if (unmatched.length) console.log(`[postbuild] Old episode pages with no match, sent to their section's new page instead: ${unmatched.join(', ')}`);
 
 // ---------- 2. Placeholders ----------
 const GAP = /\[(?:Klaudia:|confirm)[^\]]*\]/g;

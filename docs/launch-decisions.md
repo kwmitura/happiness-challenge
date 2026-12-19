@@ -128,3 +128,9 @@ Still open from the review:
 - **Sarah Rozenthuler's credential line** (still a gap on the Book page).
 - **Three small edits to the book description** for the house style: "fulfilment" (British spelling), "award-winning" taken out, and "achieve genuine positive transformation in your life" changed to "make real, positive changes in your life". Change them back in `content/pages/book.yaml` if you'd rather keep the original.
 - **One-line description:** added "a" ("and a practical habit to try").
+
+### Second round of review changes (19 December 2026)
+
+- **Podcast:** "Rated 5★ on Spotify and Apple Podcasts" (Apple Podcasts UK showed 5.0 from 31 ratings on 19 Dec 2026; `settings.yaml` → `podcast_rating`). Themed campaigns now open in place to list their episodes, and they've been taken off the archive page, which now holds the series only. Old Squarespace campaign addresses now redirect to the Podcast page.
+- **Book:** the praise section no longer shows initials circles, or Achor and Raghunathan (they're quoted beside the cover). Sarah Rozenthuler's credential is filled in. Klaudia gave her book as "Now We Are Talking: Empowered by Purpose"; those are two separate books, *Now We're Talking* (Pearson, 2024) and *Powered by Purpose* (FT Publishing), so the line names both.
+- **Highlights:** key phrases in every endorsement and testimonial are highlighted with a light Sunshine Yellow pen stroke, on the Book, Home and Speaking pages. To change one, move the `==double equals==` around the words in `content/endorsements.yaml` or `content/testimonials.yaml`.

@@ -27,9 +27,11 @@ day_job:
 numbers:
   newsletter_readers: "2,400+"
   newsletter_readers_as_of: October 2026
-  # Podcast rating shown on the Podcast page ("Rated 5★ on Spotify").
-  spotify_rating: "5"
-  spotify_rating_as_of: December 2026
+  # Podcast rating shown on the Podcast page ("Rated 5★ on Spotify and Apple
+  # Podcasts"). Checked 19 Dec 2026: Apple Podcasts UK showed 5.0 from 31 ratings.
+  podcast_rating: "5"
+  podcast_rating_platforms: Spotify and Apple Podcasts
+  podcast_rating_as_of: December 2026
   book_copies_sold: "500+"
   book_copies_sold_as_of: October 2026
   show_book_sales_on_site: false   # turn on once the number helps (e.g. 1,000)

@@ -10,5 +10,5 @@ find:
 # Themed campaigns: the cards come from content/archive.yaml.
 campaigns:
   heading: Themed campaigns
-  intro: Short runs of episodes on one theme. Pick one and listen in order.
+  intro: Short runs of episodes on one theme. Open one to see its episodes.
   link: Browse past series

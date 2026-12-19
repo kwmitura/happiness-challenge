@@ -28,7 +28,8 @@ const firstReviews = reviews.slice(0, 6);
 const moreReviews = reviews.slice(6);
 const { episodes } = await getPodcast();
 const epUrl = (n: number) => episodes.find((e: any) => e.number === n && !e.bonus)?.url;
-const initials = (n: string) => n.replace(/^Dr\s+/, '').split(' ').map((w) => w[0]).join('').slice(0, 2);
+// Achor and Raghunathan are quoted beside the cover, so the praise section starts from the third.
+const praise = endorsements.slice(2);
 
 const bookLd = {
   '@context': 'https://schema.org',
@@ -131,12 +132,7 @@ const bookLd = {
     <div class="container stack">
       <h2 id="praise-title">{c.praise_heading}</h2>
       <div class="grid grid--2">
-        {endorsements.map((e: any) => (
-          <div class="card" style="display:flex; gap:1.25rem; align-items:flex-start;">
-            <div class="guest-circle" aria-hidden="true">{initials(e.name)}</div>
-            <Quote card={false} quote={e.quote} name={e.name} credit={e.credential} />
-          </div>
-        ))}
+        {praise.map((e: any) => <Quote quote={e.quote} name={e.name} credit={e.credential} />)}
       </div>
       <h2 class="mt-2">{c.readers_heading}</h2>
       <div class="grid grid--3">
