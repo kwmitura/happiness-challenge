@@ -29,12 +29,41 @@ podcast:
     source: Apple Podcasts review
 
 book:
-  - quote: "Packed with information and practical advice, this book is an extremely valuable resource. Some chapters resonated with me so strongly, it felt like the author was writing to me directly."
-    name: "@Turnupthebooks"
-  - quote: "Klaudia weaves research, real-life stories, and reflection prompts with such warmth that it feels less like reading a self-help book and more like sitting down for a cuppa with someone who just gets it."
+  # Reader reviews from the two online book review tours (May 2025 and
+  # Jan–Feb 2026). Long reviews are trimmed to a sentence or two in
+  # the reviewer's own words, never reworded. The first six show
+  # on the Book page; the rest sit under "More reader reviews".
+  - quote: "Klaudia Mitura weaves research, real-life stories, and reflection prompts with such warmth that it feels less like reading a self-help book and more like sitting down for a cuppa with someone who just gets it."
     name: katie_the_reader
+  - quote: "Packed with information and practical advice, this book is an extremely valuable resource. Some chapters resonated with me so strongly, it felt like the author was writing to me directly."
+    name: "@turnup4thebooks"
+  - quote: "I am pleased to report there's no sign of \u201ctoxic positivity\u201d. Instead, Klaudia Mitura blends research, real-life examples and gentle reflection prompts in a way that feels supportive and achievable."
+    name: "@boo.koclock"
+  - quote: "A reassuringly human book that you can dip into and look for support on all sorts of topics. It feels like a recipe book to being a human."
+    name: Ira
+    source: Goodreads review
+  - quote: "What stood out most for me is Klaudia's warmth and honesty. She shares personal stories alongside well-researched behavioural science, so it never feels preachy or too scientific, it feels like a supportive companion."
+    name: "@kaykett1967"
+  - quote: "My copy ended up very heavily annotated and it's definitely one that I will be returning to time and again when I need a little boost."
+    name: "@staceywh_17"
   - quote: "Klaudia Mitura's book explores how to become happy in a gentle, non-judgemental way. A charming book that gets you thinking and in itself, makes you feel happier."
-    name: "@Reviewstudiouk"
+    name: "@ReviewStudioUK"
+  - quote: "The Alphabet of Happiness by Klaudia Mitura is one of those books that feels gentle, thoughtful, and genuinely supportive rather than preachy or overwhelming."
+    name: "@teaandbooklover"
+  - quote: "Each chapter starts with a quote and then gently leads you into the science behind that particular theme, all explained in a way that feels accessible rather than overwhelming."
+    name: "@booknerdzara"
+  - quote: "What makes this book different is that it blends science backed evidence with warmth and encouragement. It doesn't promise unrealistic, constant happiness; instead, it offers practical ways to bring joy across different areas of life."
+    name: "@escape_into_a_good_book"
+  - quote: "The book offers a toolbox of ideas for the reader to adapt and relate to their own individual life and circumstances - within work, within relationships and within themselves."
+    name: "@readabookandlearnanewword"
+  - quote: "A much-needed reminder that we are not powerless in our own happiness, and that small changes can have a real impact. I'm off to listen to the podcast now!"
+    name: "@dianaashlee"
+  - quote: "Informative, helpful and at times funny this is the perfect companion to anyone who ever has those moments of thinking what is missing."
+    name: "@whatyoutolkienabout"
+  - quote: "The book is very informative and an easy read without scientific jargon. It's certainly one to pick up and peruse at your leisure or when you need a helping hand to lift your mood."
+    name: "@redhead_reviews1"
+  - quote: "It's divided into chapters from A-Z and you can easily jump from one chapter to another, depending how you feel when you pick up the book."
+    name: "@monsoonofrandom"
   - quote: "A bright, engaging guide to well-being that offers practical ways to bring more meaning, joy, and balance into both life and work. A refreshing, useful read I'll be recommending, especially to fellow business owners."
     name: "@Rhianvirtualassistant"
   - quote: "It's just a lovely, light book, which gives hope for happiness. A must for anyone seeking self-help, kindness and positivity."

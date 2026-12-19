@@ -2,8 +2,8 @@
 #
 # HOW TO REVIEW (one sitting): read down the list, fix any topics that look
 # wrong, then change "approved: false" to "approved: true". Approved episodes
-# are never overwritten. New episodes get suggestions when someone runs
-# "npm run topics:suggest".
+# are never overwritten. New episodes are tagged automatically when the site
+# builds, and get added to this file when someone runs "npm run topics:suggest".
 #
 # Each episode can have one or two topics from the list of themes below.
 themes:
@@ -976,6 +976,26 @@ episodes:
     approved: false
   '239':
     title: How to Create Your Winter Self-Care Plan
+    topics: [Body & rest]
+    approved: false
+  '240':
+    title: 'Fine on Paper, Feeling Off: Midlife Realignment with Kate Kilby'
+    topics: [Purpose & meaning]
+    approved: false
+  '241':
+    title: 'From Notes to Next Step: 3 Exercises to Find What You Want'
+    topics: [Purpose & meaning, Mindset]
+    approved: false
+  '242':
+    title: 'Mind the Happiness Gap: How to look forward to things without being let down'
+    topics: [Mindset]
+    approved: false
+  '243':
+    title: How to end a tough year well when you're running on empty
+    topics: [Resilience, Body & rest]
+    approved: false
+  '244':
+    title: "Rest That Actually Restores: Why Time Off Doesn't Recharge You"
     topics: [Body & rest]
     approved: false
   bonus-72:

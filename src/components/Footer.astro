@@ -2,7 +2,8 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { settings } from '../lib/content.mjs';
-const year = new Date().getFullYear();
+// Never earlier than 2027 (Klaudia's review, Dec 2026); moves on by itself after that.
+const year = Math.max(new Date().getFullYear(), 2027);
 ---
 <footer class="site-footer">
   <div class="container">

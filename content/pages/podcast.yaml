@@ -7,5 +7,8 @@ hero:
 find:
   heading: Find an episode
   intro: Find your next episode with the topics below, or search.
-start_here:
-  heading: New here? Start with these
+# Themed campaigns: the cards come from content/archive.yaml.
+campaigns:
+  heading: Themed campaigns
+  intro: Short runs of episodes on one theme. Pick one and listen in order.
+  link: Browse past series
