@@ -29,12 +29,21 @@ export async function episodeCountLabel() {
   return `${episodeCount}`;
 }
 
-// Replaces {readers}, {episodes}, {day_job}, {day_job_full}, {reply_time}
+// "Over 240" style figure: the episode count rounded down to the ten below,
+// so the wording stays true as new episodes come out (241–250 → "over 240").
+export async function episodesOverLabel() {
+  const n = Number(await episodeCountLabel());
+  return `${Math.floor((n - 1) / 10) * 10}`;
+}
+
+// Replaces {readers}, {episodes}, {episodes_over}, {day_job}, {day_job_full}, {reply_time}
 export async function fill(str) {
   if (typeof str !== 'string') return str;
   const eps = await episodeCountLabel();
+  const over = await episodesOverLabel();
   return str
     .replaceAll('{readers}', settings.numbers.newsletter_readers)
+    .replaceAll('{episodes_over}', over)
     .replaceAll('{episodes}', eps)
     .replaceAll('{day_job_full}', dayJob(true))
     .replaceAll('{day_job}', dayJob(false))
@@ -91,13 +100,39 @@ export function topicSlug(name) {
   return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-// Episodes with topics attached.
+// Suggests one or two topics for an episode from the keywords in
+// episode-topics.yaml (title words count three times as much as show notes).
+// Used by "npm run topics:suggest" and, at every build, for any new episode
+// that isn't in episode-topics.yaml yet, so new episodes never go untagged.
+export function suggestTopics(ep, themes) {
+  const hay = ` ${ep.title} ${ep.summary || ''} `.toLowerCase();
+  const titleHay = ` ${ep.title} `.toLowerCase();
+  const scored = themes
+    .map((t) => {
+      let score = 0;
+      for (const kw of t.keywords) {
+        const re = new RegExp('\\b' + String(kw).toLowerCase().replace(/[.*+?^${}()|[\]\\#]/g, '\\$&'));
+        if (re.test(titleHay)) score += 3;
+        else if (re.test(hay)) score += 1;
+      }
+      return { name: t.name, score };
+    })
+    .filter((t) => t.score >= 2)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2)
+    .map((t) => t.name);
+  return scored.length ? scored : ['Mindset'];
+}
+
+// Episodes with topics attached. Episodes listed in episode-topics.yaml use
+// those tags; newer ones get automatic suggestions until someone runs
+// "npm run topics:suggest" and approves them.
 export async function episodesWithTopics() {
   const { episodes, live, show } = await getPodcast();
   const t = topicsData();
   const list = episodes.map((e) => {
     const key = e.bonus ? `bonus-${e.number}` : String(e.number);
-    const topics = t.episodes?.[key]?.topics ?? [];
+    const topics = t.episodes?.[key]?.topics ?? suggestTopics(e, t.themes);
     return { ...e, topics };
   });
   return { episodes: list, live, show, themes: t.themes.map((x) => x.name) };
@@ -105,5 +140,5 @@ export async function episodesWithTopics() {
 
 export function listenUrl(kind) {
   const l = settings.links;
-  return l[kind] || l.podfollow;
+  return l[kind] || l.captivate_listen;
 }

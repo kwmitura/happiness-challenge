@@ -107,3 +107,24 @@ Ben's jobs unless they say Klaudia. In this order:
 - Turnstile spam check, if spam gets through (D2).
 - An SVG version of the logo, if one exists.
 - Test Advent Pro body text on a phone in week one. If it tires the eye, increase the size or weight, rather than changing the font.
+
+---
+
+## 4. Klaudia's website review (done 19 December 2026)
+
+Every item in the review has been made. What changed, and what it replaces above:
+
+- **Header:** logo and menu are bigger.
+- **About:** the story is now Klaudia's own words (closes gap 11). MCIPD removed (replaces D12). Day job reads "Learning and Development Manager at the Science Museum Group in the UK". "Three ways in" is now "Three ways to learn more".
+- **Footer:** © 2027 on every page. It moves on by itself in 2028.
+- **Podcast:** "Since 2020 · Over 240 episodes" (worked out from the feed, rounded down to the ten below, so it stays true). "Rated 5★ on Spotify" replaces the Apple rating (`settings.yaml` → `spotify_rating`). "Find an episode" shows 6 episodes, then "Load more". "New here? Start with these" is replaced by the themed campaigns from the archive, with a "Browse past series" link (replaces D20).
+- **Podcast links (closes gap 16):** the old podfollow link now just bounces to the old Squarespace homepage, which is why the buttons weren't working. The Apple Podcasts and Spotify buttons now go straight to the show, and "Other apps" goes to Captivate's listen page.
+- **Episode tags:** new episodes weren't getting tags because tagging only ran when someone typed `npm run topics:suggest`. Now any episode not in `content/episode-topics.yaml` is tagged automatically at each build. #240–#244 are tagged by hand and waiting for approval with the rest (D7).
+- **Book:** new one-line description; "Featured in" band (Happiful, The Sunday Mirror, Best Magazine, Chat Magazine, Kin Magazine, Hoxton Radio); Step 1/2/3 labels removed; the free-bonus section is replaced by the book description next to the photo of Klaudia holding the books (replaces D11); the flat-lay book photo sits beside "Get your copy"; the 26 entries are now the real chapter titles (closes D15); nine endorsements; 17 reader reviews from the two review tours (6 shown, the rest under "More reader reviews").
+
+Still open from the review:
+
+- **"Featured in" logos.** The band shows the outlet names. To show logos, drop the files into `src/assets/featured/` and add each file name in `content/pages/book.yaml`.
+- **Sarah Rozenthuler's credential line** (still a gap on the Book page).
+- **Three small edits to the book description** for the house style: "fulfilment" (British spelling), "award-winning" taken out, and "achieve genuine positive transformation in your life" changed to "make real, positive changes in your life". Change them back in `content/pages/book.yaml` if you'd rather keep the original.
+- **One-line description:** added "a" ("and a practical habit to try").

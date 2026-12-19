@@ -27,9 +27,9 @@ day_job:
 numbers:
   newsletter_readers: "2,400+"
   newsletter_readers_as_of: October 2026
-  apple_rating: "4.8"
-  apple_rating_count: 39
-  apple_rating_as_of: October 2026
+  # Podcast rating shown on the Podcast page ("Rated 5★ on Spotify").
+  spotify_rating: "5"
+  spotify_rating_as_of: December 2026
   book_copies_sold: "500+"
   book_copies_sold_as_of: October 2026
   show_book_sales_on_site: false   # turn on once the number helps (e.g. 1,000)
@@ -48,11 +48,12 @@ links:
   substack_embed: https://thehappinesschallenge.substack.com/embed
   linkedin: https://www.linkedin.com/in/klaudiamitura/
   instagram: https://www.instagram.com/thehappinesschallenge_klaudia/
-  podfollow: https://podfollow.com/the-happiness-challenge
-  # Direct podcast app links. If left blank, the button uses podfollow,
-  # which sends each listener to their own app.
-  apple_podcasts: ""      # [Klaudia: paste your Apple Podcasts show link]
-  spotify: ""             # [Klaudia: paste your Spotify show link]
+  # The "Other apps" button uses captivate_listen (below): Captivate's page
+  # listing every app the show is on. (podfollow.com/the-happiness-challenge now just redirects to the old
+  # Squarespace homepage, so it's no longer used. Checked 19 Dec 2026.)
+  # Direct podcast app links, taken from Captivate's listen page, 19 Dec 2026.
+  apple_podcasts: https://podcasts.apple.com/gb/podcast/the-happiness-challenge/id1523922168
+  spotify: https://open.spotify.com/show/5XIP3juJEnUiE8DtbSm4ob
   youtube: ""             # leave blank if the podcast isn't on YouTube
   captivate_listen: https://the-happiness-challenge.captivate.fm/listen
   book_short_link: https://mybook.to/AlphabetofHappiness
@@ -68,6 +69,3 @@ analytics:
   umami_website_id: "d84ac591-697d-4488-94c1-f2544108aa9e"
   umami_script: https://cloud.umami.is/script.js
 
-# Podcast episodes picked for new listeners ("Start here" on the Podcast page).
-# Use episode numbers. These are Claude's suggestions: [Klaudia: confirm or swap]
-start_here: [237, 219, 207]

@@ -1,32 +1,31 @@
-# The 26 principles of The Alphabet of Happiness, used on the Book page.
-# Audience: readers. Each links to its short "Alphabet of Happiness Boost"
-# podcast episode (Oct 2025), so the book and the podcast share one map.
-# Letters and episode numbers come from the Boost episode titles in the feed.
-# The one-line descriptions are drafted from those episodes' show notes.
-# [Klaudia: confirm the 26 match the book's chapter titles, and edit any line]
-- { letter: A, word: Acceptance, line: "Be at peace with all your emotions, the tough ones included.", episode: 173 }
-- { letter: B, word: Boundaries, line: "Set healthy limits for kinder relationships and more self-respect.", episode: 174 }
-- { letter: C, word: Courage, line: "Take the small brave step you've been putting off.", episode: 175 }
-- { letter: D, word: Dreams, line: "Name what you want, then make it a little more concrete.", episode: 176 }
-- { letter: E, word: Empathy, line: "Understand others better without losing yourself.", episode: 177 }
-- { letter: F, word: Freedom, line: "Find the choices you have, even when you feel stuck.", episode: 178 }
-- { letter: G, word: Gratitude, line: "Notice what's going well, in ways that don't feel forced.", episode: 179 }
-- { letter: H, word: Habits, line: "Build small routines that make happiness easier.", episode: 180 }
-- { letter: I, word: Innovation, line: "Try something new and keep your brain curious.", episode: 181 }
-- { letter: J, word: Jokes, line: "Use humour and laughter as everyday wellbeing tools.", episode: 182 }
-- { letter: K, word: Kindness, line: "Small acts for others that lift your mood too.", episode: 183 }
-- { letter: L, word: Luck, line: "Make yourself more open to good luck.", episode: 184 }
-- { letter: M, word: Meaning, line: "Connect what you do each day to what matters to you.", episode: 185 }
-- { letter: N, word: Nature, line: "Reconnect with the natural world, even in the city.", episode: 187 }
-- { letter: O, word: Ordinary, line: "Find joy in everyday moments instead of waiting for big ones.", episode: 188 }
-- { letter: P, word: Play, line: "Make room for fun as an adult.", episode: 189 }
-- { letter: Q, word: Questions, line: "Ask better questions to connect with others and yourself.", episode: 190 }
-- { letter: R, word: Resilience, line: "Bounce back from setbacks with tools you can practise.", episode: 191 }
-- { letter: S, word: Self-Image, line: "Be mindful of social comparison and how you use social media.", episode: 192 }
-- { letter: T, word: Time, line: "Spend your time in a more balanced, deliberate way.", episode: 193 }
-- { letter: U, word: Uncertainty, line: "Live well with what you can't control.", episode: 194 }
-- { letter: V, word: Values, line: "Use your values as a compass for everyday choices.", episode: 195 }
-- { letter: W, word: Wonder, line: "Stay curious and keep learning.", episode: 196 }
-- { letter: X, word: X Factor, line: "Build self-belief by using your strengths.", episode: 197 }
-- { letter: Y, word: "Yes", line: "Make good-enough decisions and stop chasing the perfect one.", episode: 198 }
-- { letter: Z, word: Zest, line: "Recharge your energy, starting with rest.", episode: 199 }
+# The 26 chapters of The Alphabet of Happiness, used on the Book page.
+# Audience: readers. Chapter titles exactly as Klaudia supplied them from the
+# book (website review, Dec 2026). Each links to its short "Alphabet of
+# Happiness Boost" podcast episode (Oct 2025), so the book and the podcast
+# share one map.
+- { chapter: 1, letter: A, word: "Acceptance", line: "be at peace with uncomfortable feelings", episode: 173 }
+- { chapter: 2, letter: B, word: "Boundaries", line: "strike a balance between closeness and autonomy", episode: 174 }
+- { chapter: 3, letter: C, word: "Courage", line: "tame fear to take risks towards happiness", episode: 175 }
+- { chapter: 4, letter: D, word: "Dreams", line: "achieve without burnout", episode: 176 }
+- { chapter: 5, letter: E, word: "Empathy", line: "forge meaningful relationships", episode: 177 }
+- { chapter: 6, letter: F, word: "Freedom", line: "feel empowered in an unpredictable world", episode: 178 }
+- { chapter: 7, letter: G, word: "Gratitude", line: "appreciate life with its flaws and all", episode: 179 }
+- { chapter: 8, letter: H, word: "Habits", line: "implement daily routines that stick", episode: 180 }
+- { chapter: 9, letter: I, word: "Innovation", line: "awaken creative capacity", episode: 181 }
+- { chapter: 10, letter: J, word: "Jokes", line: "heal with laughter and put others at ease", episode: 182 }
+- { chapter: 11, letter: K, word: "Kindness", line: "make others happy without resentment", episode: 183 }
+- { chapter: 12, letter: L, word: "Luck", line: "create golden opportunities in life", episode: 184 }
+- { chapter: 13, letter: M, word: "Meaning", line: "use the power of stories to find purpose in the grind of life", episode: 185 }
+- { chapter: 14, letter: N, word: "Nature", line: "reconnect with the natural world", episode: 187 }
+- { chapter: 15, letter: O, word: "Ordinary", line: "take notice of simple joys to live longer", episode: 188 }
+- { chapter: 16, letter: P, word: "Play", line: "have fun more often", episode: 189 }
+- { chapter: 17, letter: Q, word: "Questions", line: "coach yourself and self-reflect without rumination", episode: 190 }
+- { chapter: 18, letter: R, word: "Resilience", line: "endure, recover and ask for help", episode: 191 }
+- { chapter: 19, letter: S, word: "Self-image", line: "be mindful of social comparison and use of social media", episode: 192 }
+- { chapter: 20, letter: T, word: "Time", line: "spend time wisely for a more balanced life", episode: 193 }
+- { chapter: 21, letter: U, word: "Uncertainty", line: "tackle worry when facing the unknown", episode: 194 }
+- { chapter: 22, letter: V, word: "Values", line: "act in line with an internal compass", episode: 195 }
+- { chapter: 23, letter: W, word: "Wonder", line: "stay curious and keep learning", episode: 196 }
+- { chapter: 24, letter: X, word: "X factor", line: "build self-belief to have a positive impact", episode: 197 }
+- { chapter: 25, letter: Y, word: "Yes", line: "make good enough decisions to manage regret", episode: 198 }
+- { chapter: 26, letter: Z, word: "Zest", line: "kickstart your feel-good chemicals and rest well", episode: 199 }

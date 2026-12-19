@@ -4,17 +4,38 @@ seo_description: "The Alphabet of Happiness: Create More Happiness at Work, in R
 title: The Alphabet of Happiness
 # Subtitle as printed on the cover. Retailers vary; this is the cover wording.
 subtitle: Create More Happiness at Work, in Relationships, and in Your Own Skin
-one_line: Twenty-six principles, A to Z, each with the psychology behind it and something practical to try. Read them in any order.
+one_line: Twenty-six science-based principles, A to Z, each with the psychology behind it and a practical habit to try. Read them in any order.
 publisher_line: Collective Ink, September 2025. Paperback and Kindle, UK and US.
 isbn: "9781803417561"
-step1_heading: Get your copy
-step2:
-  heading: Claim your free bonus
-  text: "Bought the book? Join the newsletter and I'll send you my e-book, Build One Life-Changing Habit in 10 Days, as a thank-you. No receipt needed."
-  how: "[Klaudia: add the bonus download link to your Substack welcome email, or tell Claude to set up a bonus page]"
-step3_heading: 26 things the book will teach you
+# "Featured in" band at the bottom of the hero. Shown as names for now.
+# To show logos instead, add each file to src/assets/featured/ and put its
+# file name in "logo" (e.g. logo: happiful.png).
+featured_heading: Featured in
+featured_in:
+  - { name: Happiful, logo: "" }
+  - { name: The Sunday Mirror, logo: "" }
+  - { name: Best Magazine, logo: "" }
+  - { name: Chat Magazine, logo: "" }
+  - { name: Kin Magazine, logo: "" }
+  - { name: Hoxton Radio, logo: "" }
+buy_heading: Get your copy
+# The book description, from Klaudia's website review (Dec 2026), shown next
+# to the photo of her holding a stack of copies. Three small edits for the
+# house style: "fulfilment" (British spelling); "award-winning" taken out
+# (the site always states the award exactly instead); and "achieve genuine
+# positive transformation in your life" became "make real, positive changes
+# in your life" (the brand avoids promising transformation).
+about:
+  heading: About the book
+  paragraphs:
+    - "Discover your path to fulfilment with *The Alphabet of Happiness*, a real, refreshing, science-backed guide to living a more joyful life. Inspired by Klaudia Mitura's podcast, *The Happiness Challenge*, this invaluable book combines expert insights with hands-on ideas to build happiness in relationships, at work and within your own skin."
+    - "Weaving surprising science with personal anecdotes and topical examples, each of the 26 alphabet-inspired principles offers easy-to-understand psychology with practical solutions, allowing you to explore and apply these insights in any order, step-by-step, to make real, positive changes in your life."
+    - "Perfect for self-reflectors and go-getters alike, *The Alphabet of Happiness* is a must-read for anyone ready to take small but powerful steps toward a happier life."
+chapters_heading: 26 things the book will teach you
+chapters_intro: Each chapter also has a short podcast episode from the book's launch month, so you can listen before you read.
 praise_heading: Praise for The Alphabet of Happiness
 readers_heading: What readers say
+more_readers: More reader reviews
 for_organisations:
   heading: Copies for your team or event
   text: Order copies for a team, a book club or every attendee at a talk. The talk-plus-book option is the simplest way to do it.

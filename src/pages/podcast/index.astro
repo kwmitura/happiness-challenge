@@ -7,13 +7,18 @@ import Icon from '../../components/Icon.astro';
 import EpisodeCard from '../../components/EpisodeCard.astro';
 import ListenButtons from '../../components/ListenButtons.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
-import { settings, page, episodesWithTopics, topicSlug, formatDate } from '../../lib/content.mjs';
+import { settings, page, readYaml, episodesWithTopics, episodesOverLabel, topicSlug, formatDate } from '../../lib/content.mjs';
 import portrait from '../../assets/photos/portrait-light-blazer.jpg';
 
 const c = await page('podcast');
 const { episodes, themes, show } = await episodesWithTopics();
 const latest = episodes[0];
-const startHere = settings.start_here.map((n: number) => episodes.find((e: any) => e.number === n && !e.bonus)).filter(Boolean);
+const over = await episodesOverLabel();
+// Themed campaigns, shared with the archive page (content/archive.yaml).
+const campaigns = readYaml('archive.yaml').campaigns.map((s: any) => ({
+  ...s,
+  count: episodes.filter((e: any) => !e.bonus && e.number >= s.episodes[0] && e.number <= s.episodes[1]).length,
+}));
 const counts = Object.fromEntries(themes.map((t: string) => [t, episodes.filter((e: any) => e.topics.includes(t)).length]));
 
 const series = {
@@ -32,11 +37,11 @@ const series = {
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div>
-        <span class="eyebrow">Since 2020 · {episodes.length} episodes</span>
+        <span class="eyebrow">Since 2020 · Over {over} episodes</span>
         <h1 id="hero-title">{c.hero.heading}</h1>
         <p class="lead">{c.hero.line}</p>
         <ListenButtons place="podcast-hero" />
-        <p style="margin-top:1.25rem; font-size:1.05rem;">{settings.award}. Rated {settings.numbers.apple_rating} from {settings.numbers.apple_rating_count} ratings on Apple Podcasts.</p>
+        <p style="margin-top:1.25rem; font-size:1.05rem;">{settings.award}. Rated {settings.numbers.spotify_rating}★ on Spotify.</p>
       </div>
       <div class="portrait" style="aspect-ratio: 4 / 5; max-width: 380px; justify-self: center;">
         <Image src={portrait} alt="Klaudia Mitura in a light blue blazer, smiling and holding a red mug" widths={[320, 480, 760]} sizes="(max-width: 860px) 80vw, 380px" loading="eager" style="object-position: 50% 15%;" />
@@ -96,17 +101,23 @@ const series = {
     </div>
   </section>
 
-  {startHere.length > 0 && (
-    <section class="band band--yellow" aria-labelledby="start-title">
-      <div class="container">
-        <h2 id="start-title">{c.start_here.heading}</h2>
-        <div class="grid grid--3">
-          {startHere.map((e: any) => <EpisodeCard ep={e} />)}
-        </div>
-        <p class="mt-2"><a class="text-link" href="/podcast/archive/">Browse the series and campaigns <Icon name="arrow-right" /></a></p>
+  <section class="band band--yellow" aria-labelledby="campaigns-title">
+    <div class="container">
+      <h2 id="campaigns-title">{c.campaigns.heading}</h2>
+      <p>{c.campaigns.intro}</p>
+      <div class="grid grid--2">
+        {campaigns.map((s: any) => (
+          <a class="card campaign" href={`/podcast/archive/#${s.id}`}>
+            <span class="pill pill--teal" style="align-self:flex-start;">{s.years}</span>
+            <h3 style="margin:0.25rem 0 0;">{s.name}</h3>
+            <p style="margin:0;">{s.description}</p>
+            <span class="text-link">{s.count} episodes <Icon name="arrow-right" /></span>
+          </a>
+        ))}
       </div>
-    </section>
-  )}
+      <p class="mt-2"><a class="text-link" href="/podcast/archive/">{c.campaigns.link} <Icon name="arrow-right" /></a></p>
+    </div>
+  </section>
 
   <section class="band band--teal" aria-label="Newsletter">
     <div class="container split">
@@ -122,6 +133,9 @@ const series = {
 <style>
   .latest { display: grid; gap: 1.5rem; grid-template-columns: 1.2fr 1fr; align-items: center; }
   .latest h2 a { text-decoration: none; }
+  .campaign { text-decoration: none; display: flex; flex-direction: column; gap: 0.5rem; transition: transform 0.15s ease; }
+  .campaign:hover { transform: translateY(-3px); }
+  .campaign .text-link { margin-top: auto; }
   @media (max-width: 760px) { .latest { grid-template-columns: 1fr; } }
   .finder { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
   .search-box { position: relative; }
@@ -137,6 +151,8 @@ const series = {
 </style>
 
 <script>
+  // Show 6 episodes at first, then 12 more each time "Load more" is pressed.
+  const FIRST = 6;
   const PAGE = 12;
   const grid = document.getElementById('episode-grid')!;
   const cards = Array.from(grid.children) as HTMLElement[];
@@ -146,7 +162,7 @@ const series = {
   const status = document.getElementById('results-status')!;
   const empty = document.getElementById('no-results')!;
   let topic = '';
-  let shown = PAGE;
+  let shown = FIRST;
 
   const params = new URLSearchParams(location.search);
   if (params.get('q')) search.value = params.get('q')!;
@@ -173,8 +189,8 @@ const series = {
     });
   }
   let t: number | undefined;
-  search.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => { shown = PAGE; render(); }, 150); });
-  buttons.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.topic || ''; shown = PAGE; render(); }));
+  search.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => { shown = FIRST; render(); }, 150); });
+  buttons.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.topic || ''; shown = FIRST; render(); }));
   more.addEventListener('click', () => {
     const before = shown;
     shown += PAGE;

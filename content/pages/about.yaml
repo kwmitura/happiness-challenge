@@ -4,22 +4,21 @@ seo_description: Klaudia Mitura is a work psychologist and certified Chief Happi
 hero:
   eyebrow: About me
   # headline = positioning line; then the mission
-# The story. Facts below come from the current About page. Story details are
-# Klaudia's to add: never let Claude write them for her.
+# The story, in Klaudia's own words (website review, Dec 2026).
+# {episodes_over} is the episode count rounded down to the ten below, from the feed.
 story:
-  - "My name is Klaudia Mitura. I love experimenting with happiness research on my own daily ups and downs, partly to prove my other half wrong."
-  - "I also look for happiness in unusual places, so I won't shy away from diving with sharks or starring in a pantomime. Sometimes this gets me in trouble. [Klaudia: one or two lines of the shark or panto story, in your words]"
-  - "I started the podcast in 2020. The pandemic cut me off from family and work, so I used my training as a psychologist to find out what science could tell me about happiness. [Klaudia: anything you'd add about why you started]"
-  - "Five years and {episodes} episodes later, the podcast became a book, The Alphabet of Happiness (Collective Ink, September 2025), launched at the Science Museum in London."
+  - "My name is Klaudia Mitura, and I am a work psychologist. I love experimenting with happiness research on my own daily ups and downs, or to just prove my other half wrong."
+  - "I also look for happiness in unusual places, so I won't shy away from diving with sharks or starring in a pantomime. Sometimes this gets me in trouble."
+  - "I started the podcast in 2020 because the pandemic cut me off from family and work. So, I used my training as a psychologist to find out what science could tell me about happiness, by test driving the best happiness hacks that science has on offer."
+  - "Five years and over {episodes_over} episodes later, the podcast became a book, The Alphabet of Happiness (Collective Ink, September 2025), launched at the Science Museum in London."
 credentials:
   heading: Credentials
   items:
     - Work psychologist
     - Certified Chief Happiness Officer
     - UPEACE Positive Leadership qualification (March 2026)
-    - "Chartered Member of the CIPD (MCIPD) [Klaudia: confirm you want this listed]"
-    - "{day_job_full}"
-strands_heading: Three ways in
+    - Learning and Development Manager at the Science Museum Group in the UK
+strands_heading: Three ways to learn more
 wont_hear:
   heading: What you won't hear from me
   intro: Plenty of wellbeing advice promises more than it can deliver. Here's what I leave out.
