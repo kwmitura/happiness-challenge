@@ -9,12 +9,12 @@ import { settings, page, readYaml } from '../lib/content.mjs';
 import p1 from '../assets/photos/stage-speak-and-shine.jpg';
 import p2 from '../assets/photos/stage-speak-and-shine-audience.jpg';
 import p3 from '../assets/photos/portrait-patterned-jacket.jpg';
-import p4 from '../assets/photos/portrait-light-blazer.jpg';
+import p4 from '../assets/photos/portrait-red-mug.jpg';
 
 const c = await page('press');
 const press = readYaml('press.yaml');
 const photos = [
-  { img: p4, file: 'klaudia-mitura-portrait-light-blazer.jpg', alt: 'Klaudia Mitura in a light blue blazer, smiling', label: 'Portrait, light blazer' },
+  { img: p4, file: 'klaudia-mitura-portrait-red-mug.jpg', alt: 'Klaudia Mitura smiling and holding a red mug', label: 'Portrait, with mug' },
   { img: p3, file: 'klaudia-mitura-portrait-patterned-jacket.jpg', alt: 'Klaudia Mitura in a blue patterned jacket in a yellow armchair', label: 'Portrait, patterned jacket' },
   { img: p1, file: 'klaudia-mitura-on-stage-speak-and-shine-2026.jpg', alt: 'Klaudia Mitura on stage at the Speak & Shine Summit London 2026', label: 'On stage, Speak & Shine 2026' },
   { img: p2, file: 'klaudia-mitura-speaking-audience-2026.jpg', alt: 'Klaudia Mitura speaking to an audience at the Speak & Shine Summit London 2026', label: 'Speaking, with audience' },
@@ -47,7 +47,7 @@ const photos = [
   <section class="band band--teal" aria-labelledby="photos-title">
     <div class="container">
       <h2 id="photos-title">Photos and logo</h2>
-      <p>High-resolution files. Please credit: {c.photo_credit}</p>
+      <p>Cleared for press use. No photo credit needed.</p>
       <ul class="grid grid--3" style="list-style:none; padding:0;">
         {photos.map((p) => (
           <li class="card" style="padding:0.75rem;">

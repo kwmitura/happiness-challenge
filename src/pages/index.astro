@@ -10,7 +10,7 @@ import Quote from '../components/Quote.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import EventStrip from '../components/EventStrip.astro';
 import VideoFacade from '../components/VideoFacade.astro';
-import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel } from '../lib/content.mjs';
+import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel, events } from '../lib/content.mjs';
 import stage from '../assets/photos/stage-speak-and-shine.jpg';
 import stagePoster from '../assets/photos/stage-speak-and-shine-audience.jpg';
 import cover from '../assets/book/cover.jpg';
@@ -35,8 +35,20 @@ const person = {
   sameAs: [settings.links.linkedin, settings.links.instagram, settings.links.substack],
   award: settings.award,
 };
+const webinar = events().upcoming.slice(0, 1).map((e: any) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.title,
+  startDate: e.start ? `${e.iso}T${e.start}:00+00:00` : e.iso,
+  ...(e.end ? { endDate: `${e.iso}T${e.end}:00+00:00` } : {}),
+  eventAttendanceMode: e.format === 'Online' ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+  location: e.format === 'Online' ? { '@type': 'VirtualLocation', url: e.url } : { '@type': 'Place', name: e.format },
+  organizer: { '@type': 'Person', name: 'Klaudia Mitura', url: settings.site_url },
+  description: e.description,
+  url: e.url,
+}));
 ---
-<Base title={c.seo_title} description={c.seo_description} audience="both" jsonld={person}>
+<Base title={c.seo_title} description={c.seo_description} audience="both" jsonld={[person, ...webinar]}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div>
@@ -56,7 +68,7 @@ const person = {
 
   <section class="proof-strip" aria-label="Proof">
     <ul class="container">
-      <li>Endorsed by Shawn Achor</li>
+      <li><span><em>The Alphabet of Happiness</em> endorsed by Shawn Achor</span></li>
       <li>Spoken at Mishcon de Reya</li>
       <li>Speak & Shine Summit London 2026</li>
       <li>{count} podcast episodes since 2020</li>

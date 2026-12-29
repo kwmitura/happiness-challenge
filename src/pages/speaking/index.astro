@@ -10,6 +10,9 @@ import { settings, page, talks, readYaml, md } from '../../lib/content.mjs';
 import stage from '../../assets/photos/stage-speak-and-shine.jpg';
 import workshop from '../../assets/photos/richmond-forum-workshop.jpg';
 import booksOnTables from '../../assets/photos/richmond-forum-books-on-tables.jpg';
+import launchTalk from '../../assets/photos/book-launch-speaking.jpg';
+import applause from '../../assets/photos/book-launch-applause.jpg';
+import portrait from '../../assets/photos/book-launch-portrait.jpg';
 import poster from '../../assets/photos/stage-speak-and-shine-audience.jpg';
 
 const c = await page('speaking');
@@ -111,9 +114,19 @@ const service = {
             </tbody>
           </table>
         </div>
-        <div class="grid grid--2 mt-2">
-          <Image class="photo" src={workshop} alt="Klaudia Mitura leading a session at The Richmond L&D Forum, November 2026" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 540px" loading="lazy" />
-          <Image class="photo" src={booksOnTables} alt="A copy of The Alphabet of Happiness at every seat before a session at The Richmond L&D Forum" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 540px" loading="lazy" />
+        <div class="grid grid--3 mt-2">
+          <figure class="photo-fig">
+            <Image class="photo" src={launchTalk} alt="Klaudia Mitura speaking into a microphone to a full room at her book launch" widths={[400, 700, 1000]} sizes="(max-width: 860px) 100vw, 360px" loading="lazy" style="object-position: 85% 50%;" />
+            <figcaption>Talking to a full room at my book launch</figcaption>
+          </figure>
+          <figure class="photo-fig">
+            <Image class="photo" src={workshop} alt="Klaudia Mitura leading a session at The Richmond L&D Forum, November 2026" widths={[400, 700, 1000]} sizes="(max-width: 860px) 100vw, 360px" loading="lazy" />
+            <figcaption>Leading a session at The Richmond L&D Forum</figcaption>
+          </figure>
+          <figure class="photo-fig">
+            <Image class="photo" src={booksOnTables} alt="A copy of The Alphabet of Happiness at every seat before a session at The Richmond L&D Forum" widths={[400, 700, 1000]} sizes="(max-width: 860px) 100vw, 360px" loading="lazy" />
+            <figcaption>A book at every seat, Richmond</figcaption>
+          </figure>
         </div>
         <div class="grid grid--2 mt-2">
           <p style="margin:0;"><Icon name="book-open" /> {c.formats.book_bundle}</p>
@@ -126,6 +139,10 @@ const service = {
   <section class="band band--teal" aria-labelledby="proof-title">
     <div class="container stack">
       <h2 id="proof-title">{c.proof.testimonials_heading}</h2>
+      <figure class="photo-fig photo-fig--wide">
+        <Image class="photo" src={applause} alt="An audience smiling and applauding at Klaudia Mitura's book launch" widths={[600, 1000, 1600, 2272]} sizes="(max-width: 1200px) 100vw, 1136px" loading="lazy" />
+        <figcaption>At my book launch</figcaption>
+      </figure>
       <Quote quote={lead.quote} name={lead.name} credit={[lead.role, lead.event].filter(Boolean).join(', ')} />
       <div class="grid grid--3">
         {others.map((s: any) => (
@@ -188,7 +205,10 @@ const service = {
     <div class="container enquiry">
       <div>
         <h2 id="enquiry-title">{c.enquiry.heading}</h2>
-        <p class="lead">{c.enquiry.intro}</p>
+        <div class="enquiry__intro">
+          <Image class="enquiry__portrait" src={portrait} alt="Klaudia Mitura smiling, holding The Alphabet of Happiness" width={150} widths={[150, 300, 450]} sizes="150px" loading="lazy" />
+          <p class="lead">{c.enquiry.intro}</p>
+        </div>
         <p>Prefer email? Write to <a href={`mailto:${settings.contact.email}?subject=Speaking%20enquiry`}>{settings.contact.email}</a>.</p>
         <div class="card mt-2">
           <h3>{c.enquiry.call_heading}</h3>

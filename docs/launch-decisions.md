@@ -149,3 +149,16 @@ Requested by Ben after a review of the speaking assets in Drive:
 - **"Recent and upcoming talks"** is now **"Previous talks"**. Dates still to come for several (3C item 13).
 
 Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon clip and Gross Global Happiness video; the booking link; talk dates; job titles for the three first-name testimonials.
+
+### Website updates from Klaudia and Ben (29 December 2026, second batch)
+
+- **Newsletter:** no longer weekly, so "Sunday" and "weekly" are gone everywhere. Standard line: "Join over 2,400 readers to receive regular insights on the science of happiness."
+- **Events page removed.** The next webinar, with its Eventbrite button, is on the Home page. Old `/webinars` links go Home.
+- **Flourish at Work removed:** page, form, thank-you page and footer link (replaces D21).
+- **Reply time** is now two working days everywhere (replaces D13).
+- **Free resources:** *Build One Life-Changing Habit in 10 Days* comes first; the 26 micro-habits are labelled "Add-on". Downloads are counted in Umami as `resource-download`, with the guide's title. PDFs still to come.
+- **Press:** no photo credit needed, licence confirmed. Blazer portrait swapped for the red mug one. Best Magazine (2026), Happiful (2022 and 2023) and Caterer.com (2021) filled in.
+- **Privacy:** self-employed, two-year retention confirmed. ICO registration still to check.
+- **Home:** proof strip reads "The Alphabet of Happiness endorsed by Shawn Achor".
+- **Speaking:** three book launch photos added. Klaudia confirmed the photographer's licence and guests' consent.
+- **To do in the `my-brand` master:** it still says Best Magazine 2025; Klaudia says 2026.

@@ -235,9 +235,9 @@ a:hover { text-decoration-thickness: 3px; }
 
 /* ---------- Proof strip ---------- */
 .proof-strip { background: var(--deep); color: var(--white); padding-block: 1.1rem; }
-.proof-strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; list-style: none; margin: 0; padding: 0; font-weight: 800; font-size: 1.1rem; text-align: center; }
+.proof-strip ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; list-style: none; margin: 0 auto; padding-block: 0; font-weight: 800; font-size: 1rem; text-align: center; }
 .proof-strip li { display: flex; align-items: center; gap: 0.5rem; }
-.proof-strip li + li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-right: 1.5rem; }
+.proof-strip li + li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-right: 0.75rem; }
 @media (max-width: 700px) { .proof-strip li + li::before { display: none; } }
 
 /* ---------- Quotes ---------- */
@@ -306,6 +306,14 @@ table.data th { color: var(--deep); font-weight: 800; }
 .enquiry { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
 .enquiry textarea { min-height: 6rem; }
 @media (max-width: 860px) { .enquiry { grid-template-columns: 1fr; } }
+.enquiry__intro { display: grid; grid-template-columns: 150px 1fr; gap: 1.25rem; align-items: center; margin-bottom: 1.25rem; }
+.enquiry__intro .lead { margin: 0; }
+.enquiry__portrait { width: 150px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border: 6px solid var(--white); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+@media (max-width: 480px) { .enquiry__intro { grid-template-columns: 110px 1fr; } .enquiry__portrait { width: 110px; } }
+.photo-fig { margin: 0; }
+.photo-fig figcaption { margin-top: 0.5rem; font-size: 1rem; }
+.photo-fig--wide .photo { aspect-ratio: 21 / 9; object-position: 50% 55%; }
+@media (max-width: 640px) { .photo-fig--wide .photo { aspect-ratio: 3 / 2; } }
 .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card); }
 
 /* ---------- Highlighted praise in quotes (==phrase== in the content files) ---------- */

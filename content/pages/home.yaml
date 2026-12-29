@@ -12,7 +12,7 @@ for_organisations:
 cards:
   book_heading: The Alphabet of Happiness
   book_button: Order the book
-  newsletter_heading: The weekly newsletter
-  newsletter_intro: One short email on Sundays. A story, the research behind it, and something to try this week.
+  newsletter_heading: The newsletter
+  newsletter_intro: Join over {readers} readers to receive regular insights on the science of happiness.
   episode_heading: Latest episode
 kind_words_heading: Kind words

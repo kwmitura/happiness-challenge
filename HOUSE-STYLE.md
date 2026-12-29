@@ -115,7 +115,8 @@ mean for the website. Where this file says less, the skill applies.
   Contact, Free resources, Flourish at Work, Privacy, 404. Every old episode
   page redirects to its new episode page; old series and campaign pages go to
   the archive; the store goes to Free resources. (4 Nov 2026, Claude's
-  decision, awaiting Klaudia's sign-off)
+  decision, awaiting Klaudia's sign-off) **Changed 29 Dec 2026:** the Events
+  and Flourish at Work pages are gone. The next webinar shows on Home.
 - **Hosting: Netlify** (forms, preview links, redirects). Analytics: Umami,
   cookie-free. Main domain without "www". (4 Nov 2026, Claude's decision,
   awaiting sign-off)

@@ -5,20 +5,24 @@ coverage:
     date: January 2026
     url: https://hoxtonradio.com/girls-night-on-air-klaudia-mitura-23-01-2026/
   - outlet: Best Magazine
-    title: "[Klaudia: headline of the Best Magazine piece]"
-    date: 2025
+    title: A fresh start can happen anytime
+    date: 2026
     url: ""
   - outlet: PodBible
     title: "The Happiness Challenge: test-driving the best happiness hacks"
     date: 2024
     url: https://podbiblemag.com/the-happiness-challenge-test-driving-the-best-happiness-hacks/
   - outlet: Happiful
-    title: Spring clean your habits; 3 simple steps to help improve the quality of your friendships
-    date: "[Klaudia: year]"
-    url: https://happiful.com/author/klaudia
+    title: 3 simple steps to help improve the quality of your friendships
+    date: 2023
+    url: https://happiful.com/3-simple-steps-to-help-improve-the-quality-of-your-friendships
+  - outlet: Happiful
+    title: Spring clean your habits
+    date: 2022
+    url: https://happiful.com/spring-clean-your-habits
   - outlet: Caterer.com
     title: A series of short articles on happiness and wellbeing at work
-    date: "[Klaudia: year]"
+    date: 2021
     url: https://www.caterer.com/advice/wellbeing?page=2
 
 guest_spots:
