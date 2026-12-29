@@ -3,11 +3,11 @@
 // Uses youtube-nocookie.com so no tracking cookies are set before playing.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-interface Props { youtubeId?: string; poster: ImageMetadata; title: string; posterAlt: string }
+interface Props { youtubeId?: string; poster?: ImageMetadata; title: string; posterAlt?: string }
 const { youtubeId, poster, title, posterAlt } = Astro.props;
 ---
 <div class="video" data-video={youtubeId || undefined}>
-  <Image src={poster} alt={posterAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 640px" loading="lazy" />
+  {poster && <Image src={poster} alt={posterAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 640px" loading="lazy" />}
   {youtubeId ? (
     <button class="video__play" type="button" data-title={title} aria-label={`Play video: ${title}`}>
       <span><Icon name="play" weight="fill" /> Play video</span>

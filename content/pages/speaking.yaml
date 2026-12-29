@@ -6,6 +6,7 @@ hero:
   for_whom: For HR, L&D, wellbeing and people leads, network chairs, professional firms and event organisers.
   primary_button: Send an enquiry
   secondary_button: Download the speaker one-pager (PDF)
+  organiser_link: Bios and photos for organisers
 showreel:
   heading: Watch me speak
   caption: "How to live a happier life: my 8-minute talk at the Speak & Shine Summit, London 2026."
@@ -20,10 +21,22 @@ why:
     - title: I commission sessions too
       text: "By day I'm {day_job}, so I know what you need: clear outcomes, no fuss on the day, and something staff still use a month later."
 talks_heading: Talks
+in_conversation:
+  heading: In conversation at Mishcon de Reya
+  text: "I joined Mishcon Academy to talk about *The Alphabet of Happiness*, with an audience in the room and online. If your people prefer a good conversation to a set of slides, this format suits them."
+  link: See the event
+  url: https://www.mishcon.com/news/events/current/in-conversation-with-klaudia-mitura-the-alphabet-of-happiness?academy=1
+  # Get Mishcon's permission to reuse the recording before adding the clip.
+  # Correct the captions first: the transcript misspells Klaudia's name.
+  youtube_id: ""
 formats:
   heading: Formats and practicalities
   intro: "Every talk can be tailored to your audience and theme."
   rows:
+    - format: Short talk
+      length: From 8 minutes
+      group: Any size
+      where: In person or online
     - format: Keynote
       length: 30–60 minutes, including questions
       group: Any size
@@ -45,10 +58,13 @@ formats:
 proof:
   testimonials_heading: What audiences say
   logos_heading: Where I've spoken
-  talks_list_heading: Recent and upcoming talks
+  talks_list_heading: Previous talks
 enquiry:
   heading: Send an enquiry
   intro: Tell me a little about your event. I'll reply {reply_time} with availability and a quote.
+  call_heading: Not sure what you need?
+  call_text: Book a 15-minute call and we'll work it out together.
+  call_button: Book a 15-minute call
 faq:
   heading: Questions buyers ask
   items:

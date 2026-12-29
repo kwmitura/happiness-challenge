@@ -7,7 +7,7 @@ This notice explains what this website collects, why, and what happens to it. Th
 
 ## What the forms collect
 
-- **Speaking enquiry form:** your name, work email, organisation, role, event details, budget range (optional), how you heard about me, and your message. I use this only to reply and to arrange the booking.
+- **Speaking enquiry form:** your name, work email, organisation and what you tell me about your event. I use this only to reply and to arrange the booking.
 - **Contact form:** your name, email, topic and message. I use this only to reply.
 - **Flourish at Work sign-up:** your name, email, role and your answer (optional). I use this only to email you about that book, and your answers help me plan it.
 

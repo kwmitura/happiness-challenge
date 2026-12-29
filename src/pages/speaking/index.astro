@@ -8,11 +8,14 @@ import Quote from '../../components/Quote.astro';
 import VideoFacade from '../../components/VideoFacade.astro';
 import { settings, page, talks, readYaml, md } from '../../lib/content.mjs';
 import stage from '../../assets/photos/stage-speak-and-shine.jpg';
+import workshop from '../../assets/photos/richmond-forum-workshop.jpg';
+import booksOnTables from '../../assets/photos/richmond-forum-books-on-tables.jpg';
 import poster from '../../assets/photos/stage-speak-and-shine-audience.jpg';
 
 const c = await page('speaking');
 const allTalks = talks();
 const t = readYaml('testimonials.yaml');
+const [lead, ...others] = t.speaker;
 const venues = readYaml('venues.yaml');
 const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/venues/*.jpg', { eager: true });
 const logoFor = (f: string) => logos[`../../assets/venues/${f}`]?.default;
@@ -41,6 +44,7 @@ const service = {
             <a class="btn btn--light" href={onePager} download data-umami-event="one-pager-download"><Icon name="download-simple" /> {c.hero.secondary_button}</a>
           )}
         </div>
+        <p style="margin:1.25rem 0 0;"><a class="text-link" href="/press/">{c.hero.organiser_link}</a></p>
       </div>
       <div class="portrait" style="aspect-ratio: 4 / 3;">
         <Image src={stage} alt="Klaudia Mitura speaking on stage at the Speak & Shine Summit London 2026" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="eager" fetchpriority="high" style="object-position: 45% 40%;" />
@@ -80,12 +84,6 @@ const service = {
                 {tk.outcomes.map((o: string) => <li><Icon name="check" /><span>{o}</span></li>)}
               </ul>
             </div>
-            <div>
-              <strong>The research behind it</strong>
-              <ul style="margin:0.4rem 0 0; padding-left:1.2rem;">
-                {tk.research.map((r: string) => <li>{r}</li>)}
-              </ul>
-            </div>
             <ul class="pills" aria-label="Formats">
               {tk.formats.map((f: string) => <li class="pill pill--teal">{f}</li>)}
               <li class="pill pill--outline">{tk.length}</li>
@@ -114,6 +112,10 @@ const service = {
           </table>
         </div>
         <div class="grid grid--2 mt-2">
+          <Image class="photo" src={workshop} alt="Klaudia Mitura leading a session at The Richmond L&D Forum, November 2026" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 540px" loading="lazy" />
+          <Image class="photo" src={booksOnTables} alt="A copy of The Alphabet of Happiness at every seat before a session at The Richmond L&D Forum" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 540px" loading="lazy" />
+        </div>
+        <div class="grid grid--2 mt-2">
           <p style="margin:0;"><Icon name="book-open" /> {c.formats.book_bundle}</p>
           <p style="margin:0;"><Icon name="tag" /> <strong>Fees.</strong> {c.formats.price_signal}</p>
         </div>
@@ -124,10 +126,23 @@ const service = {
   <section class="band band--teal" aria-labelledby="proof-title">
     <div class="container stack">
       <h2 id="proof-title">{c.proof.testimonials_heading}</h2>
+      <Quote quote={lead.quote} name={lead.name} credit={[lead.role, lead.event].filter(Boolean).join(', ')} />
       <div class="grid grid--3">
-        {t.speaker.map((s: any) => (
-          <Quote quote={s.quote} name={s.name} credit={[s.role, s.event].filter(Boolean).join(', ')} />
+        {others.map((s: any) => (
+          <div class="video-quote">
+            <VideoFacade youtubeId={s.video_youtube_id} title={`${s.name} on Klaudia Mitura's talk at the ${s.event}`} />
+            <Quote quote={s.quote} name={s.name} credit={[s.role, s.event].filter(Boolean).join(', ')} />
+          </div>
         ))}
+      </div>
+
+      <div class="card split mt-2">
+        <div>
+          <h2>{c.in_conversation.heading}</h2>
+          <p set:html={md(c.in_conversation.text)} />
+          <a class="text-link" href={c.in_conversation.url}>{c.in_conversation.link}</a>
+        </div>
+        <VideoFacade youtubeId={c.in_conversation.youtube_id} title="Klaudia Mitura in conversation at Mishcon de Reya" />
       </div>
 
       <h2 class="mt-2">{c.proof.logos_heading}</h2>
@@ -145,9 +160,8 @@ const service = {
         <ul class="check-list">
           {venues.map((v: any) => (
             <li>
-              <Icon name={v.upcoming ? 'calendar-dots' : 'microphone-stage'} />
+              <Icon name="microphone-stage" />
               <span>
-                {v.upcoming && <span class="pill" style="margin-right:0.5rem;">Coming up</span>}
                 <strong>{v.url ? <a href={v.url}>{v.organisation}</a> : v.organisation}</strong>{v.event && `: ${v.event}`} <span class="muted">({v.date_label})</span>
               </span>
             </li>
@@ -158,11 +172,18 @@ const service = {
   </section>
 
   <section class="band band--yellow" id="enquiry" aria-labelledby="enquiry-title">
-    <div class="container split" style="align-items:start;">
+    <div class="container enquiry">
       <div>
         <h2 id="enquiry-title">{c.enquiry.heading}</h2>
         <p class="lead">{c.enquiry.intro}</p>
         <p>Prefer email? Write to <a href={`mailto:${settings.contact.email}?subject=Speaking%20enquiry`}>{settings.contact.email}</a>.</p>
+        <div class="card mt-2">
+          <h3>{c.enquiry.call_heading}</h3>
+          <p>{c.enquiry.call_text}</p>
+          {settings.links.speaking_call
+            ? <a class="btn btn--light" href={settings.links.speaking_call} data-umami-event="speaking-call">{c.enquiry.call_button}</a>
+            : <p style="margin:0;">[Klaudia: booking link for 15-minute calls]</p>}
+        </div>
       </div>
       <form class="card form" name="speaking-enquiry" method="POST" action="/thanks/speaking/" data-netlify="true" netlify-honeypot="company-website">
         <input type="hidden" name="form-name" value="speaking-enquiry" />
@@ -171,59 +192,11 @@ const service = {
           <div class="field"><label for="se-name">Your name</label><input id="se-name" name="name" autocomplete="name" required /></div>
           <div class="field"><label for="se-email">Work email</label><input id="se-email" name="email" type="email" autocomplete="email" required /></div>
         </div>
-        <div class="form__row">
-          <div class="field"><label for="se-org">Organisation</label><input id="se-org" name="organisation" autocomplete="organization" required /></div>
-          <div class="field"><label for="se-role">Your role</label><input id="se-role" name="role" autocomplete="organization-title" /></div>
-        </div>
-        <div class="form__row">
-          <div class="field"><label for="se-date">Event date <span class="optional">(if known)</span></label><input id="se-date" name="event-date" type="date" /></div>
-          <div class="field">
-            <label for="se-size">Audience size</label>
-            <select id="se-size" name="audience-size" required>
-              <option value="">Choose a range</option>
-              <option>Under 20</option><option>20–50</option><option>50–100</option><option>100–300</option><option>Over 300</option><option>Not sure yet</option>
-            </select>
-          </div>
-        </div>
-        <div class="form__row">
-          <div class="field">
-            <label for="se-format">Format</label>
-            <select id="se-format" name="format" required>
-              <option value="">Choose a format</option>
-              <option>Keynote</option><option>Workshop</option><option>In conversation</option><option>Online session</option><option>Not sure yet</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="se-talk">Talk you're interested in</label>
-            <select id="se-talk" name="talk">
-              {allTalks.map((tk) => <option>{tk.title}</option>)}
-              <option>Something tailored</option>
-            </select>
-          </div>
-        </div>
-        <div class="form__row">
-          <div class="field">
-            <label for="se-budget">Budget <span class="optional">(optional)</span></label>
-            <select id="se-budget" name="budget">
-              <option value="">Prefer not to say</option>
-              <option>Under £500</option><option>£500–£1,000</option><option>£1,000–£2,500</option><option>Over £2,500</option><option>Not set yet</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="se-heard">How did you hear about me?</label>
-            <select id="se-heard" name="heard-from">
-              <option value="">Choose one</option>
-              <option>LinkedIn</option><option>Recommended by someone</option><option>Saw Klaudia speak</option><option>The podcast</option><option>The book</option><option>Search engine</option><option>Other</option>
-            </select>
-          </div>
-        </div>
+        <div class="field"><label for="se-org">Organisation</label><input id="se-org" name="organisation" autocomplete="organization" required /></div>
         <div class="field">
           <label for="se-msg">Tell me about your event</label>
-          <span class="hint" id="se-msg-hint">Who'll be there, what you'd like them to leave with, and any theme.</span>
-          <textarea id="se-msg" name="message" aria-describedby="se-msg-hint"></textarea>
-        </div>
-        <div class="field">
-          <label style="display:flex; gap:0.6rem; align-items:flex-start; font-weight:500;"><input type="checkbox" name="book-bundle" value="yes" style="width:auto; min-height:auto; margin-top:0.35rem;" /> I'm interested in a copy of the book for every attendee</label>
+          <span class="hint" id="se-msg-hint">Rough date, audience and format, if you know them.</span>
+          <textarea id="se-msg" name="message" rows="4" aria-describedby="se-msg-hint" required></textarea>
         </div>
         <p class="hint" style="margin:0;">I'll use your details only to reply to this enquiry. See the <a href="/privacy/">privacy notice</a>.</p>
         <div><button class="btn" type="submit" data-umami-event="enquiry-sent">Send enquiry</button></div>

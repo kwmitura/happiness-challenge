@@ -74,15 +74,15 @@ const t = readYaml('testimonials.yaml').speaker;
           <h2>Proof</h2>
           <ul>
             <li>Book endorsed by Shawn Achor: “{plainQuote(achor.short_quote)}”</li>
-            <li>Spoken at Mishcon de Reya, Speak & Shine Summit London 2026, The Big Retreat Festival, Gross Global Happiness (UPEACE)</li>
+            <li>Spoken at Mishcon de Reya, The Richmond L&D Forum, Speak & Shine Summit London 2026, The Big Retreat Festival, Gross Global Happiness (UPEACE)</li>
             <li>{settings.award}</li>
             <li>The Happiness Challenge podcast, since 2020</li>
           </ul>
-          <blockquote style="margin-top:2mm;">“{plainQuote(t[0].quote)}” <span class="muted">({t[0].name})</span></blockquote>
+          <blockquote style="margin-top:2mm;">“{plainQuote(t[0].short_quote ?? t[0].quote)}” <span class="muted">({t[0].name}, {t[0].role})</span></blockquote>
         </div>
       </div>
       <div class="box">
-        <strong>Formats:</strong> keynote, workshop, in conversation, online. Talk plus a copy of <em>The Alphabet of Happiness</em> for every attendee available. {c.formats.price_signal}
+        <strong>Formats:</strong> short talk, keynote, workshop, in conversation, online. Talk plus a copy of <em>The Alphabet of Happiness</em> for every attendee available. {c.formats.price_signal}
       </div>
     </section>
     <footer class="foot">

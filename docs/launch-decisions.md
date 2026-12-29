@@ -134,3 +134,17 @@ Still open from the review:
 - **Podcast:** "Rated 5★ on Spotify and Apple Podcasts" (Apple Podcasts UK showed 5.0 from 31 ratings on 19 Dec 2026; `settings.yaml` → `podcast_rating`). Themed campaigns now open in place to list their episodes, and they've been taken off the archive page, which now holds the series only. Old Squarespace campaign addresses now redirect to the Podcast page.
 - **Book:** the praise section no longer shows initials circles, or Achor and Raghunathan (they're quoted beside the cover). Sarah Rozenthuler's credential is filled in. Klaudia gave her book as "Now We Are Talking: Empowered by Purpose"; those are two separate books, *Now We're Talking* (Pearson, 2024) and *Powered by Purpose* (FT Publishing), so the line names both.
 - **Highlights:** key phrases in every endorsement and testimonial are highlighted with a light Sunshine Yellow pen stroke, on the Book, Home and Speaking pages. To change one, move the `==double equals==` around the words in `content/endorsements.yaml` or `content/testimonials.yaml`.
+
+### Speaking page update (29 December 2026)
+
+Requested by Ben after a review of the speaking assets in Drive:
+
+- **Testimonials:** Faye Watkins (The Richmond L&D Forum) leads, with permission. Her quote also replaces Marianna's on the Home page and the one-pager. Marianna, Dina and Delphine each have a space for their video.
+- **Talks:** "The research behind it" removed (closes the research gaps, 3A item 5 and D24). Titles unchanged. The five drivers are now named: fairness, autonomy, belonging, purpose and mastery (from the Mishcon transcript).
+- **Formats:** "Short talk, from 8 minutes" added, with two Richmond photos.
+- **In conversation at Mishcon de Reya:** new feature. The clip needs Mishcon's permission first.
+- **Enquiry form:** cut from twelve fields to four (name, work email, organisation, about the event). The privacy notice matches.
+- **15-minute call:** new box beside the form. Paste the booking link into `settings.yaml` → `speaking_call`.
+- **"Recent and upcoming talks"** is now **"Previous talks"**. Dates still to come for several (3C item 13).
+
+Still needed: YouTube IDs for the showreel, three testimonial videos and Mishcon clip; the booking link; talk dates; job titles for the three first-name testimonials.

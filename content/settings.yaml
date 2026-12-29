@@ -58,6 +58,9 @@ links:
   spotify: https://open.spotify.com/show/5XIP3juJEnUiE8DtbSm4ob
   youtube: ""             # leave blank if the podcast isn't on YouTube
   captivate_listen: https://the-happiness-challenge.captivate.fm/listen
+  # Booking page for a 15-minute call about speaking (e.g. Calendly or Google
+  # Calendar). Shown beside the speaking enquiry form.
+  speaking_call: ""       # paste the link here
   book_short_link: https://mybook.to/AlphabetofHappiness
 
 # Speaker one-pager and media kit PDFs. Leave blank to hide the buttons.

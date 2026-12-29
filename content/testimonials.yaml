@@ -4,7 +4,16 @@
 # role/organisation: add once they agree; first names alone carry less weight
 # with corporate buyers.
 # ==Double equals== around a phrase highlights it in yellow on the site.
+# short_quote: an exact extract, used on the Home page and the one-pager PDF.
+# video_youtube_id: the video plays above the quote on the Speaking page.
+# The first speaker quote is the featured one, shown full width.
 speaker:
+  - quote: "Klaudia was invited to speak at the Richmond L&D Forum on ‘The science of happiness at work’ – a natural and engaging presenter, she delivered 2 excellent sessions, ==highly rated by the senior learning and development leaders in attendance==. Full of practical takeaways and inspiring strategies, the sessions were a highlight of the day – thank you Klaudia!"
+    short_quote: "Full of practical takeaways and inspiring strategies, the sessions were ==a highlight of the day==."
+    name: Faye Watkins
+    role: The Richmond L&D Forum
+    event: November 2026
+    permission: true   # confirmed by Ben, 29 Dec 2026
   - quote: "==Inspiring, authentic, impactful==. Klaudia shares accessible micro-habits that support everyday wellbeing."
     name: Marianna
     role: "[Klaudia: Marianna's job title or organisation, if she agrees]"

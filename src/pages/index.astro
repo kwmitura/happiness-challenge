@@ -113,7 +113,7 @@ const person = {
       <h2 id="kind-title">{c.kind_words_heading}</h2>
       <div class="grid grid--3">
         <Quote quote={achor.quote} name={achor.name} credit={achor.credential} />
-        <Quote quote={t.speaker[0].quote} name={t.speaker[0].name} credit={t.speaker[0].role} />
+        <Quote quote={t.speaker[0].short_quote ?? t.speaker[0].quote} name={t.speaker[0].name} credit={t.speaker[0].role} />
         <Quote quote={t.podcast[0].quote} name={t.podcast[0].name} credit={t.podcast[0].source} />
       </div>
     </div>
