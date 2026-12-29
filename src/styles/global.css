@@ -301,6 +301,8 @@ table.data th { color: var(--deep); font-weight: 800; }
 /* ---------- Speaking page: testimonial video above its quote, and photos in cards ---------- */
 .video-quote { display: flex; flex-direction: column; gap: 1rem; }
 .video-quote .quote { flex: 1; height: auto; }
+.steps { margin: 0 0 1.25rem; padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.steps li::marker { font-weight: 800; color: var(--deep); }
 .enquiry { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; }
 .enquiry textarea { min-height: 6rem; }
 @media (max-width: 860px) { .enquiry { grid-template-columns: 1fr; } }

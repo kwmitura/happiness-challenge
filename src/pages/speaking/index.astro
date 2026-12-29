@@ -145,6 +145,19 @@ const service = {
         <VideoFacade youtubeId={c.in_conversation.youtube_id} title="Klaudia Mitura in conversation at Mishcon de Reya" />
       </div>
 
+      <div class="card split mt-2">
+        <div>
+          <h2>{c.workshop.heading}</h2>
+          <p>{c.workshop.text}</p>
+          <h3>{c.workshop.idea_heading}</h3>
+          <ol class="steps">
+            {c.workshop.steps.map((s: string) => <li>{s}</li>)}
+          </ol>
+          <a class="text-link" href="#enquiry">{c.workshop.link}</a>
+        </div>
+        <VideoFacade youtubeId={c.workshop.youtube_id} title="Klaudia Mitura at Gross Global Happiness, University for Peace (UPEACE)" />
+      </div>
+
       <h2 class="mt-2">{c.proof.logos_heading}</h2>
       <ul class="logo-row">
         {logoVenues.map((v) => {

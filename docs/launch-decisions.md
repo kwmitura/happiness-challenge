@@ -143,8 +143,9 @@ Requested by Ben after a review of the speaking assets in Drive:
 - **Talks:** "The research behind it" removed (closes the research gaps, 3A item 5 and D24). Titles unchanged. The five drivers are now named: fairness, autonomy, belonging, purpose and mastery (from the Mishcon transcript).
 - **Formats:** "Short talk, from 8 minutes" added, with two Richmond photos.
 - **In conversation at Mishcon de Reya:** new feature. The clip needs Mishcon's permission first.
+- **Interactive workshops:** new feature under Mishcon, with the Gross Global Happiness (UPEACE) video and a workshop idea based on the five-driver scoring exercise.
 - **Enquiry form:** cut from twelve fields to four (name, work email, organisation, about the event). The privacy notice matches.
 - **15-minute call:** new box beside the form. Paste the booking link into `settings.yaml` → `speaking_call`.
 - **"Recent and upcoming talks"** is now **"Previous talks"**. Dates still to come for several (3C item 13).
 
-Still needed: YouTube IDs for the showreel, three testimonial videos and Mishcon clip; the booking link; talk dates; job titles for the three first-name testimonials.
+Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon clip and Gross Global Happiness video; the booking link; talk dates; job titles for the three first-name testimonials.
