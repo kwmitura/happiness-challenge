@@ -32,7 +32,7 @@ in_conversation:
 # Sits under the Mishcon feature. The idea uses the five-driver scoring
 # exercise from Klaudia's Richmond L&D Forum slides.
 workshop:
-  heading: Interactive workshops
+  heading: Interactive workshop at University for Peace (UN)
   text: "Here I am at Gross Global Happiness, the University for Peace (UPEACE) summit in Costa Rica. In a workshop, your people do the work too."
   idea_heading: "A workshop idea: score your team's happiness"
   steps:
