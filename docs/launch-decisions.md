@@ -167,3 +167,5 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 
 - **Free guides added.** Page backgrounds were compressed so the downloads are quick (51 MB to 6.5 MB, and 3.4 MB to 0.9 MB). Text, links and pictures are unchanged. Keep the full-size originals for printing.
 - **UPEACE is dated March 2026**, from the film folder, the speaker reel and the event page. The `my-brand` master still says 2025.
+- **Videos added.** The speaker reel, three testimonials, the Mishcon clip and the University for Peace workshop clip are on the Happiness Challenge YouTube channel, all unlisted. Each player shows a still until someone presses play; stills live in `src/assets/video-stills/`, named after the YouTube ID. Ben confirmed permission for the Mishcon footage.
+- **Press photos.** Klaudia chose two new portraits (blue jacket; book and mug) to replace the red mug and yellow armchair ones. The book and mug file is only 756 × 1134, so ask her for the original before anyone needs it in print.

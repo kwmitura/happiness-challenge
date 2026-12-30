@@ -9,8 +9,8 @@ hero:
   organiser_link: Bios and photos for organisers
 showreel:
   heading: Watch me speak
-  caption: "How to live a happier life: my 8-minute talk at the Speak & Shine Summit, London 2026."
-  youtube_id: ""   # [Klaudia: upload the showreel to YouTube (unlisted is fine) and paste its ID]
+  caption: "Two minutes of clips from my talks at the Speak & Shine Summit, Mishcon de Reya and the University for Peace."
+  youtube_id: "O1IDUqwfUSw"
 why:
   heading: Why book me
   points:
@@ -26,9 +26,8 @@ in_conversation:
   text: "I joined Mishcon Academy to talk about *The Alphabet of Happiness*, with an audience in the room and online. If your people prefer a good conversation to a set of slides, this format suits them."
   link: See the event
   url: https://www.mishcon.com/news/events/current/in-conversation-with-klaudia-mitura-the-alphabet-of-happiness?academy=1
-  # Get Mishcon's permission to reuse the recording before adding the clip.
-  # Correct the captions first: the transcript misspells Klaudia's name.
-  youtube_id: ""
+  # Ben confirmed permission to use the Mishcon footage (Dec 2026).
+  youtube_id: "I40g_UAj1Cc"
 # Sits under the Mishcon feature. The idea uses the five-driver scoring
 # exercise from Klaudia's Richmond L&D Forum slides.
 workshop:
@@ -40,7 +39,7 @@ workshop:
     - "Score your own team from 1 (struggling with this) to 5 (smashing it) on each one."
     - "Pick one driver and agree one action to start with that week."
   link: Ask about a workshop
-  youtube_id: ""   # the GGH 2026 video in Klaudia's Speaking Assets folder
+  youtube_id: "Qp9oj9py5TA"   # cut from the GGH 2026 film
 formats:
   heading: Formats and practicalities
   intro: "Every talk can be tailored to your audience and theme."

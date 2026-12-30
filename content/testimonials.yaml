@@ -18,19 +18,19 @@ speaker:
     name: Marianna
     role: "[Klaudia: Marianna's job title or organisation, if she agrees]"
     event: Speak & Shine Summit London 2026   # confirmed by Klaudia, 29 Nov 2026
-    video_youtube_id: ""   # [Klaudia: upload the video to YouTube and paste its ID]
+    video_youtube_id: "LHc4cERBxDE"
     permission: true
   - quote: "I really loved Klaudia's speech; she spoke so confidently and held everyone's attention. ==Eye-opening, humorous, and energetic==."
     name: Dina
     role: "[Klaudia: Dina's job title or organisation, if she agrees]"
     event: Speak & Shine Summit London 2026
-    video_youtube_id: ""
+    video_youtube_id: "5PpIsKGAkdA"
     permission: true
   - quote: "==Amazing presence on stage==. Klaudia gives ==very practical steps== and advice about happiness being a way of living."
     name: Delphine
     role: "[Klaudia: Delphine's job title or organisation, if she agrees]"
     event: Speak & Shine Summit London 2026
-    video_youtube_id: ""
+    video_youtube_id: "GtkeS6Ktjg0"
     permission: true
 
 podcast:
