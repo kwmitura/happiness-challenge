@@ -1,17 +1,19 @@
-<!-- PRIVACY NOTICE. Audience: everyone. Drafted by Claude, not legal advice.
-     [Klaudia: read it once, and check it against current ICO guidance before launch] -->
+<!-- PRIVACY NOTICE. Audience: everyone. -->
 
-**Last updated:** November 2026
+**Last updated:** December 2026
 
-This notice explains what this website collects, why, and what happens to it. The site is run by Klaudia Mitura, trading as The Happiness Challenge, who is responsible for your data. [Klaudia: confirm the trading name, and whether you're registered with the ICO]
+This notice explains what this website collects, why, and what happens to it. The site is run by Klaudia Mitura, who is self-employed and trades as The Happiness Challenge. She is responsible for your data.
 
 ## What the forms collect
 
-- **Speaking enquiry form:** your name, work email, organisation, role, event details, budget range (optional), how you heard about me, and your message. I use this only to reply and to arrange the booking.
+- **Speaking enquiry form:** your name, work email, organisation and what you tell me about your event. I use this only to reply and to arrange the booking.
 - **Contact form:** your name, email, topic and message. I use this only to reply.
-- **Flourish at Work sign-up:** your name, email, role and your answer (optional). I use this only to email you about that book, and your answers help me plan it.
 
-The forms are handled by Netlify, the company that hosts this website. Messages are forwarded to my email inbox. I keep enquiries for up to two years after our last contact, then delete them. [Klaudia: confirm two years suits you]
+The forms are handled by Netlify, the company that hosts this website. Messages are forwarded to my email inbox. I keep enquiries for up to two years after our last contact, then delete them.
+
+## Booking a call
+
+The 15-minute call button opens my booking page on Google Calendar. Google handles the details you enter there under [its own privacy policy](https://policies.google.com/privacy), and I use them only for the call.
 
 ## The newsletter
 
@@ -23,7 +25,7 @@ The site counts visits with Umami, which doesn't use cookies and doesn't collect
 
 ## Videos and podcast players
 
-Videos only load from YouTube when you press play, using YouTube's privacy-enhanced mode. Podcast audio plays from Captivate, the podcast host. Links to bookshops and podcast apps take you to their sites, where their own privacy policies apply.
+Videos play from this website, not from YouTube or another video service. Podcast audio plays from Captivate, the podcast host. Links to bookshops and podcast apps take you to their sites, where their own privacy policies apply.
 
 ## Your rights
 

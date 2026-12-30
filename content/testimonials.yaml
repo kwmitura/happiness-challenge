@@ -1,27 +1,38 @@
 # Testimonials and reviews. Only use quotes with the person's permission.
 # type: speaker (about a talk), book (reader review), podcast (listener review)
 # permission: true once the person has agreed to be quoted with that credit.
-# role/organisation: add once they agree; first names alone carry less weight
+# role/organisation: add once they agree. Marianna, Dina and Delphine were Speak & Shine
+# attendees, so they are credited as "Audience member" (Ben, 30 Dec 2026). First names alone carry less weight
 # with corporate buyers.
 # ==Double equals== around a phrase highlights it in yellow on the site.
+# short_quote: an exact extract, used on the one-pager PDF.
+# video: a file in public/videos/ (name without .mp4), played above the quote
+# on the Speaking page. Its captions are the .en.vtt file of the same name.
+# The first speaker quote is the featured one, shown full width.
 speaker:
+  - quote: "Klaudia was invited to speak at the Richmond L&D Forum on ‘The science of happiness at work’ – a natural and engaging presenter, she delivered 2 excellent sessions, ==highly rated by the senior learning and development leaders in attendance==. Full of practical takeaways and inspiring strategies, the sessions were a highlight of the day – thank you Klaudia!"
+    short_quote: "Full of practical takeaways and inspiring strategies, the sessions were ==a highlight of the day==."
+    name: Faye Watkins
+    role: The Richmond L&D Forum
+    event: November 2026
+    permission: true   # confirmed by Ben, 29 Dec 2026
   - quote: "==Inspiring, authentic, impactful==. Klaudia shares accessible micro-habits that support everyday wellbeing."
     name: Marianna
-    role: "[Klaudia: Marianna's job title or organisation, if she agrees]"
+    role: Audience member
     event: Speak & Shine Summit London 2026   # confirmed by Klaudia, 29 Nov 2026
-    video_youtube_id: ""   # [Klaudia: upload the video to YouTube and paste its ID]
+    video: testimonial-marianna
     permission: true
   - quote: "I really loved Klaudia's speech; she spoke so confidently and held everyone's attention. ==Eye-opening, humorous, and energetic==."
     name: Dina
-    role: "[Klaudia: Dina's job title or organisation, if she agrees]"
+    role: Audience member
     event: Speak & Shine Summit London 2026
-    video_youtube_id: ""
+    video: testimonial-dina
     permission: true
   - quote: "==Amazing presence on stage==. Klaudia gives ==very practical steps== and advice about happiness being a way of living."
     name: Delphine
-    role: "[Klaudia: Delphine's job title or organisation, if she agrees]"
+    role: Audience member
     event: Speak & Shine Summit London 2026
-    video_youtube_id: ""
+    video: testimonial-delphine
     permission: true
 
 podcast:

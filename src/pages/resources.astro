@@ -15,7 +15,7 @@ const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/resources/*
       <div>
         <span class="eyebrow">Free resources</span>
         <h1 id="hero-title">Free guides for building habits that last</h1>
-        <p class="lead">Join the newsletter, then download either guide. No receipt or code needed.</p>
+        <p class="lead">Join the newsletter, then download the guide and its add-on. No receipt or code needed.</p>
       </div>
       <div class="card"><NewsletterSignup heading="Step 1: join the newsletter" place="resources" /></div>
     </div>
@@ -31,6 +31,7 @@ const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/resources/*
             <article class="card" style="display:grid; grid-template-columns: 140px 1fr; gap:1.25rem; align-items:start;">
               {img && <Image src={img} alt={`Cover of ${r.title}`} width={140} widths={[140, 280]} sizes="140px" loading="lazy" style="border-radius:10px; box-shadow:var(--shadow-soft);" />}
               <div class="stack">
+                {r.addon && <span class="pill" style="justify-self:start;">Add-on</span>}
                 <h3>{r.title}</h3>
                 <p>{r.description}</p>
                 {r.note && <p class="muted">{r.note}</p>}

@@ -134,3 +134,47 @@ Still open from the review:
 - **Podcast:** "Rated 5★ on Spotify and Apple Podcasts" (Apple Podcasts UK showed 5.0 from 31 ratings on 19 Dec 2026; `settings.yaml` → `podcast_rating`). Themed campaigns now open in place to list their episodes, and they've been taken off the archive page, which now holds the series only. Old Squarespace campaign addresses now redirect to the Podcast page.
 - **Book:** the praise section no longer shows initials circles, or Achor and Raghunathan (they're quoted beside the cover). Sarah Rozenthuler's credential is filled in. Klaudia gave her book as "Now We Are Talking: Empowered by Purpose"; those are two separate books, *Now We're Talking* (Pearson, 2024) and *Powered by Purpose* (FT Publishing), so the line names both.
 - **Highlights:** key phrases in every endorsement and testimonial are highlighted with a light Sunshine Yellow pen stroke, on the Book, Home and Speaking pages. To change one, move the `==double equals==` around the words in `content/endorsements.yaml` or `content/testimonials.yaml`.
+
+### Speaking page update (29 December 2026)
+
+Requested by Ben after a review of the speaking assets in Drive:
+
+- **Testimonials:** Faye Watkins (The Richmond L&D Forum) leads, with permission. Her quote also replaces Marianna's on the Home page and the one-pager. Marianna, Dina and Delphine each have a space for their video.
+- **Talks:** "The research behind it" removed (closes the research gaps, 3A item 5 and D24). Titles unchanged. The five drivers are now named: fairness, autonomy, belonging, purpose and mastery (from the Mishcon transcript).
+- **Formats:** "Short talk, from 8 minutes" added, with two Richmond photos.
+- **In conversation at Mishcon de Reya:** new feature. The clip needs Mishcon's permission first.
+- **Interactive workshops:** new feature under Mishcon, with the Gross Global Happiness (UPEACE) video and a workshop idea based on the five-driver scoring exercise.
+- **Enquiry form:** cut from twelve fields to four (name, work email, organisation, about the event). The privacy notice matches.
+- **15-minute call:** new box beside the form. Paste the booking link into `settings.yaml` → `speaking_call`.
+- **"Recent and upcoming talks"** is now **"Previous talks"**. Dates still to come for several (3C item 13).
+
+Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon clip and Gross Global Happiness video; the booking link; talk dates; job titles for the three first-name testimonials.
+
+### Website updates from Klaudia and Ben (29 December 2026, second batch)
+
+- **Newsletter:** no longer weekly, so "Sunday" and "weekly" are gone everywhere. Standard line: "Join over 2,400 readers to receive regular insights on the science of happiness."
+- **Events page removed.** The next webinar, with its Eventbrite button, is on the Home page. Old `/webinars` links go Home.
+- **Flourish at Work removed:** page, form, thank-you page and footer link (replaces D21).
+- **Reply time** is now two working days everywhere (replaces D13).
+- **Free resources:** *Build One Life-Changing Habit in 10 Days* comes first; the 26 micro-habits are labelled "Add-on". Downloads are counted in Umami as `resource-download`, with the guide's title. PDFs still to come.
+- **Press:** no photo credit needed, licence confirmed. Blazer portrait swapped for the red mug one. Best Magazine (2026), Happiful (2022 and 2023) and Caterer.com (2021) filled in.
+- **Privacy:** self-employed, two-year retention confirmed. ICO registration still to check.
+- **Home:** proof strip reads "The Alphabet of Happiness endorsed by Shawn Achor".
+- **Speaking:** three book launch photos added. Klaudia confirmed the photographer's licence and guests' consent.
+- **To do in the `my-brand` master:** it still says Best Magazine 2025; Klaudia says 2026.
+
+### Guides and dates (30 December 2026)
+
+- **Free guides added.** Page backgrounds were compressed so the downloads are quick (51 MB to 6.5 MB, and 3.4 MB to 0.9 MB). Text, links and pictures are unchanged. Keep the full-size originals for printing.
+- **UPEACE is dated March 2026**, from the film folder, the speaker reel and the event page. The `my-brand` master still says 2025.
+- **Videos added.** The speaker reel, three testimonials, the Mishcon clip and the University for Peace workshop clip play from the site itself (`public/videos/`), so there is no YouTube branding. Unlisted copies are on the Happiness Challenge YouTube channel. The reel is the version with improved sound (30 Dec). Volumes were evened out. Captions are the `.en.vtt` files, for Klaudia to check. The reel has its own subtitles in the picture. Ben confirmed permission for the Mishcon footage.
+- **Press photos.** Klaudia chose two new portraits (blue jacket; book and mug) to replace the red mug and yellow armchair ones. The book and mug file is only 756 × 1134, so ask her for the original before anyone needs it in print.
+- **Testimonial credits.** Marianna, Dina and Delphine attended Speak & Shine and we don't have job titles, so each is credited as "Audience member" (Ben).
+- **Guide figures.** The "40% of our happiness" line stays for now (Ben). To revisit later.
+- **Previous talks.** Unknown dates removed: Mishcon de Reya, Big Retreat Cambridgeshire, University of East London and Springboard show without one. The Heat and The Fix are gone from the list and the logo row (Ben).
+- **15-minute call.** Klaudia's Google Calendar booking page is linked beside the enquiry form, with a short note in the privacy notice.
+- **Home page boxes.** Podcast, book and newsletter boxes are now the same height, each with a picture. Faye Watkins' full quote is used on Home; the one-pager keeps the short version.
+- **Talk dates from Ben.** Mishcon de Reya and University of East London, November 2026; Big Retreat Cambridgeshire, September 2026. The list is back in newest-first order. Only Springboard has no date.
+- **The Heat and The Fix are back** in the talks list and the logo row, both dated September 2025 (Ben). What Klaudia did at each is still to come.
+- **Home photo.** Klaudia chose the laughing portrait (February 2026 shoot, 0213) for the top of Home, so it no longer repeats the Speaking page's stage shot.
+- **Free resources.** "Free bonus for book buyers" line removed.

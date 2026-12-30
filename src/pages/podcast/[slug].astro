@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 const { ep, related, extra, newer, older } = Astro.props as any;
 const initials = ep.guest ? ep.guest.replace(/^Dr\.?\s+/, '').split(' ').map((w: string) => w[0]).join('').slice(0, 2) : '';
 const description = (ep.summary || ep.title).slice(0, 158);
-const challenge = extra.challenge || 'Pick one idea from this episode and try it before Sunday. Small is fine. Then notice what changed, and what didn\'t.';
+const challenge = extra.challenge || 'Pick one idea from this episode and try it this week. Small is fine. Then notice what changed, and what didn\'t.';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -83,7 +83,7 @@ const ld = {
         <div class="card">
           <span class="pill">This week's challenge</span>
           <p style="margin-top:0.9rem; color:var(--deep); font-size:1.2rem;">{challenge}</p>
-          <p style="margin:0;">What will you try this week? <a href="/newsletter/" data-umami-event="newsletter-click" data-umami-event-place="episode">Join the newsletter</a> to get a new challenge every Sunday.</p>
+          <p style="margin:0;">What will you try this week? <a href="/newsletter/" data-umami-event="newsletter-click" data-umami-event-place="episode">Join the newsletter</a> for regular insights on the science of happiness.</p>
         </div>
         {ep.topics.length > 0 && (
           <div class="card">

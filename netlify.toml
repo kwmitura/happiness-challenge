@@ -1,6 +1,6 @@
 # Netlify hosting settings. Netlify builds the site whenever the GitHub repo
 # changes, gives every proposed change its own preview link, and handles the
-# forms (speaking enquiry, contact, Flourish at Work).
+# forms (speaking enquiry, contact).
 
 [build]
   command = "npm run build"
@@ -25,3 +25,8 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

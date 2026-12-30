@@ -9,10 +9,12 @@ import EpisodeCard from '../components/EpisodeCard.astro';
 import Quote from '../components/Quote.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import EventStrip from '../components/EventStrip.astro';
-import VideoFacade from '../components/VideoFacade.astro';
-import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel } from '../lib/content.mjs';
-import stage from '../assets/photos/stage-speak-and-shine.jpg';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel, events } from '../lib/content.mjs';
+import portrait from '../assets/photos/portrait-laughing-navy.jpg';
 import stagePoster from '../assets/photos/stage-speak-and-shine-audience.jpg';
+import microphone from '../assets/photos/podcast-microphone.jpg';
+import newsletterPhoto from '../assets/photos/portrait-light-blazer.jpg';
 import cover from '../assets/book/cover.jpg';
 
 const c = await page('home');
@@ -35,8 +37,20 @@ const person = {
   sameAs: [settings.links.linkedin, settings.links.instagram, settings.links.substack],
   award: settings.award,
 };
+const webinar = events().upcoming.slice(0, 1).map((e: any) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: e.title,
+  startDate: e.start ? `${e.iso}T${e.start}:00+00:00` : e.iso,
+  ...(e.end ? { endDate: `${e.iso}T${e.end}:00+00:00` } : {}),
+  eventAttendanceMode: e.format === 'Online' ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+  location: e.format === 'Online' ? { '@type': 'VirtualLocation', url: e.url } : { '@type': 'Place', name: e.format },
+  organizer: { '@type': 'Person', name: 'Klaudia Mitura', url: settings.site_url },
+  description: e.description,
+  url: e.url,
+}));
 ---
-<Base title={c.seo_title} description={c.seo_description} audience="both" jsonld={person}>
+<Base title={c.seo_title} description={c.seo_description} audience="both" jsonld={[person, ...webinar]}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div>
@@ -48,7 +62,7 @@ const person = {
         </div>
       </div>
       <div class="portrait" style="aspect-ratio: 4 / 3;">
-        <Image src={stage} alt="Klaudia Mitura on stage at the Speak & Shine Summit London 2026, speaking in front of a slide reading 'The science of happiness: how to live a happier life'" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="eager" fetchpriority="high" style="object-position: 45% 40%;" />
+        <Image src={portrait} alt="Klaudia Mitura laughing, in a navy jacket and white top" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="eager" fetchpriority="high" style="object-position: 52% 40%;" />
       </div>
     </div>
     <Wave />
@@ -56,7 +70,7 @@ const person = {
 
   <section class="proof-strip" aria-label="Proof">
     <ul class="container">
-      <li>Endorsed by Shawn Achor</li>
+      <li><span><em>The Alphabet of Happiness</em> endorsed by Shawn Achor</span></li>
       <li>Spoken at Mishcon de Reya</li>
       <li>Speak & Shine Summit London 2026</li>
       <li>{count} podcast episodes since 2020</li>
@@ -76,22 +90,24 @@ const person = {
         </ul>
         <a class="btn" href="/speaking/" data-umami-event="cta-speaking" data-umami-event-place="home-orgs">{c.for_organisations.button}</a>
       </div>
-      <VideoFacade youtubeId={sp.showreel.youtube_id} poster={stagePoster} posterAlt="Klaudia Mitura speaking to a seated audience at the Speak & Shine Summit London 2026" title={sp.showreel.caption} />
+      <VideoPlayer video={sp.showreel.video} poster={stagePoster} title={sp.showreel.caption} />
     </div>
   </section>
 
   <section class="band band--teal" aria-label="Podcast, book and newsletter">
-    <div class="container grid grid--3" style="align-items:start;">
+    <div class="container grid grid--3 trio">
       {latest && (
         <div class="stack">
           <h2 style="font-size:1.6rem;">{c.cards.episode_heading}</h2>
-          <EpisodeCard ep={latest} />
+          <EpisodeCard ep={latest} button={c.cards.episode_button}>
+            <Image class="trio__pic" src={microphone} alt="" style="object-position: 50% 0%;" widths={[400, 800]} sizes="(max-width: 700px) 90vw, 330px" loading="lazy" />
+          </EpisodeCard>
         </div>
       )}
       <div class="stack">
         <h2 style="font-size:1.6rem;">{c.cards.book_heading}</h2>
-        <div class="card" style="display:grid; gap:1rem;">
-          <Image src={cover} alt="Cover of The Alphabet of Happiness by Klaudia Mitura" width={180} widths={[180, 360]} sizes="180px" style="border-radius:8px; box-shadow: var(--shadow-soft);" loading="lazy" />
+        <div class="card">
+          <div class="trio__pic trio__pic--cover"><Image src={cover} alt="Cover of The Alphabet of Happiness by Klaudia Mitura" width={180} widths={[180, 360]} sizes="180px" loading="lazy" /></div>
           <Quote card={false} quote={achor.short_quote} name={achor.name} credit={achor.credential} />
           <a class="btn" href="/book/" data-umami-event="cta-book" data-umami-event-place="home-card">{c.cards.book_button}</a>
         </div>
@@ -99,6 +115,7 @@ const person = {
       <div class="stack">
         <h2 style="font-size:1.6rem;">{c.cards.newsletter_heading}</h2>
         <div class="card">
+          <Image class="trio__pic" src={newsletterPhoto} alt="Klaudia Mitura smiling, holding a red mug" widths={[400, 800]} sizes="(max-width: 700px) 90vw, 330px" style="object-position: 50% 4%;" loading="lazy" />
           <p>{c.cards.newsletter_intro}</p>
           <NewsletterSignup place="home-card" compact />
         </div>

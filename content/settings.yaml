@@ -25,7 +25,7 @@ day_job:
 # Numbers that go out of date. Update them here, with the date you checked.
 # The episode count is NOT here: it's worked out from the podcast feed.
 numbers:
-  newsletter_readers: "2,400+"
+  newsletter_readers: "2,400"   # always written "over 2,400"
   newsletter_readers_as_of: October 2026
   # Podcast rating shown on the Podcast page ("Rated 5★ on Spotify and Apple
   # Podcasts"). Checked 19 Dec 2026: Apple Podcasts UK showed 5.0 from 31 ratings.
@@ -42,7 +42,7 @@ contact:
   email: hello@thehappinesschallenge.co.uk
   press_email: hello@thehappinesschallenge.co.uk
   # Shown on the thank-you pages and in the privacy notice.
-  reply_time: within five working days
+  reply_time: within two working days
   based: South-East London
 
 links:
@@ -58,6 +58,9 @@ links:
   spotify: https://open.spotify.com/show/5XIP3juJEnUiE8DtbSm4ob
   youtube: ""             # leave blank if the podcast isn't on YouTube
   captivate_listen: https://the-happiness-challenge.captivate.fm/listen
+  # Booking page for a 15-minute call about speaking (e.g. Calendly or Google
+  # Calendar). Shown beside the speaking enquiry form.
+  speaking_call: https://calendar.app.google/vJiLZ3AYhuthVmrZ7
   book_short_link: https://mybook.to/AlphabetofHappiness
 
 # Speaker one-pager and media kit PDFs. Leave blank to hide the buttons.

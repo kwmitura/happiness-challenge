@@ -1,0 +1,41 @@
+---
+// Plays a video held on this site (public/videos/<video>.mp4). Nothing
+// downloads until someone presses play. Captions come from
+// public/videos/<video>.en.vtt if that file exists. The still comes from
+// `poster`, or src/assets/video-stills/<video>.jpg.
+import { existsSync } from 'node:fs';
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+interface Props { video: string; poster?: ImageMetadata; title: string }
+const { video, title } = Astro.props;
+if (!existsSync(`public/videos/${video}.mp4`)) throw new Error(`Missing video: public/videos/${video}.mp4`);
+const captions = existsSync(`public/videos/${video}.en.vtt`) ? `/videos/${video}.en.vtt` : undefined;
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/video-stills/*.jpg', { eager: true });
+const still = Astro.props.poster ?? stills[`../assets/video-stills/${video}.jpg`]?.default;
+const poster = still && (await getImage({ src: still, width: 1200, format: 'webp' })).src;
+---
+<div class="video">
+  <video controls playsinline preload="none" poster={poster} aria-label={title} data-title={title}>
+    <source src={`/videos/${video}.mp4`} type="video/mp4" />
+    {captions && <track kind="captions" src={captions} srclang="en" label="English" default />}
+  </video>
+  <button class="video__play" type="button" aria-label={`Play video: ${title}`} hidden>
+    <span><Icon name="play" weight="fill" /> Play video</span>
+  </button>
+</div>
+<script>
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('.video video')];
+  videos.forEach((v) => {
+    const btn = v.parentElement!.querySelector<HTMLButtonElement>('.video__play')!;
+    // The browser's own controls appear once the video has started.
+    v.controls = false;
+    btn.hidden = false;
+    btn.addEventListener('click', () => { v.controls = true; v.play(); v.focus(); });
+    v.addEventListener('play', () => {
+      v.controls = true;
+      btn.remove();
+      videos.forEach((o) => { if (o !== v) o.pause(); });
+    });
+    v.addEventListener('play', () => (window as any).umami?.track('video-play', { title: v.dataset.title }), { once: true });
+  });
+</script>

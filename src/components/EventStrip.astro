@@ -1,20 +1,33 @@
 ---
-// Shows only when there's a future event in content/events.yaml.
+// The next webinar, shown on the Home page. Appears only when there's a
+// future event in content/events.yaml, and goes once the date has passed.
 import Icon from './Icon.astro';
 import { events, formatDate } from '../lib/content.mjs';
 const next = events().upcoming[0];
 ---
 {next && (
-  <section class="band band--teal band--tight" aria-label="Next event">
+  <section class="band band--teal band--tight" id="webinar" aria-labelledby="webinar-title">
     <div class="container">
-      <div class="card" style="display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between;">
-        <div>
-          <span class="pill">Next live event</span>
-          <h2 style="font-size:1.6rem; margin:0.6rem 0 0.25rem;">{next.title}</h2>
-          <p style="margin:0;"><Icon name="calendar-blank" /> {formatDate(next.dateObj, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{next.start && `, ${next.start}–${next.end} UK time`} · {next.format}</p>
+      <div class="card event">
+        <div class="event__date" aria-hidden="true">
+          <span>{formatDate(next.dateObj, { day: 'numeric' })}</span>
+          <span>{formatDate(next.dateObj, { month: 'short' })}</span>
         </div>
-        <a class="btn" href="/events/">See event details</a>
+        <div class="stack">
+          <span class="pill">Next live webinar</span>
+          <h2 id="webinar-title" style="font-size:1.6rem;">{next.title}</h2>
+          <p style="margin-bottom:0;"><Icon name="calendar-blank" /> {formatDate(next.dateObj, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{next.start && `, ${next.start}–${next.end} UK time`} · <Icon name="map-pin" /> {next.format}</p>
+          <p style="margin-bottom:0;">{next.description}</p>
+          {next.url && <a class="btn" href={next.url} data-umami-event="event-register" data-umami-event-title={next.title}>Register on Eventbrite</a>}
+        </div>
       </div>
     </div>
   </section>
 )}
+<style>
+  .event { display: grid; grid-template-columns: 6rem 1fr; gap: 1.5rem; align-items: start; }
+  .event__date { background: var(--teal); color: var(--deep); border-radius: 16px; text-align: center; padding: 0.75rem 0.5rem; font-weight: 800; display: grid; }
+  .event__date span:first-child { font-size: 2.4rem; line-height: 1; }
+  .event__date span:last-child { text-transform: uppercase; letter-spacing: 0.08em; }
+  @media (max-width: 560px) { .event { grid-template-columns: 1fr; } .event__date { width: 6rem; } }
+</style>
