@@ -175,3 +175,4 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 - **15-minute call.** Klaudia's Google Calendar booking page is linked beside the enquiry form, with a short note in the privacy notice.
 - **Home page boxes.** Podcast, book and newsletter boxes are now the same height, each with a picture. Faye Watkins' full quote is used on Home; the one-pager keeps the short version.
 - **Talk dates from Ben.** Mishcon de Reya and University of East London, November 2026; Big Retreat Cambridgeshire, September 2026. The list is back in newest-first order. Only Springboard has no date.
+- **The Heat and The Fix are back** in the talks list and the logo row, both dated September 2025 (Ben). What Klaudia did at each is still to come.
