@@ -9,10 +9,12 @@ import EpisodeCard from '../components/EpisodeCard.astro';
 import Quote from '../components/Quote.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import EventStrip from '../components/EventStrip.astro';
-import VideoFacade from '../components/VideoFacade.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
 import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel, events } from '../lib/content.mjs';
 import stage from '../assets/photos/stage-speak-and-shine.jpg';
 import stagePoster from '../assets/photos/stage-speak-and-shine-audience.jpg';
+import microphone from '../assets/photos/podcast-microphone.jpg';
+import newsletterPhoto from '../assets/photos/portrait-light-blazer.jpg';
 import cover from '../assets/book/cover.jpg';
 
 const c = await page('home');
@@ -88,22 +90,24 @@ const webinar = events().upcoming.slice(0, 1).map((e: any) => ({
         </ul>
         <a class="btn" href="/speaking/" data-umami-event="cta-speaking" data-umami-event-place="home-orgs">{c.for_organisations.button}</a>
       </div>
-      <VideoFacade youtubeId={sp.showreel.youtube_id} hasSubtitles poster={stagePoster} posterAlt="Klaudia Mitura speaking to a seated audience at the Speak & Shine Summit London 2026" title={sp.showreel.caption} />
+      <VideoPlayer video={sp.showreel.video} poster={stagePoster} title={sp.showreel.caption} />
     </div>
   </section>
 
   <section class="band band--teal" aria-label="Podcast, book and newsletter">
-    <div class="container grid grid--3" style="align-items:start;">
+    <div class="container grid grid--3 trio">
       {latest && (
         <div class="stack">
           <h2 style="font-size:1.6rem;">{c.cards.episode_heading}</h2>
-          <EpisodeCard ep={latest} />
+          <EpisodeCard ep={latest} button={c.cards.episode_button}>
+            <Image class="trio__pic" src={microphone} alt="" style="object-position: 50% 0%;" widths={[400, 800]} sizes="(max-width: 700px) 90vw, 330px" loading="lazy" />
+          </EpisodeCard>
         </div>
       )}
       <div class="stack">
         <h2 style="font-size:1.6rem;">{c.cards.book_heading}</h2>
-        <div class="card" style="display:grid; gap:1rem;">
-          <Image src={cover} alt="Cover of The Alphabet of Happiness by Klaudia Mitura" width={180} widths={[180, 360]} sizes="180px" style="border-radius:8px; box-shadow: var(--shadow-soft);" loading="lazy" />
+        <div class="card">
+          <div class="trio__pic trio__pic--cover"><Image src={cover} alt="Cover of The Alphabet of Happiness by Klaudia Mitura" width={180} widths={[180, 360]} sizes="180px" loading="lazy" /></div>
           <Quote card={false} quote={achor.short_quote} name={achor.name} credit={achor.credential} />
           <a class="btn" href="/book/" data-umami-event="cta-book" data-umami-event-place="home-card">{c.cards.book_button}</a>
         </div>
@@ -111,6 +115,7 @@ const webinar = events().upcoming.slice(0, 1).map((e: any) => ({
       <div class="stack">
         <h2 style="font-size:1.6rem;">{c.cards.newsletter_heading}</h2>
         <div class="card">
+          <Image class="trio__pic" src={newsletterPhoto} alt="Klaudia Mitura smiling, holding a red mug" widths={[400, 800]} sizes="(max-width: 700px) 90vw, 330px" style="object-position: 50% 4%;" loading="lazy" />
           <p>{c.cards.newsletter_intro}</p>
           <NewsletterSignup place="home-card" compact />
         </div>
@@ -125,7 +130,7 @@ const webinar = events().upcoming.slice(0, 1).map((e: any) => ({
       <h2 id="kind-title">{c.kind_words_heading}</h2>
       <div class="grid grid--3">
         <Quote quote={achor.quote} name={achor.name} credit={achor.credential} />
-        <Quote quote={t.speaker[0].short_quote ?? t.speaker[0].quote} name={t.speaker[0].name} credit={t.speaker[0].role} />
+        <Quote quote={t.speaker[0].quote} name={t.speaker[0].name} credit={t.speaker[0].role} />
         <Quote quote={t.podcast[0].quote} name={t.podcast[0].name} credit={t.podcast[0].source} />
       </div>
     </div>

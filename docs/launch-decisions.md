@@ -167,9 +167,10 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 
 - **Free guides added.** Page backgrounds were compressed so the downloads are quick (51 MB to 6.5 MB, and 3.4 MB to 0.9 MB). Text, links and pictures are unchanged. Keep the full-size originals for printing.
 - **UPEACE is dated March 2026**, from the film folder, the speaker reel and the event page. The `my-brand` master still says 2025.
-- **Videos added.** The speaker reel, three testimonials, the Mishcon clip and the University for Peace workshop clip are on the Happiness Challenge YouTube channel, all unlisted. Each player shows a still until someone presses play; stills live in `src/assets/video-stills/`, named after the YouTube ID. Ben confirmed permission for the Mishcon footage.
+- **Videos added.** The speaker reel, three testimonials, the Mishcon clip and the University for Peace workshop clip play from the site itself (`public/videos/`), so there is no YouTube branding. Unlisted copies are on the Happiness Challenge YouTube channel. The reel is the version with improved sound (30 Dec). Volumes were evened out. Captions are the `.en.vtt` files, for Klaudia to check. The reel has its own subtitles in the picture. Ben confirmed permission for the Mishcon footage.
 - **Press photos.** Klaudia chose two new portraits (blue jacket; book and mug) to replace the red mug and yellow armchair ones. The book and mug file is only 756 × 1134, so ask her for the original before anyone needs it in print.
 - **Testimonial credits.** Marianna, Dina and Delphine attended Speak & Shine and we don't have job titles, so each is credited as "Audience member" (Ben).
 - **Guide figures.** The "40% of our happiness" line stays for now (Ben). To revisit later.
 - **Previous talks.** Unknown dates removed: Mishcon de Reya, Big Retreat Cambridgeshire, University of East London and Springboard show without one. The Heat and The Fix are gone from the list and the logo row (Ben).
 - **15-minute call.** Klaudia's Google Calendar booking page is linked beside the enquiry form, with a short note in the privacy notice.
+- **Home page boxes.** Podcast, book and newsletter boxes are now the same height, each with a picture. Faye Watkins' full quote is used on Home; the one-pager keeps the short version.

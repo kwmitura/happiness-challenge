@@ -1,10 +1,11 @@
 ---
 import { formatDate, topicSlug } from '../lib/content.mjs';
-interface Props { ep: any; headingLevel?: 'h2' | 'h3'; hideTopics?: boolean }
-const { ep, headingLevel = 'h3', hideTopics = false } = Astro.props;
+interface Props { ep: any; headingLevel?: 'h2' | 'h3'; hideTopics?: boolean; button?: string }
+const { ep, headingLevel = 'h3', hideTopics = false, button } = Astro.props;
 const H = headingLevel;
 ---
 <article class="card episode-card" data-topics={ep.topics.map(topicSlug).join(' ')} data-search={ep.searchText}>
+  <slot />
   <span class="pill" style="align-self:flex-start">{ep.bonus ? 'Bonus ' : ''}Episode #{ep.number}</span>
   <H><a href={ep.url}>{ep.title}</a></H>
   <div class="meta">
@@ -18,4 +19,6 @@ const H = headingLevel;
       {ep.topics.map((t: string) => <li class="pill pill--teal">{t}</li>)}
     </ul>
   )}
+  {/* The title link already covers the whole card, so this is only a visual cue. */}
+  {button && <span class="btn" aria-hidden="true">{button}</span>}
 </article>

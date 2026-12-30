@@ -25,7 +25,7 @@ The site counts visits with Umami, which doesn't use cookies and doesn't collect
 
 ## Videos and podcast players
 
-Videos only load from YouTube when you press play, using YouTube's privacy-enhanced mode. Podcast audio plays from Captivate, the podcast host. Links to bookshops and podcast apps take you to their sites, where their own privacy policies apply.
+Videos play from this website, not from YouTube or another video service. Podcast audio plays from Captivate, the podcast host. Links to bookshops and podcast apps take you to their sites, where their own privacy policies apply.
 
 ## Your rights
 

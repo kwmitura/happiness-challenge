@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Wave from '../../components/Wave.astro';
 import Icon from '../../components/Icon.astro';
 import Quote from '../../components/Quote.astro';
-import VideoFacade from '../../components/VideoFacade.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
 import { settings, page, talks, readYaml, md } from '../../lib/content.mjs';
 import stage from '../../assets/photos/stage-speak-and-shine.jpg';
 import workshop from '../../assets/photos/richmond-forum-workshop.jpg';
@@ -68,7 +68,7 @@ const service = {
           ))}
         </ul>
       </div>
-      <VideoFacade youtubeId={c.showreel.youtube_id} hasSubtitles poster={poster} posterAlt="Klaudia Mitura speaking to a seated audience at the Speak & Shine Summit London 2026" title="Klaudia Mitura: How to live a happier life (Speak & Shine Summit 2026)" />
+      <VideoPlayer video={c.showreel.video} poster={poster} title="Klaudia Mitura: How to live a happier life (Speak & Shine Summit 2026)" />
     </div>
   </section>
 
@@ -147,7 +147,7 @@ const service = {
       <div class="grid grid--3">
         {others.map((s: any) => (
           <div class="video-quote">
-            <VideoFacade youtubeId={s.video_youtube_id} title={`${s.name} on Klaudia Mitura's talk at the ${s.event}`} />
+            <VideoPlayer video={s.video} title={`${s.name} on Klaudia Mitura's talk at the ${s.event}`} />
             <Quote quote={s.quote} name={s.name} credit={[s.role, s.event].filter(Boolean).join(', ')} />
           </div>
         ))}
@@ -159,7 +159,7 @@ const service = {
           <p set:html={md(c.in_conversation.text)} />
           <a class="text-link" href={c.in_conversation.url}>{c.in_conversation.link}</a>
         </div>
-        <VideoFacade youtubeId={c.in_conversation.youtube_id} title="Klaudia Mitura in conversation at Mishcon de Reya" />
+        <VideoPlayer video={c.in_conversation.video} title="Klaudia Mitura in conversation at Mishcon de Reya" />
       </div>
 
       <div class="card split mt-2">
@@ -172,7 +172,7 @@ const service = {
           </ol>
           <a class="text-link" href="#enquiry">{c.workshop.link}</a>
         </div>
-        <VideoFacade youtubeId={c.workshop.youtube_id} title="Klaudia Mitura at Gross Global Happiness, University for Peace (UPEACE)" />
+        <VideoPlayer video={c.workshop.video} title="Klaudia Mitura at Gross Global Happiness, University for Peace (UPEACE)" />
       </div>
 
       <h2 class="mt-2">{c.proof.logos_heading}</h2>
