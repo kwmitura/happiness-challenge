@@ -176,3 +176,5 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 - **Home page boxes.** Podcast, book and newsletter boxes are now the same height, each with a picture. Faye Watkins' full quote is used on Home; the one-pager keeps the short version.
 - **Talk dates from Ben.** Mishcon de Reya and University of East London, November 2026; Big Retreat Cambridgeshire, September 2026. The list is back in newest-first order. Only Springboard has no date.
 - **The Heat and The Fix are back** in the talks list and the logo row, both dated September 2025 (Ben). What Klaudia did at each is still to come.
+- **Home photo.** Klaudia chose the laughing portrait (February 2026 shoot, 0213) for the top of Home, so it no longer repeats the Speaking page's stage shot.
+- **Free resources.** "Free bonus for book buyers" line removed.

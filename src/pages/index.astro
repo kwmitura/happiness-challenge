@@ -11,7 +11,7 @@ import NewsletterSignup from '../components/NewsletterSignup.astro';
 import EventStrip from '../components/EventStrip.astro';
 import VideoPlayer from '../components/VideoPlayer.astro';
 import { settings, page, talks, readYaml, episodesWithTopics, episodeCountLabel, events } from '../lib/content.mjs';
-import stage from '../assets/photos/stage-speak-and-shine.jpg';
+import portrait from '../assets/photos/portrait-laughing-navy.jpg';
 import stagePoster from '../assets/photos/stage-speak-and-shine-audience.jpg';
 import microphone from '../assets/photos/podcast-microphone.jpg';
 import newsletterPhoto from '../assets/photos/portrait-light-blazer.jpg';
@@ -62,7 +62,7 @@ const webinar = events().upcoming.slice(0, 1).map((e: any) => ({
         </div>
       </div>
       <div class="portrait" style="aspect-ratio: 4 / 3;">
-        <Image src={stage} alt="Klaudia Mitura on stage at the Speak & Shine Summit London 2026, speaking in front of a slide reading 'The science of happiness: how to live a happier life'" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="eager" fetchpriority="high" style="object-position: 45% 40%;" />
+        <Image src={portrait} alt="Klaudia Mitura laughing, in a navy jacket and white top" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="eager" fetchpriority="high" style="object-position: 52% 40%;" />
       </div>
     </div>
     <Wave />
