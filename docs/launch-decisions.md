@@ -162,3 +162,8 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 - **Home:** proof strip reads "The Alphabet of Happiness endorsed by Shawn Achor".
 - **Speaking:** three book launch photos added. Klaudia confirmed the photographer's licence and guests' consent.
 - **To do in the `my-brand` master:** it still says Best Magazine 2025; Klaudia says 2026.
+
+### Guides and dates (30 December 2026)
+
+- **Free guides added.** Page backgrounds were compressed so the downloads are quick (51 MB to 6.5 MB, and 3.4 MB to 0.9 MB). Text, links and pictures are unchanged. Keep the full-size originals for printing.
+- **UPEACE is dated March 2026**, from the film folder, the speaker reel and the event page. The `my-brand` master still says 2025.

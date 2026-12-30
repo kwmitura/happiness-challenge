@@ -5,10 +5,10 @@
 - title: Build One Life-Changing Habit in 10 Days   # her product title; "life-changing" is her own wording
   description: A short e-book for building one wellbeing habit in ten minutes a day, with printable tools, a 30-day tracker and reflection prompts.
   image: build-one-habit-ebook.jpg
-  file: ""   # [Klaudia: add the PDF]
+  file: build-one-life-changing-habit-in-10-days.pdf
   note: This is also the free bonus for book buyers.
 - title: 26 Science-Backed Micro-Habits You Can Try Next
   description: Twenty-six one-minute habits across sleep, movement, mindfulness, connection and purpose.
   image: 26-micro-habits.jpg
-  file: ""   # [Klaudia: export the PDF from Squarespace and add it to public/downloads/]
+  file: 26-science-backed-micro-habits.pdf
   addon: true   # shows the "Add-on" label

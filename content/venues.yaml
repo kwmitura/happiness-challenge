@@ -15,7 +15,7 @@
 - organisation: Gross Global Happiness, University for Peace (UPEACE)
   event: A global executive summit, Costa Rica
   date: "2026-03"
-  date_label: "March 2026 [Klaudia: confirm. The brand guidelines say 'Global Happiness Summit 2025']"
+  date_label: March 2026   # 2026 per the film, the speaker reel and the event page
   logo: ggh.jpg
   url: https://upeacecentre.lpages.co/ggh2026/
 - organisation: Speak & Shine Summit
