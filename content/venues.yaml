@@ -6,10 +6,28 @@
   date: "2026-11"
   date_label: November 2026
   logo: ""
+- organisation: Mishcon de Reya
+  event: "In conversation with Klaudia Mitura: The Alphabet of Happiness"
+  date: "2026-11"
+  date_label: November 2026
+  logo: mdr.jpg
+  url: https://www.mishcon.com/news/events/current/in-conversation-with-klaudia-mitura-the-alphabet-of-happiness?academy=1
+  featured: true
+- organisation: University of East London
+  event: ""
+  date: "2026-11"
+  date_label: November 2026
+  logo: uel.jpg
+- organisation: Big Retreat Cambridgeshire
+  event: ""
+  date: "2026-09"
+  date_label: September 2026
+  logo: brc.jpg
+  url: https://www.bigretreatcambridgeshire.com/
 - organisation: The Big Retreat Festival
-  event: Pembrokeshire, 22–25 May 2026
+  event: Pembrokeshire
   date: "2026-05"
-  date_label: May 2026
+  date_label: 22–25 May 2026
   logo: br.jpg
   url: https://www.thebigretreatfestival.com/
 - organisation: Gross Global Happiness, University for Peace (UPEACE)
@@ -29,24 +47,6 @@
   date_label: January 2026
   logo: hr.jpg
   url: https://hoxtonradio.com/girls-night-on-air-klaudia-mitura-23-01-2026/
-- organisation: Mishcon de Reya
-  event: "In conversation with Klaudia Mitura: The Alphabet of Happiness"
-  date: ""
-  date_label: ""
-  logo: mdr.jpg
-  url: https://www.mishcon.com/news/events/current/in-conversation-with-klaudia-mitura-the-alphabet-of-happiness?academy=1
-  featured: true
-- organisation: Big Retreat Cambridgeshire
-  event: ""
-  date: ""
-  date_label: ""
-  logo: brc.jpg
-  url: https://www.bigretreatcambridgeshire.com/
-- organisation: University of East London
-  event: ""
-  date: ""
-  date_label: ""
-  logo: uel.jpg
 - organisation: Springboard
   event: ""
   date: ""

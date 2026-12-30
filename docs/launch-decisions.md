@@ -174,3 +174,4 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 - **Previous talks.** Unknown dates removed: Mishcon de Reya, Big Retreat Cambridgeshire, University of East London and Springboard show without one. The Heat and The Fix are gone from the list and the logo row (Ben).
 - **15-minute call.** Klaudia's Google Calendar booking page is linked beside the enquiry form, with a short note in the privacy notice.
 - **Home page boxes.** Podcast, book and newsletter boxes are now the same height, each with a picture. Faye Watkins' full quote is used on Home; the one-pager keeps the short version.
+- **Talk dates from Ben.** Mishcon de Reya and University of East London, November 2026; Big Retreat Cambridgeshire, September 2026. The list is back in newest-first order. Only Springboard has no date.
