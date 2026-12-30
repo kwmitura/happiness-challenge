@@ -11,6 +11,10 @@ This notice explains what this website collects, why, and what happens to it. Th
 
 The forms are handled by Netlify, the company that hosts this website. Messages are forwarded to my email inbox. I keep enquiries for up to two years after our last contact, then delete them.
 
+## Booking a call
+
+The 15-minute call button opens my booking page on Google Calendar. Google handles the details you enter there under [its own privacy policy](https://policies.google.com/privacy), and I use them only for the call.
+
 ## The newsletter
 
 The newsletter sign-up boxes on this site are provided by Substack. If you subscribe, Substack holds your email address under [its own privacy policy](https://substack.com/privacy). You can unsubscribe from any email.

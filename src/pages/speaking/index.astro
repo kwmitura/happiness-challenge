@@ -192,7 +192,7 @@ const service = {
             <li>
               <Icon name="microphone-stage" />
               <span>
-                <strong>{v.url ? <a href={v.url}>{v.organisation}</a> : v.organisation}</strong>{v.event && `: ${v.event}`} <span class="muted">({v.date_label})</span>
+                <strong>{v.url ? <a href={v.url}>{v.organisation}</a> : v.organisation}</strong>{v.event && `: ${v.event}`}{v.date_label && <span class="muted"> ({v.date_label})</span>}
               </span>
             </li>
           ))}

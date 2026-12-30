@@ -171,3 +171,5 @@ Still needed: YouTube IDs for the showreel, three testimonial videos, Mishcon cl
 - **Press photos.** Klaudia chose two new portraits (blue jacket; book and mug) to replace the red mug and yellow armchair ones. The book and mug file is only 756 × 1134, so ask her for the original before anyone needs it in print.
 - **Testimonial credits.** Marianna, Dina and Delphine attended Speak & Shine and we don't have job titles, so each is credited as "Audience member" (Ben).
 - **Guide figures.** The "40% of our happiness" line stays for now (Ben). To revisit later.
+- **Previous talks.** Unknown dates removed: Mishcon de Reya, Big Retreat Cambridgeshire, University of East London and Springboard show without one. The Heat and The Fix are gone from the list and the logo row (Ben).
+- **15-minute call.** Klaudia's Google Calendar booking page is linked beside the enquiry form, with a short note in the privacy notice.

@@ -1,6 +1,6 @@
 # Where Klaudia has spoken. Newest first. Audience: speaking buyers.
 # logo: a file in src/assets/venues/.
-# Dates marked [confirm] are Claude's best reading of the logos and file names.
+# Leave date and date_label blank to show a talk without a date.
 - organisation: The Richmond L&D Forum
   event: The science of happiness at work (two sessions)
   date: "2026-11"
@@ -32,33 +32,23 @@
 - organisation: Mishcon de Reya
   event: "In conversation with Klaudia Mitura: The Alphabet of Happiness"
   date: ""
-  date_label: "[Klaudia: date]"
+  date_label: ""
   logo: mdr.jpg
   url: https://www.mishcon.com/news/events/current/in-conversation-with-klaudia-mitura-the-alphabet-of-happiness?academy=1
   featured: true
 - organisation: Big Retreat Cambridgeshire
   event: ""
   date: ""
-  date_label: "[Klaudia: date]"
+  date_label: ""
   logo: brc.jpg
   url: https://www.bigretreatcambridgeshire.com/
 - organisation: University of East London
   event: ""
   date: ""
-  date_label: "[Klaudia: date]"
+  date_label: ""
   logo: uel.jpg
 - organisation: Springboard
   event: ""
   date: ""
-  date_label: "[Klaudia: date]"
+  date_label: ""
   logo: springboard.jpg
-- organisation: The Heat
-  event: "[Klaudia: what was The Heat?]"
-  date: ""
-  date_label: "[Klaudia: date]"
-  logo: heat.jpg
-- organisation: The Fix
-  event: "[Klaudia: what was The Fix?]"
-  date: ""
-  date_label: "[Klaudia: date]"
-  logo: fix.jpg
