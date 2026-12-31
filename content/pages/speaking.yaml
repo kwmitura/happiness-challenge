@@ -30,7 +30,10 @@ in_conversation:
   video: in-conversation-mishcon-de-reya
 # Sits under the Mishcon feature. The idea uses the five-driver scoring
 # exercise from Klaudia's Richmond L&D Forum slides.
+# Hidden 31 Dec 2026 while Klaudia reviews the workshop idea and video.
+# To bring it back, change show to true.
 workshop:
+  show: false
   heading: Interactive workshop at the UN-mandated University for Peace
   text: "Here I am at Gross Global Happiness, the University for Peace (UPEACE) summit in Costa Rica. In a workshop, your people do the work too."
   idea_heading: "A workshop idea: score your team's happiness"
