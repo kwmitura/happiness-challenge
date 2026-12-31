@@ -2,7 +2,7 @@
 
 The new website for Klaudia Mitura's podcast, book and speaking, replacing the Squarespace site at thehappinesschallenge.co.uk.
 
-**Status (4 Nov 2026):** built and working, not yet live. Gaps for Klaudia are highlighted in yellow on the preview. The full list of decisions and next steps is in [`docs/launch-decisions.md`](docs/launch-decisions.md).
+**Status (31 Dec 2026):** live at thehappinesschallenge.co.uk. Launch decisions and next steps are kept privately by Ben, because this repo is public.
 
 ## How to change something
 

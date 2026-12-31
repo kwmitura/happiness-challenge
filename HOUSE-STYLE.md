@@ -110,7 +110,7 @@ mean for the website. Where this file says less, the skill applies.
     surname "Miutura". Correct to "Mitura".
   - Headings should use Advent Pro so the site matches the graphics.
 - **Website review done (4 Nov 2026).** Pages, redirects and the reasons are
-  in `docs/launch-decisions.md`. New site map: Home, Speaking, Book, Podcast
+  in the launch decisions file (Ben keeps it privately). New site map: Home, Speaking, Book, Podcast
   (+ one page per episode), Podcast archive, About, Newsletter, Events, Press,
   Contact, Free resources, Flourish at Work, Privacy, 404. Every old episode
   page redirects to its new episode page; old series and campaign pages go to
@@ -159,7 +159,7 @@ Text the owner has signed off, which Claude must not reword without asking.
 Not covered by the brand documents. Don't guess these; ask Klaudia.
 
 1. ~~The website review is missing.~~ Done 4 Nov 2026: see
-   `docs/launch-decisions.md`.
+   the launch decisions file (Ben keeps it privately).
 2. **The logo files.** The repo has the transparent white logo taken from
    the current site (`src/assets/brand/logo-white.png`, 2500 × 833). The
    original 3000 × 1000 PNG, the rounded avatar version and any SVG are

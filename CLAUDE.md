@@ -4,7 +4,8 @@
 
 This repo holds the rebuild of the Happiness Challenge podcast website: an
 Astro static site, hosted on Netlify. Decisions and open gaps for launch are in
-`docs/launch-decisions.md`.
+the launch decisions file, which Ben keeps privately. This repo is public, so
+ask him for it if you need it, and never add working notes here.
 
 ## Where things live
 
